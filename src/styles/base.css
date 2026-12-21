@@ -211,6 +211,11 @@ html[lang='ar'] .pill {
   block-size: 1.15rem;
 }
 
+/* An icon never gives up its width to a crowded row */
+.pill .icon {
+  flex: none;
+}
+
 [data-sound-toggle][aria-pressed='true'] .sound-off,
 [data-sound-toggle][aria-pressed='false'] .sound-on {
   display: none;

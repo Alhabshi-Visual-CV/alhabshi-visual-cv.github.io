@@ -1,4 +1,4 @@
-/* Persistent top bar: dallah (home), live cue label, Site Plan, Brief, CV, language. */
+/* Persistent top bar: dallah (home), stamps, live cue label, Site Plan, Watch the run, Brief, CV, Sound, language. */
 
 .topbar {
   position: sticky;
@@ -87,7 +87,49 @@
   display: none;
 }
 
-/* Mobile: dallah, cue label, Brief and CV stay visible (success criterion 2); Site Plan and language move into the menu. */
+/* Narrow windows (phones, upright tablets, a browser on half a screen): the dallah, the cue label, Brief, CV and the
+   language switch stay in the bar (success criterion 2); Site Plan, Watch the run and Sound move into the menu.
+   70rem is where the English Route bar fits whole with its longest cue name ("CUE 06 · 22:30 · Research desk");
+   topbar.ts closes the menu above it. */
+@media (max-width: 69.99rem) {
+  .js .topbar__extra {
+    display: none;
+  }
+
+  .js .topbar__menu {
+    display: grid;
+  }
+
+  .js .topbar__panel:not([hidden]) {
+    display: block;
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    padding: var(--space-s) var(--gutter);
+    background: var(--c-cream);
+    border-block-end: 1px solid var(--c-rule);
+    box-shadow: var(--shadow-card);
+  }
+
+  .topbar__panel-list {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+/* The navigation keeps its full width; only the cue label gives way (with an ellipsis). */
+.topbar__nav {
+  flex: none;
+}
+
+/* From 48rem the language switch is in the bar, so the menu leaves it out. */
+@media (min-width: 48rem) {
+  .topbar__panel-lang {
+    display: none;
+  }
+}
+
+/* Phones: the language switch moves into the menu too, and the label drops the cue name ("CUE 05 · 20:00"). */
 @media (max-width: 47.99rem) {
   .topbar {
     gap: var(--space-2xs);
@@ -108,32 +150,40 @@
     padding-inline: 0.7em;
   }
 
-  .js .topbar__extra {
+  .js .topbar__lang {
     display: none;
   }
 
-  .js .topbar__menu {
-    display: grid;
-  }
-
   .js .topbar__panel:not([hidden]) {
-    display: block;
-    position: absolute;
-    inset-block-start: 100%;
-    inset-inline: 0;
-    padding: var(--space-s) var(--space-xs);
-    background: var(--c-cream);
-    border-block-end: 1px solid var(--c-rule);
-    box-shadow: var(--shadow-card);
+    padding-inline: var(--space-xs);
   }
 
   .topbar__panel-list {
-    flex-wrap: wrap;
+    justify-content: flex-start;
   }
 
   /* Without JavaScript the full list wraps onto a second row instead of a menu. */
   .no-js .topbar {
     flex-wrap: wrap;
     padding-block: var(--space-2xs);
+  }
+}
+
+/* Most phones: the cue number alone ("CUE 05"), so the Route label fits without an ellipsis. */
+@media (max-width: 26.49rem) {
+  .cue-label__sep,
+  .cue-label__time {
+    display: none;
+  }
+}
+
+/* The smallest phones (320 px): tighter spacing leaves the cue number its room. */
+@media (max-width: 21.49rem) {
+  .topbar {
+    gap: var(--space-3xs);
+  }
+
+  .topbar__list .pill {
+    padding-inline: 0.5em;
   }
 }

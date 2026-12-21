@@ -20,8 +20,8 @@ export function initTopbar(): void {
     }
   })
 
-  // Leaving the mobile layout closes the menu so it never reappears stale.
-  matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+  // Leaving the narrow layout (menu below 70rem, as in topbar.css) closes the menu so it never reappears stale.
+  matchMedia('(min-width: 70rem)').addEventListener('change', (event) => {
     if (event.matches) setMenu(false)
   })
 

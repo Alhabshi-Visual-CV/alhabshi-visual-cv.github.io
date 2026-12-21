@@ -46,6 +46,14 @@ function cueLabelHtml(ctx: PageCtx, cue: Cue): string {
   return `<span class="cue-label__id">${esc(t('cue'))} ${num(ctx.lang, cue.id)}</span><span class="cue-label__sep" aria-hidden="true"> ${esc(t('sep'))} </span><span class="cue-label__time">${num(ctx.lang, cue.time)}</span><span class="cue-label__sep cue-label__sep--name" aria-hidden="true"> ${esc(t('sep'))} </span><span class="cue-label__name">${esc(pick(ctx.lang, cue.label))}</span>`
 }
 
+/** A page's top bar label ("RECORD · Academic CV"): the part before " · " is kept on phones, the rest is dropped there
+ *  like a cue's name, so the label never ends in an ellipsis. */
+function pageLabelHtml(text: string): string {
+  const at = text.indexOf(' · ')
+  if (at < 0) return `<span class="cue-label__id">${esc(text)}</span>`
+  return `<span class="cue-label__id">${esc(text.slice(0, at))}</span><span class="cue-label__sep cue-label__sep--name" aria-hidden="true"> · </span><span class="cue-label__name">${esc(text.slice(at + 3))}</span>`
+}
+
 /* ---------- head ---------- */
 
 /** The site's address for canonical links, hreflang, Open Graph and the sitemap: SITE_URL at build time (the deploy
@@ -149,7 +157,7 @@ export function renderTopbar(ctx: PageCtx): string {
   const label =
     ctx.page === 'route'
       ? cueLabelHtml(ctx, ctx.content.cues[0])
-      : `<span class="cue-label__id">${esc(t(`pages.${ctx.page}.cue`))}</span>`
+      : pageLabelHtml(t(`pages.${ctx.page}.cue`))
   const current = (page: PageId) => (ctx.page === page ? ' aria-current="page"' : '')
   const langLink = `<a class="pill pill--lang" href="${pageHref(ctx, ctx.page, other)}" hreflang="${other}"><span class="sr-only">${esc(t('nav.langSwitch'))} </span><span lang="ar">ع</span> / <span lang="en">EN</span></a>`
   const sitePlanButton = `<button type="button" class="pill" data-open-siteplan aria-haspopup="dialog" aria-controls="site-plan">${esc(t('nav.sitePlan'))}</button>`
@@ -168,7 +176,7 @@ export function renderTopbar(ctx: PageCtx): string {
           <li><a class="pill" href="${pageHref(ctx, 'brief')}"${current('brief')}>${esc(t('nav.brief'))}</a></li>
           <li><a class="pill pill--primary" href="${cv.href}"${cv.attrs}${current('record')}>${esc(cv.label)}</a></li>
           <li class="topbar__extra js-only">${soundButton}</li>
-          <li class="topbar__extra">${langLink}</li>
+          <li class="topbar__lang">${langLink}</li>
         </ul>
       </nav>
       <button type="button" class="topbar__menu js-only" data-menu-toggle aria-expanded="false" aria-controls="topbar-panel">
@@ -181,7 +189,7 @@ export function renderTopbar(ctx: PageCtx): string {
           ${ctx.page === 'route' ? `<li class="js-only">${watchButton}</li>` : ''}
           <li><a class="pill" href="${pageHref(ctx, 'record')}"${current('record')}>${esc(t('nav.record'))}</a></li>
           <li class="js-only">${soundButton}</li>
-          <li>${langLink}</li>
+          <li class="topbar__panel-lang">${langLink}</li>
         </ul>
       </div>
     </header>`
