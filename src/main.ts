@@ -6,6 +6,13 @@ import { initSound } from './components/sound.ts'
 import { initStamps } from './components/stamps.ts'
 import { initTopbar } from './components/topbar.ts'
 
+// A computer the walk found slow earlier in this visit stays lite (route.ts, watchFrames)
+try {
+  if (sessionStorage.getItem('ros:lite')) document.documentElement.classList.add('is-lite')
+} catch {
+  /* storage off */
+}
+
 initTopbar()
 initSound()
 initSitePlan()

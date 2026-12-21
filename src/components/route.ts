@@ -466,6 +466,7 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
     if (opacity.get(node) === v) return
     opacity.set(node, v)
     node.style.opacity = String(v)
+    node.classList.toggle('is-off', v === 0)
   }
   const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
   const smooth = (e0: number, e1: number, x: number) => {
@@ -606,6 +607,26 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
       .from(card.querySelectorAll('.cue__extra'), { opacity: 0, duration: 0.35 }, '<')
   }
 
+  // Older computers (Salem: professors may open this on an old office PC). While the walk moves, the frame times
+  // are sampled; if half of them take longer than 28 ms (under about 35 frames a second), the walk turns lite
+  // (route.css: no clouds, distant props or stars) for the rest of the visit, the Brief included.
+  let samples: number[] = []
+  function watchFrames(deltaMs: number) {
+    const html = document.documentElement
+    if (html.classList.contains('is-lite') || document.hidden || deltaMs > 250) return
+    samples.push(deltaMs)
+    if (samples.length < 90) return
+    const median = samples.sort((a, b) => a - b)[45]
+    samples = []
+    if (median <= 28) return
+    html.classList.add('is-lite')
+    try {
+      sessionStorage.setItem('ros:lite', '1')
+    } catch {
+      /* storage off: lite for this page only */
+    }
+  }
+
   function tick(_time: number, deltaMs: number) {
     const dt = Math.min(deltaMs, 80) / 1000
     const before = current
@@ -613,6 +634,7 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
     if (Math.abs(target - current) < 0.0004) current = target
     const dc = current - before
     if (Math.abs(dc) / Math.max(dt, 0.001) > 0.01) {
+      watchFrames(deltaMs)
       lastMove = performance.now()
       dist += Math.abs(dc) * W
       face = dc > 0 ? 1 : -1

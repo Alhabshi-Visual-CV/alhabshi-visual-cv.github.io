@@ -15,7 +15,8 @@
     "pdf": "node scripts/pdf.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "icons": ".venv/bin/python scripts/make_icons.py",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "perf": "node scripts/perf.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

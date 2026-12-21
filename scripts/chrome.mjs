@@ -80,5 +80,11 @@ export async function openChrome(executable, profile) {
       proc.kill()
       setTimeout(done, 5000)
     })
-  return { send, once, close }
+  /** Calls listen for every event of this method (any session); returns a function that stops listening. */
+  const on = (method, listen) => {
+    const wrapped = (message) => message.method === method && listen(message.params)
+    listeners.add(wrapped)
+    return () => listeners.delete(wrapped)
+  }
+  return { send, once, on, close }
 }

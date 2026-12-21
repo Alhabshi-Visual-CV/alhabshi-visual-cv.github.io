@@ -2,15 +2,19 @@ import type { Content, L10n, Lang } from './content.ts'
 
 const EASTERN = '٠١٢٣٤٥٦٧٨٩'
 
-/** Eastern Arabic digits and percent sign, for text shown on Arabic pages. */
 /** Eastern Arabic digits for Arabic pages. Digits that are part of an English name stay as written
- *  ("Formula 1", "FIFA 2034", "HMG 6440", "IS-100.c", "31st"): they follow a Latin letter, or a Latin letter is next. */
+ *  ("Formula 1", "FIFA 2034", "HMG 6440", "IS-100.c", "31st"): they follow a Latin letter, or a Latin letter is next.
+ *  No lookbehind in these patterns: Safari before 16.4 cannot read it, and this code also runs in the browser. */
 export function arDigits(text: string): string {
   return text
-    .replace(/(?<![A-Za-z][ \-.]?)(?<![0-9])[0-9]+(?![0-9]*[A-Za-z])/g, (run) => run.replace(/[0-9]/g, (d) => EASTERN[Number(d)]))
-    .replace(/(?<=[٠-٩])%/g, '٪')
-    .replace(/(?<=[٠-٩])\.(?=[٠-٩])/g, '٫')
-    .replace(/(?<=[٠-٩]),(?=[٠-٩]{3})/g, '٬')
+    .replace(/[0-9]+/g, (run, at: number, all: string) =>
+      /[A-Za-z][ \-.]?$/.test(all.slice(Math.max(0, at - 2), at)) || /^[A-Za-z]/.test(all.slice(at + run.length))
+        ? run
+        : run.replace(/[0-9]/g, (d) => EASTERN[Number(d)]),
+    )
+    .replace(/([٠-٩])%/g, '$1٪')
+    .replace(/([٠-٩])\.(?=[٠-٩])/g, '$1٫')
+    .replace(/([٠-٩]),(?=[٠-٩]{3})/g, '$1٬')
 }
 
 /** Digits in the page language. */

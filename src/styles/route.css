@@ -333,8 +333,29 @@ html[lang='ar'] .cue__closing {
     block-size: 100%;
   }
 
+  /* Layers the walk fades: each on its own layer, so a fade costs no repaint; the haze filter sits on the image
+     inside, so it is drawn once and not on every frame */
+  .sky__layer,
+  .sky__glow,
   .prop--far {
+    will-change: opacity;
+  }
+
+  .prop--far img {
     filter: saturate(0.75) brightness(1.04);
+  }
+
+  /* Faded all the way out: not drawn and not kept in graphics memory (set by fade() in route.ts) */
+  .route .is-off {
+    visibility: hidden;
+  }
+
+  /* Lite walk, for computers that cannot keep it smooth (route.ts measures it): no clouds, distant props or
+     stars, the decorative layers; the path, landmarks, scenes, character and captions all stay */
+  .is-lite .layer--clouds,
+  .is-lite .layer--far,
+  .is-lite .sky__stars {
+    display: none;
   }
 
   .panel {

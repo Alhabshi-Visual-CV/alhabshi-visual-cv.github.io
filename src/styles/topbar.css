@@ -9,10 +9,10 @@
   gap: var(--space-xs);
   min-block-size: var(--topbar-h);
   padding-inline: var(--gutter);
-  background: color-mix(in srgb, var(--c-cream) 90%, transparent);
+  /* Nearly opaque, without a backdrop blur: blurring the moving walk under the bar on every frame stutters
+     on older office computers, and behind 95% cream the blur barely showed */
+  background: color-mix(in srgb, var(--c-cream) 95%, transparent);
   border-block-end: 1px solid var(--c-rule);
-  -webkit-backdrop-filter: blur(10px) saturate(1.2);
-  backdrop-filter: blur(10px) saturate(1.2);
 }
 
 .topbar__home {

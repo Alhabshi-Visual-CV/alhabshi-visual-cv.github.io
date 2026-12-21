@@ -438,6 +438,11 @@ html[lang='ar'] .brief__index-list a {
     animation-delay: -3s;
   }
 
+  /* Lite (a computer the walk found slow): the objects stay still */
+  .is-lite .brief.is-rich .brief__object-img {
+    animation: none;
+  }
+
   @keyframes float {
     from {
       transform: translateY(-6px) rotate(-3deg);
