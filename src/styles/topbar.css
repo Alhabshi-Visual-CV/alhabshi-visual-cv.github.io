@@ -167,6 +167,26 @@
     flex-wrap: wrap;
     padding-block: var(--space-2xs);
   }
+
+  /* The Brief: its own pill gives way (the visitor is on it; CV (PDF) stays) and the running chapter heading may take
+     two smaller lines, so the longest ("## the classroom and the field") reads whole down to 320 px. */
+  [data-page='brief'] .topbar__brief {
+    display: none;
+  }
+
+  [data-page='brief'] .topbar__cue {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    letter-spacing: 0;
+    white-space: normal;
+  }
+
+  [data-page='brief'] .cue-label__typed {
+    white-space: pre-wrap;
+  }
 }
 
 /* Most phones: the cue number alone ("CUE 05"), so the Route label fits without an ellipsis. */
@@ -185,5 +205,9 @@
 
   .topbar__list .pill {
     padding-inline: 0.5em;
+  }
+
+  [data-page='brief'] .topbar__cue {
+    font-size: 0.7rem;
   }
 }

@@ -173,7 +173,7 @@ export function renderTopbar(ctx: PageCtx): string {
         <ul class="topbar__list" role="list">
           <li class="topbar__extra js-only">${sitePlanButton}</li>
           ${ctx.page === 'route' ? `<li class="topbar__extra js-only">${watchButton}</li>` : ''}
-          <li><a class="pill" href="${pageHref(ctx, 'brief')}"${current('brief')}>${esc(t('nav.brief'))}</a></li>
+          <li class="topbar__brief"><a class="pill" href="${pageHref(ctx, 'brief')}"${current('brief')}>${esc(t('nav.brief'))}</a></li>
           <li><a class="pill pill--primary" href="${cv.href}"${cv.attrs}${current('record')}>${esc(cv.label)}</a></li>
           <li class="topbar__extra js-only">${soundButton}</li>
           <li class="topbar__lang">${langLink}</li>
