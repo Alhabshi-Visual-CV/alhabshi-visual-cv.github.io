@@ -6,9 +6,8 @@
   "email": "sal.alhabshi@gmail.com",
   "linkedin": "https://www.linkedin.com/in/salem-alhabshi/",
   "website": {
-    "url": "https://salemalhabshi.com",
-    "confirm": true,
-    "_note": "Planned domain (5.2 item 5). Check availability when buying."
+    "url": "https://alhabshi-visual-cv.github.io",
+    "_note": "Salem, 21 December 2026: no domain purchase; the site lives at this GitHub Pages address (organization Alhabshi-Visual-CV, repository alhabshi-visual-cv.github.io)."
   },
   "badge": {
     "role": {
@@ -32,8 +31,7 @@
   "closing": {
     "en": "The final whistle is not the end of an event. It is the start of the debrief. Let's talk.",
     "ar": "صافرة النهاية ليست نهاية الفعالية، بل بداية جلسة المراجعة. لنتحدث.",
-    "confirm": true,
-    "_note": "Suggested closing line from section 2.4, to be edited later."
+    "_note": "Closing line from section 2.4; Salem confirmed it, 21 December 2026."
   },
   "logos": {
     "_rule": "Section 4.5: official files only, unmodified, small, never inside paintings, never in the PDF. No FIFA emblem, no UF logo, no Houston or Auburn logos.",

@@ -1,8 +1,9 @@
 # Deploy (C11): every push to main builds the site and publishes it on GitHub Pages.
 # Steps: install, process the images, check the content, build (type check, pages, PDFs, share cards), deploy.
-# Address: https://alhabshi-portfolio.github.io/run-of-show/ until the repository variable CUSTOM_DOMAIN is set
-# (Settings > Secrets and variables > Actions > Variables, e.g. salemalhabshi.com); then the site is built for the
-# root of that domain and gets a CNAME file. Set the same domain in Settings > Pages > Custom domain.
+# Address: https://alhabshi-visual-cv.github.io/ (repository alhabshi-visual-cv.github.io in the organization
+# Alhabshi-Visual-CV, so the site sits at the root). From any other repository name it is built for
+# https://<owner>.github.io/<repository>/. A custom domain, if one is ever bought: set the repository variable
+# CUSTOM_DOMAIN (Settings > Secrets and variables > Actions > Variables) and the same domain in Settings > Pages.
 name: Deploy
 
 on:
@@ -51,12 +52,17 @@ jobs:
 
       - name: Site address
         run: |
+          repo="${GITHUB_REPOSITORY#*/}"
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
           if [ -n "$CUSTOM_DOMAIN" ]; then
             echo "BASE_PATH=/" >> "$GITHUB_ENV"
             echo "SITE_URL=https://$CUSTOM_DOMAIN" >> "$GITHUB_ENV"
+          elif [ "${repo,,}" = "$owner.github.io" ]; then
+            echo "BASE_PATH=/" >> "$GITHUB_ENV"
+            echo "SITE_URL=https://$owner.github.io" >> "$GITHUB_ENV"
           else
-            echo "BASE_PATH=/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"
-            echo "SITE_URL=https://${GITHUB_REPOSITORY_OWNER,,}.github.io" >> "$GITHUB_ENV"
+            echo "BASE_PATH=/$repo/" >> "$GITHUB_ENV"
+            echo "SITE_URL=https://$owner.github.io" >> "$GITHUB_ENV"
           fi
 
       - name: Build, PDFs and share cards

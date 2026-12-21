@@ -26,20 +26,6 @@
         "--strictPort"
       ],
       "port": 4173
-    },
-    {
-      "name": "preview-pages",
-      "runtimeExecutable": "env",
-      "runtimeArgs": [
-        "BASE_PATH=/run-of-show/",
-        "npx",
-        "vite",
-        "preview",
-        "--port",
-        "4174",
-        "--strictPort"
-      ],
-      "port": 4174
     }
   ]
 }

@@ -49,7 +49,7 @@ function cueLabelHtml(ctx: PageCtx, cue: Cue): string {
 /* ---------- head ---------- */
 
 /** The site's address for canonical links, hreflang, Open Graph and the sitemap: SITE_URL at build time (the deploy
- *  workflow sets it, C11), else profile.website once confirmed; until then links in the head stay relative. */
+ *  workflow sets it, C11), else profile.website (https://alhabshi-visual-cv.github.io) unless marked "confirm". */
 export function siteOrigin(ctx: PageCtx): string {
   if (ctx.dev) return ''
   const env = (typeof process !== 'undefined' && process.env.SITE_URL) || ''

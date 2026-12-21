@@ -15,8 +15,8 @@ const BROWSERS = ['chrome109', 'edge109', 'firefox115', 'safari15']
 // Their text is rendered from /content at build time by the contentPages plugin.
 export default defineConfig({
   appType: 'mpa',
-  // '/' on the site's own domain; the deploy workflow sets BASE_PATH=/run-of-show/ for the GitHub Pages address
-  // (alhabshi-portfolio.github.io/run-of-show/) until the domain is connected (C11).
+  // '/' at the site's address (alhabshi-visual-cv.github.io); the deploy workflow sets BASE_PATH to /<repository>/
+  // only if the site is ever published from a repository that is not <owner>.github.io (C11).
   base: process.env.BASE_PATH || '/',
   plugins: [contentPages(root), fontPreloads(root)],
   css: { postcss: { plugins: [colorMixFallback(resolve(root, 'src/styles/tokens.css'))] } },

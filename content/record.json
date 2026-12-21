@@ -128,11 +128,10 @@
       "role": "Development and Marketing Manager",
       "org": "Rival Al-Jamal",
       "location": "Jeddah, Saudi Arabia",
-      "start": null,
+      "start": "2026-09",
       "end": "present",
       "details": ["Team of 20+"],
-      "confirm": true,
-      "_check": "Start date of this role (5.3 item 1)."
+      "_source": "Start date from Salem, 21 December 2026."
     },
     {
       "id": "exp-fifa",
