@@ -1,0 +1,52 @@
+{
+  "_source": "PROJECT_BRIEF.md sections 0, 2.3, 4.5 and 5. Facts only from section 5. Never add a phone number or date of birth.",
+  "name": { "en": "Salem Alhabshi", "ar": "سالم الحبشي" },
+  "home": { "en": "Jeddah, Saudi Arabia", "ar": "جدة، المملكة العربية السعودية" },
+  "nationality": { "en": "Saudi national", "ar": "سعودي الجنسية" },
+  "email": "sal.alhabshi@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/salem-alhabshi/",
+  "website": {
+    "url": "https://salemalhabshi.com",
+    "confirm": true,
+    "_note": "Planned domain (5.2 item 5). Check availability when buying."
+  },
+  "badge": {
+    "role": {
+      "en": "PhD Applicant · Tourism, Hospitality & Event Management",
+      "ar": "متقدم لبرنامج الدكتوراه · السياحة والضيافة وإدارة الفعاليات"
+    },
+    "access": { "en": "ACCESS: ALL AREAS", "ar": "الدخول: جميع المناطق" },
+    "focus": {
+      "en": "Research focus: AI adoption in mega event planning",
+      "ar": "محور البحث: تبني الذكاء الاصطناعي في تخطيط الفعاليات الكبرى"
+    }
+  },
+  "target": {
+    "program": "PhD in Health & Human Performance, concentration in Tourism, Hospitality & Event Management (THEM)",
+    "college": "College of Health & Human Performance",
+    "university": "University of Florida",
+    "short": "UF THEM",
+    "course": "HMG 6440 AI Revolutions and Applications in Tourism, Hospitality and Event Management",
+    "institute": "Eric Friedheim Tourism Institute"
+  },
+  "closing": {
+    "en": "The final whistle is not the end of an event. It is the start of the debrief. Let's talk.",
+    "ar": "صافرة النهاية ليست نهاية الفعالية، بل بداية جلسة المراجعة. لنتحدث.",
+    "confirm": true,
+    "_note": "Suggested closing line from section 2.4, to be edited later."
+  },
+  "logos": {
+    "_rule": "Section 4.5: official files only, unmodified, small, never inside paintings, never in the PDF. No FIFA emblem, no UF logo, no Houston or Auburn logos.",
+    "fiu": { "name": "Florida International University, Chaplin School", "file": null, "permission": "pending", "_note": "Ask brand@fiu.edu before publishing." },
+    "cedar-crest": { "name": "Cedar Crest College", "file": null, "permission": "recommended" },
+    "hard-rock-stadium": { "name": "Hard Rock Stadium", "file": null, "permission": "recommended", "_note": "Experience card only." }
+  },
+  "references": {
+    "en": "References available upon request",
+    "ar": "تُقدَّم المراجع عند الطلب"
+  },
+  "disclaimer": {
+    "en": "All logos and trademarks belong to their respective owners. They appear only to identify institutions where I studied or worked, and do not imply endorsement.",
+    "ar": "جميع الشعارات والعلامات التجارية مملوكة لأصحابها، وتظهر هنا فقط للتعريف بالجهات التي درستُ أو عملتُ فيها، ولا تعني أي تأييد."
+  }
+}

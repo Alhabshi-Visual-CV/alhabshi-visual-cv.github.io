@@ -1,0 +1,139 @@
+/* Persistent top bar: dallah (home), live cue label, Site Plan, Brief, CV, language. */
+
+.topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-topbar);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-block-size: var(--topbar-h);
+  padding-inline: var(--gutter);
+  background: color-mix(in srgb, var(--c-cream) 90%, transparent);
+  border-block-end: 1px solid var(--c-rule);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+}
+
+.topbar__home {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 50%;
+  color: var(--c-wood);
+}
+
+.topbar__home .icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+
+.topbar__home:hover {
+  color: var(--c-teal);
+}
+
+.topbar__cue {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--c-ink);
+}
+
+.cue-label__id {
+  font-weight: 500;
+}
+
+.topbar__list,
+.topbar__panel-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: 0;
+  list-style: none;
+}
+
+.topbar__menu {
+  display: none;
+  place-items: center;
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 1.5px solid var(--c-ink);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.topbar__menu-close {
+  display: none;
+}
+
+.topbar__menu[aria-expanded='true'] .topbar__menu-open {
+  display: none;
+}
+
+.topbar__menu[aria-expanded='true'] .topbar__menu-close {
+  display: contents;
+}
+
+.topbar__panel {
+  display: none;
+}
+
+/* Mobile: dallah, cue label, Brief and CV stay visible (success criterion 2); Site Plan and language move into the menu. */
+@media (max-width: 47.99rem) {
+  .topbar {
+    gap: var(--space-2xs);
+    padding-inline: var(--space-xs);
+  }
+
+  .cue-label__sep--name,
+  .cue-label__name {
+    display: none;
+  }
+
+  .topbar__list {
+    gap: var(--space-3xs);
+  }
+
+  .topbar__list .pill {
+    min-block-size: 2.75rem;
+    padding-inline: 0.7em;
+  }
+
+  .js .topbar__extra {
+    display: none;
+  }
+
+  .js .topbar__menu {
+    display: grid;
+  }
+
+  .js .topbar__panel:not([hidden]) {
+    display: block;
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    padding: var(--space-s) var(--space-xs);
+    background: var(--c-cream);
+    border-block-end: 1px solid var(--c-rule);
+    box-shadow: var(--shadow-card);
+  }
+
+  .topbar__panel-list {
+    flex-wrap: wrap;
+  }
+
+  /* Without JavaScript the full list wraps onto a second row instead of a menu. */
+  .no-js .topbar {
+    flex-wrap: wrap;
+    padding-block: var(--space-2xs);
+  }
+}

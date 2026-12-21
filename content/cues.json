@@ -1,0 +1,412 @@
+{
+  "_source": "PROJECT_BRIEF.md sections 2.4, 4.5 and C03/C04. Facts only from section 5. Headlines and log lines are editable copy.",
+  "_fields": {
+    "label": "Short name for the top bar, e.g. CUE 05 · 20:00 · Matchday",
+    "title": "Large Fraunces headline in the caption card",
+    "lines": "2 to 4 production log lines, prefixed by the timecode when shown",
+    "scene": "Landmark (v04 to v06) or full scene panel (v07 to v11) in assets/raw",
+    "ground": "Tiled ground strip (v13) for landmark cues; null for full panels",
+    "pose": "Pose shown when the walk stops at this cue (v02)",
+    "outfit": "Optional outfit swap (v03): thobe, staff, gown or null",
+    "sky": "Key into skyPresets",
+    "logos": "Official logo files allowed by section 4.5, by id from profile.json logos",
+    "extra": "The small interaction at this cue (C04); its words live here so they can be corrected"
+  },
+  "skyPresets": {
+    "05:30": { "name": "dawn", "top": "#5E8C96", "mid": "#E8B9A9", "horizon": "#F6DCC6", "ink": "dark", "sun": 0.02, "stars": 0.15 },
+    "06:30": { "name": "sunrise", "top": "#86B4BC", "mid": "#F0C7AA", "horizon": "#FBE4C6", "ink": "dark", "sun": 0.12 },
+    "09:00": { "name": "fresh morning", "top": "#6FA8C8", "mid": "#A9CFE0", "horizon": "#E6F0EE", "ink": "dark", "sun": 0.35 },
+    "11:30": { "name": "bright noon", "top": "#4E95C4", "mid": "#8FC3E2", "horizon": "#DCEDF3", "ink": "dark", "sun": 0.55 },
+    "14:00": { "name": "warm afternoon", "top": "#5C97BF", "mid": "#A9C8D6", "horizon": "#F1E2C4", "ink": "dark", "sun": 0.7 },
+    "18:00": { "name": "golden hour", "top": "#4B6C8F", "mid": "#E3A86B", "horizon": "#F4C98A", "ink": "dark", "sun": 0.95 },
+    "20:00": { "name": "night with floodlights", "top": "#14213D", "mid": "#1F3358", "horizon": "#3C4E6E", "glow": "#FFF4D6", "ink": "light", "stars": 0.3 },
+    "22:30": { "name": "deep night", "top": "#0E1830", "mid": "#14213D", "horizon": "#1E2E4D", "ink": "light", "stars": 0.5, "moon": 0.2 },
+    "23:15": { "name": "moonlit", "top": "#101B33", "mid": "#1A2A4A", "horizon": "#2B3F5E", "ink": "light", "stars": 0.6, "moon": 0.5 },
+    "23:59": { "name": "starry", "top": "#0B1428", "mid": "#14213D", "horizon": "#1F4A5A", "ink": "light", "stars": 1, "moon": 0.8 }
+  },
+  "cues": [
+    {
+      "id": "00",
+      "time": "05:30",
+      "label": { "en": "Gate", "ar": "البوابة" },
+      "place": { "en": "The Gate", "ar": "البوابة" },
+      "title": { "en": "Today's run of show starts at the gate.", "ar": "يبدأ جدول تشغيل اليوم من البوابة." },
+      "lines": {
+        "en": [
+          "Salem Alhabshi, Jeddah, Saudi Arabia.",
+          "PhD applicant, Tourism, Hospitality & Event Management.",
+          "Research focus: AI adoption in mega event planning."
+        ],
+        "ar": [
+          "سالم الحبشي، جدة، المملكة العربية السعودية.",
+          "متقدم لبرنامج الدكتوراه في السياحة والضيافة وإدارة الفعاليات.",
+          "محور البحث: تبني الذكاء الاصطناعي في تخطيط الفعاليات الكبرى."
+        ]
+      },
+      "interaction": { "en": "Scan the badge to enter.", "ar": "امسح الشارة للدخول." },
+      "scene": null,
+      "ground": null,
+      "pose": "v02_portrait_badge",
+      "outfit": null,
+      "sky": "05:30",
+      "logos": [],
+      "record": []
+    },
+    {
+      "id": "01",
+      "time": "06:30",
+      "label": { "en": "Al-Balad", "ar": "البلد" },
+      "place": { "en": "Al-Balad, Jeddah", "ar": "البلد، جدة" },
+      "title": { "en": "Where the hospitality began.", "ar": "هنا بدأت الضيافة." },
+      "lede": { "en": "My family's business: I started here in 2013, and I still work here today.", "ar": "شركة عائلتي: بدأت العمل فيها عام 2013، وما زلت أعمل فيها اليوم." },
+      "lines": {
+        "en": [
+          "Rival Al-Jamal, the family business in Jeddah: seasonal sales, 2013 to 2016.",
+          "Marketing and Operations Manager, 2023 to 2025: 600% revenue growth.",
+          "Now: Development and Marketing Manager, team of 20+.",
+          "Professional photographer since 2012."
+        ],
+        "ar": [
+          "Rival Al-Jamal، مؤسسة العائلة في جدة: مبيعات موسمية من 2013 إلى 2016.",
+          "مدير التسويق والعمليات من 2023 إلى 2025: نمو في الإيرادات بنسبة 600%.",
+          "الآن: مدير التطوير والتسويق مع فريق يتجاوز 20 شخصا.",
+          "مصور محترف منذ 2012."
+        ]
+      },
+      "interaction": {
+        "en": "Click the camera: a soft flash and three small polaroids slide out.",
+        "ar": "انقر الكاميرا في يد الشخصية فتنبثق صور فورية صغيرة."
+      },
+      "scene": "v04_jeddah_house",
+      "ground": "v13_ground_sand",
+      "pose": "v02_pose_camera",
+      "outfit": "thobe",
+      "sky": "06:30",
+      "logos": [],
+      "record": ["exp-rival-dev", "exp-rival-ops", "exp-rival-sales", "exp-photo"],
+      "extra": {
+        "type": "camera",
+        "_note": "Click the camera: a flash, then the CUE 01 photos from content/photos.json slide out."
+      }
+    },
+    {
+      "id": "02",
+      "time": "09:00",
+      "label": { "en": "Allentown", "ar": "ألنتاون" },
+      "place": { "en": "Allentown, Pennsylvania", "ar": "ألنتاون، بنسلفانيا" },
+      "title": { "en": "Learning the business, leading a community.", "ar": "تعلّم الأعمال وقيادة مجتمع." },
+      "lede": { "en": "Then I moved to the United States to study business.", "ar": "ثم انتقلت إلى الولايات المتحدة لدراسة إدارة الأعمال." },
+      "lines": {
+        "en": [
+          "Cedar Crest College, Allentown, Pennsylvania.",
+          "BBA in Business Administration, Minor in Accounting, May 2023.",
+          "President, Saudi Clubs Union in Eastern Pennsylvania: 10+ cultural events for about 500 Saudi students.",
+          "Treasurer, Muslim Students Association."
+        ],
+        "ar": [
+          "Cedar Crest College، ألنتاون، بنسلفانيا.",
+          "بكالوريوس إدارة الأعمال بتخصص فرعي في المحاسبة، مايو 2023.",
+          "رئيس اتحاد الأندية السعودية في شرق بنسلفانيا: أكثر من 10 فعاليات ثقافية لنحو 500 طالب سعودي.",
+          "أمين صندوق جمعية الطلاب المسلمين."
+        ]
+      },
+      "interaction": {
+        "en": "Autumn maple leaves drift down as you scroll.",
+        "ar": "أوراق خريف تتساقط مع التمرير."
+      },
+      "scene": "v05_college_hall",
+      "ground": "v13_ground_lawn",
+      "pose": "v02_pose_idle",
+      "outfit": null,
+      "sky": "09:00",
+      "logos": ["cedar-crest"],
+      "record": ["edu-bba", "svc-scu", "svc-msa"],
+      "extra": {
+        "type": "leaves"
+      }
+    },
+    {
+      "id": "03",
+      "time": "11:30",
+      "label": { "en": "Miami", "ar": "ميامي" },
+      "place": { "en": "Miami, Florida", "ar": "ميامي، فلوريدا" },
+      "title": { "en": "Mega events, by design.", "ar": "الفعاليات الكبرى تُصنع بالتخطيط." },
+      "lede": { "en": "Next, a master's in Miami, focused on mega events.", "ar": "بعدها الماجستير في ميامي، بتخصص إدارة الفعاليات الكبرى." },
+      "lines": {
+        "en": [
+          "FIU Chaplin School of Hospitality & Tourism Management, ranked #23 worldwide (QS 2026).",
+          "MS in Hospitality & Tourism Management, Mega Events Management. GPA 3.9, August 2026.",
+          "Applied work: Sandals strategic plan, Youth Fair feasibility study, FIFA World Cup 2026 sponsorship proposal.",
+          "Freelance business development consultant, 2025 to 2026."
+        ],
+        "ar": [
+          "كلية Chaplin للضيافة والسياحة في FIU، المرتبة 23 عالميا (QS 2026).",
+          "ماجستير العلوم في إدارة الضيافة والسياحة بتخصص إدارة الفعاليات الكبرى، بمعدل 3.9، أغسطس 2026.",
+          "مشاريع تطبيقية: خطة Sandals الاستراتيجية، ودراسة جدوى Youth Fair، ومقترح رعاية لكأس العالم FIFA 2026.",
+          "مستشار تطوير أعمال مستقل من 2025 إلى 2026."
+        ]
+      },
+      "interaction": {
+        "en": "Three project cards flip to reveal their headline figure.",
+        "ar": "بطاقات المشاريع تنقلب لتكشف الرقم الأبرز."
+      },
+      "scene": "v06_miami_school",
+      "ground": "v13_ground_promenade",
+      "pose": "v02_pose_idle",
+      "outfit": "gown",
+      "sky": "11:30",
+      "logos": ["fiu"],
+      "record": ["edu-ms", "prj-sandals", "prj-youthfair", "prj-fifa-sponsorship", "exp-consultant"],
+      "extra": {
+        "type": "cards",
+        "items": [
+          "prj-sandals",
+          "prj-youthfair",
+          "prj-fifa-sponsorship"
+        ],
+        "_note": "Project ids from record.json; each card flips to its figure (or its kind when it has no figure)."
+      }
+    },
+    {
+      "id": "04",
+      "time": "14:00",
+      "label": { "en": "Conference", "ar": "المؤتمر" },
+      "place": { "en": "Houston, then Auburn", "ar": "هيوستن ثم أوبرن" },
+      "title": { "en": "Two posters, two conferences.", "ar": "ملصقان بحثيان في مؤتمرين." },
+      "lines": {
+        "en": [
+          "Annual Graduate Education and Graduate Student Research Conference in Hospitality and Tourism.",
+          "January 2025, University of Houston: poster on burnout in hospitality.",
+          "January 2026, Auburn University: poster, Can We Plan Mega Events Using AI?"
+        ],
+        "ar": [
+          "المؤتمر السنوي للدراسات العليا وبحوث طلاب الدراسات العليا في الضيافة والسياحة.",
+          "يناير 2025، جامعة هيوستن: ملصق بحثي عن الاحتراق الوظيفي في الضيافة.",
+          "يناير 2026، جامعة أوبرن: ملصق بحثي بعنوان Can We Plan Mega Events Using AI?"
+        ]
+      },
+      "interaction": {
+        "en": "A presentation clicker switches the screen between the two posters.",
+        "ar": "زر جهاز عرض الشرائح يقلب بين الملصقين."
+      },
+      "scene": "v07_conference_stage",
+      "ground": null,
+      "pose": "v02_pose_present",
+      "outfit": null,
+      "sky": "14:00",
+      "logos": [],
+      "record": ["pres-auburn", "pres-houston"],
+      "extra": {
+        "type": "posters",
+        "items": [
+          {
+            "record": "pres-houston",
+            "idea": {
+              "en": "Burnout as a driver of employee turnover in hospitality.",
+              "ar": "الاحتراق الوظيفي بوصفه دافعا لدوران الموظفين في قطاع الضيافة."
+            },
+            "confirm": true,
+            "_check": "Key idea drafted from the poster title. Confirm it or write the poster's main finding."
+          },
+          {
+            "record": "pres-auburn",
+            "idea": {
+              "en": "UTAUT and managerial trust as drivers of AI adoption in mega events.",
+              "ar": "نظرية UTAUT والثقة الإدارية بوصفهما محركين لتبني الذكاء الاصطناعي في الفعاليات الكبرى."
+            }
+          }
+        ],
+        "_note": "Slides in this order; titles, venues and dates come from record.json presentations."
+      }
+    },
+    {
+      "id": "05",
+      "time": "20:00",
+      "label": { "en": "Matchday", "ar": "يوم المباراة" },
+      "place": { "en": "Stadium night, Miami", "ar": "الملعب ليلا، ميامي" },
+      "title": { "en": "Matchday.", "ar": "يوم المباراة." },
+      "lede": { "en": "While finishing my master's, I worked stadium events in Miami.", "ar": "وبالتزامن مع إنهاء الماجستير، عملت في فعاليات الملاعب في ميامي." },
+      "lines": {
+        "en": [
+          "Hard Rock Stadium, November 2025 to June 2026: VIP hospitality operations at Formula 1 and NFL events. Rockstar Racemaker Award.",
+          "FIFA World Cup 2026, Miami, June to July 2026: Guest Experience Team. Team MVP.",
+          "Ticketing, seating, dining, parking, shuttles and crowd flow."
+        ],
+        "ar": [
+          "ملعب Hard Rock، من نوفمبر 2025 إلى يونيو 2026: عمليات ضيافة كبار الزوار في فعاليات فورمولا 1 وNFL، وجائزة Rockstar Racemaker.",
+          "كأس العالم FIFA 2026، ميامي، من يونيو إلى يوليو 2026: فريق تجربة الزوار، وجائزة Team MVP.",
+          "التذاكر والمقاعد والمطاعم والمواقف والحافلات وتدفق الحشود."
+        ]
+      },
+      "interaction": {
+        "en": "Crowd flow simulation: open the gates and watch the dots move.",
+        "ar": "محاكاة تدفق الحشود: افتح البوابات وشاهد النقاط تتحرك."
+      },
+      "scene": "v08_stadium_night",
+      "ground": null,
+      "pose": "v02_pose_idle",
+      "outfit": "staff",
+      "sky": "20:00",
+      "logos": ["hard-rock-stadium"],
+      "record": ["exp-fifa", "exp-hardrock", "award-mvp", "award-racemaker"],
+      "extra": {
+        "type": "crowd",
+        "caption": {
+          "en": "Every mega event is a planning problem. My research asks when managers will trust AI to help solve it.",
+          "ar": "كل فعالية كبرى مسألة تخطيط، وبحثي يسأل: متى يثق المديرون بالذكاء الاصطناعي ليساعدهم على حلها؟"
+        },
+        "how": {
+          "en": "Each dot is a guest walking to the gates. Open more gates, or guide guests to the shortest queue, and see how the wait changes.",
+          "ar": "كل نقطة زائر يمشي نحو البوابات. افتح بوابات أكثر، أو وجّه الزوار إلى أقصر طابور، وشاهد كيف يتغير وقت الانتظار."
+        },
+        "_note": "An illustration, not real data. Photos come from content/photos.json."
+      }
+    },
+    {
+      "id": "06",
+      "time": "22:30",
+      "label": { "en": "Research desk", "ar": "مكتب البحث" },
+      "place": { "en": "The research desk", "ar": "مكتب البحث" },
+      "title": { "en": "After the final whistle, the question.", "ar": "بعد صافرة النهاية يبدأ السؤال." },
+      "lines": {
+        "en": [
+          "Working paper with Dr. Miranda Kitterlin-Lynch: Can We Plan Mega Events Using AI?",
+          "Framework: UTAUT and managerial trust as drivers of AI adoption. Two-phase design.",
+          "Status: manuscript in development.",
+          "Pilot study: Halal food awareness among hospitality and tourism students."
+        ],
+        "ar": [
+          "ورقة عمل مع Dr. Miranda Kitterlin-Lynch بعنوان Can We Plan Mega Events Using AI?",
+          "الإطار: نظرية UTAUT والثقة الإدارية بوصفهما محركين لتبني الذكاء الاصطناعي، بتصميم بحثي من مرحلتين.",
+          "الحالة: مخطوطة قيد التطوير.",
+          "دراسة تجريبية: الوعي بالطعام الحلال لدى طلاب الضيافة والسياحة."
+        ]
+      },
+      "interaction": {
+        "en": "The research model draws itself: construct boxes and arrows.",
+        "ar": "نموذج البحث يُبنى أمام الزائر: صناديق المتغيرات والأسهم ترسم نفسها."
+      },
+      "scene": "v09_research_desk",
+      "ground": null,
+      "pose": "v02_pose_notebook",
+      "outfit": null,
+      "sky": "22:30",
+      "logos": [],
+      "record": ["pub-ai", "prj-halal"],
+      "extra": {
+        "type": "model",
+        "title": {
+          "en": "Research model of the working paper",
+          "ar": "نموذج البحث في ورقة العمل"
+        },
+        "group": {
+          "en": "UTAUT",
+          "ar": "UTAUT"
+        },
+        "constructs": [
+          {
+            "en": "Performance expectancy",
+            "ar": "الأداء المتوقع"
+          },
+          {
+            "en": "Effort expectancy",
+            "ar": "الجهد المتوقع"
+          },
+          {
+            "en": "Social influence",
+            "ar": "التأثير الاجتماعي"
+          },
+          {
+            "en": "Facilitating conditions",
+            "ar": "الظروف الميسّرة"
+          },
+          {
+            "en": "Managerial trust",
+            "ar": "الثقة الإدارية"
+          }
+        ],
+        "intention": {
+          "en": "Behavioural intention",
+          "ar": "النية السلوكية"
+        },
+        "outcome": {
+          "en": "AI adoption in mega event planning",
+          "ar": "تبني الذكاء الاصطناعي في تخطيط الفعاليات الكبرى"
+        },
+        "_note": "The first four constructs form the UTAUT group; the last one stands apart. Edit the wording freely."
+      }
+    },
+    {
+      "id": "07",
+      "time": "23:15",
+      "label": { "en": "Gainesville", "ar": "غينزفيل" },
+      "place": { "en": "Gainesville, Florida", "ar": "غينزفيل، فلوريدا" },
+      "title": { "en": "Next stop: Gainesville.", "ar": "المحطة التالية: غينزفيل." },
+      "lines": {
+        "en": [
+          "University of Florida, PhD in Health & Human Performance.",
+          "Concentration: Tourism, Hospitality & Event Management.",
+          "The program plan includes HMG 6440, AI Revolutions and Applications in Tourism, Hospitality and Event Management."
+        ],
+        "ar": [
+          "جامعة فلوريدا، الدكتوراه في الصحة والأداء البشري.",
+          "التركيز: السياحة والضيافة وإدارة الفعاليات.",
+          "تتضمن خطة البرنامج مقرر HMG 6440 عن ثورات الذكاء الاصطناعي وتطبيقاته في السياحة والضيافة والفعاليات."
+        ]
+      },
+      "interaction": {
+        "en": "The card on the bench lifts: Reserved, next chapter. Read why UF.",
+        "ar": "ترتفع البطاقة على المقعد: محجوز للفصل التالي. اقرأ لماذا UF."
+      },
+      "scene": "v10_gainesville_oak",
+      "ground": null,
+      "pose": "v02_pose_idle",
+      "outfit": null,
+      "sky": "23:15",
+      "logos": [],
+      "record": [],
+      "extra": {
+        "type": "reserved",
+        "card": {
+          "en": "Reserved: next chapter",
+          "ar": "محجوز: الفصل التالي"
+        },
+        "chapter": 5,
+        "_note": "chapter: the number of the Brief chapter that \"Read why UF\" opens (## why UF THEM is the 5th)."
+      }
+    },
+    {
+      "id": "08",
+      "time": "23:59",
+      "label": { "en": "Red Sea", "ar": "البحر الأحمر" },
+      "place": { "en": "Red Sea shore", "ar": "شاطئ البحر الأحمر" },
+      "title": { "en": "The horizon: 2030 and 2034.", "ar": "الأفق: 2030 و2034." },
+      "lines": {
+        "en": [
+          "Saudi Vision 2030 puts tourism, events and AI at its centre, and Saudi Arabia hosts the FIFA World Cup 2034."
+        ],
+        "ar": [
+          "تضع رؤية السعودية 2030 السياحة والفعاليات والذكاء الاصطناعي في صدارة أولوياتها، وتستضيف المملكة كأس العالم FIFA 2034."
+        ]
+      },
+      "interaction": {
+        "en": "All stamps on the badge are complete: All Access unlocked.",
+        "ar": "تكتمل أختام الشارة ويظهر All Access unlocked."
+      },
+      "scene": "v11_redsea_horizon",
+      "ground": null,
+      "pose": "v02_pose_horizon",
+      "outfit": "thobe",
+      "sky": "23:59",
+      "logos": [],
+      "record": [],
+      "extra": {
+        "type": "horizon",
+        "poses": [
+          "v02_pose_horizon",
+          "v02_pose_wave"
+        ]
+      }
+    }
+  ]
+}

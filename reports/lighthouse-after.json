@@ -1,0 +1,100 @@
+[
+  {
+    "page": "/",
+    "performance": 99,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "1.7 s",
+    "cls": "0",
+    "tbt": "20 ms",
+    "bytes": 495,
+    "failing": [
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/brief/",
+    "performance": 98,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "2.5 s",
+    "cls": "0",
+    "tbt": "20 ms",
+    "bytes": 473,
+    "failing": [
+      "unused-css-rules",
+      "lcp-discovery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/record/",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "bytes": 229,
+    "failing": [
+      "unused-css-rules",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/ar/",
+    "performance": 99,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0.039",
+    "tbt": "100 ms",
+    "bytes": 395,
+    "failing": [
+      "forced-reflow-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/ar/brief/",
+    "performance": 99,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "2.2 s",
+    "cls": "0.004",
+    "tbt": "20 ms",
+    "bytes": 421,
+    "failing": [
+      "unused-css-rules",
+      "lcp-discovery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/ar/record/",
+    "performance": 96,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "2.7 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "bytes": 300,
+    "failing": [
+      "largest-contentful-paint",
+      "unused-css-rules",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+]

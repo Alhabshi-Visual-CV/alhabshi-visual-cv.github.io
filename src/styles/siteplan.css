@@ -1,0 +1,385 @@
+/* Site Plan (C05): the painted map in a dialog, opened from the top bar on every page.
+   The map is geography, so it is not mirrored in Arabic: spots use physical left and top, set in content/siteplan.json
+   as percentages (--x, --y, --d). Everything else uses logical properties. */
+
+.siteplan {
+  inline-size: min(78rem, calc(100% - 2 * var(--space-s)));
+  max-inline-size: none;
+  block-size: min(52rem, calc(100dvh - 2 * var(--space-s)));
+  max-block-size: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-l);
+  background: var(--c-cream);
+  color: var(--c-ink);
+  box-shadow: 0 2px 6px rgb(20 33 61 / 0.12), 0 24px 60px rgb(20 33 61 / 0.3);
+  opacity: 0;
+  scale: 0.96;
+  transition:
+    opacity 0.28s ease,
+    scale 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+}
+
+.siteplan[open] {
+  opacity: 1;
+  scale: 1;
+}
+
+@starting-style {
+  .siteplan[open] {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.siteplan::backdrop {
+  background: rgb(20 33 61 / 0);
+  transition:
+    background-color 0.28s ease,
+    overlay 0.28s allow-discrete,
+    display 0.28s allow-discrete;
+}
+
+.siteplan[open]::backdrop {
+  background: rgb(20 33 61 / 0.6);
+}
+
+@starting-style {
+  .siteplan[open]::backdrop {
+    background: rgb(20 33 61 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siteplan {
+    scale: none;
+    transition-duration: 0.01s;
+  }
+
+  .siteplan::backdrop {
+    transition-duration: 0.01s;
+  }
+}
+
+.siteplan__inner {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  block-size: 100%;
+}
+
+.siteplan__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-s);
+  border-block-end: 1px solid color-mix(in srgb, var(--c-ink) 12%, transparent);
+}
+
+.siteplan__head h2 {
+  margin: 0;
+  margin-inline-end: auto;
+  font-size: var(--step-2);
+}
+
+.siteplan__zoom {
+  display: flex;
+  gap: var(--space-3xs);
+}
+
+.siteplan__tool,
+.siteplan__close {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 1.5px solid var(--c-ink);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-ink);
+  font: 600 1.3rem/1 var(--font-mono);
+  cursor: pointer;
+}
+
+.siteplan__tool:hover,
+.siteplan__close:hover {
+  background: color-mix(in srgb, var(--c-sand) 70%, transparent);
+}
+
+.siteplan__tool[disabled] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.siteplan__head form {
+  margin: 0;
+}
+
+/* The map: a window onto a 3:2 painting that pans and zooms (siteplan.ts sets size and transform) */
+.siteplan__viewport {
+  position: relative;
+  overflow: hidden;
+  min-block-size: 0;
+  background: #efe2c4;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.siteplan__viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.siteplan__map {
+  position: absolute;
+  inset-block-start: 0;
+  left: 0;
+  inline-size: 100%;
+  aspect-ratio: 3 / 2;
+  transform-origin: 0 0;
+  container-type: inline-size;
+}
+
+.siteplan__map.is-easing {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siteplan__map.is-easing {
+    transition: none;
+  }
+}
+
+.siteplan__paper,
+.siteplan__paper img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.siteplan__paper img {
+  object-fit: cover;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.siteplan__spots,
+.siteplan__pages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One landmark per clearing: a square the size of the clearing, centred on it */
+.siteplan__spot {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  inline-size: calc(var(--d) * 1%);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+.siteplan__spot a {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--c-ink);
+  text-decoration: none;
+  -webkit-user-drag: none;
+}
+
+.siteplan__icon {
+  display: block;
+  inline-size: 74%;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.siteplan__icon img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  filter: drop-shadow(0 3px 3px rgb(60 40 10 / 0.3));
+  pointer-events: none;
+}
+
+.siteplan__spot a:hover .siteplan__icon,
+.siteplan__spot a:focus-visible .siteplan__icon {
+  transform: translateY(-4%) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siteplan__icon {
+    transition: none;
+  }
+
+  .siteplan__spot a:hover .siteplan__icon,
+  .siteplan__spot a:focus-visible .siteplan__icon {
+    transform: none;
+  }
+}
+
+.siteplan__spot a:focus-visible {
+  outline: 3px solid var(--c-teal);
+  outline-offset: 2px;
+}
+
+/* The label: plain text above the clearing, with a paper halo so it reads over the painting */
+.siteplan__label {
+  position: absolute;
+  inset-block-end: 96%;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  inline-size: max-content;
+  max-inline-size: 15cqi;
+  text-align: center;
+  line-height: 1.15;
+  text-shadow:
+    0 0 1px #fff6e0,
+    0 0 2px #fff6e0,
+    0 0 3px #fff6e0,
+    0 0 5px #fff6e0,
+    0 0 9px #fff6e0,
+    0 0 14px #fff6e0;
+}
+
+.siteplan__num {
+  color: var(--c-coral-ink);
+  font-family: var(--font-mono);
+  font-size: max(0.64rem, 1.2cqi);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.siteplan__name {
+  font-family: var(--font-display);
+  font-size: max(0.78rem, 1.65cqi);
+  font-weight: 600;
+}
+
+/* Visited: a small gold stamp at the clearing's upper corner */
+.siteplan__visited {
+  position: absolute;
+  inset-block-start: 4%;
+  right: 2%;
+  inline-size: 24%;
+}
+
+.siteplan__visited .icon {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  rotate: -12deg;
+  filter: drop-shadow(0 1px 1px rgb(60 40 10 / 0.35));
+}
+
+/* You are here: a coral pin under the current landmark */
+.siteplan__here {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc((var(--y) + var(--d) * 0.68) * 1%);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  margin: 0;
+  padding: 0.2em 0.6em 0.2em 0.35em;
+  border-radius: var(--radius-pill);
+  background: var(--c-ink);
+  color: var(--c-cream);
+  font-family: var(--font-mono);
+  font-size: max(0.62rem, 1.05cqi);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgb(20 33 61 / 0.3);
+}
+
+.siteplan__here .icon {
+  inline-size: 1.1em;
+  block-size: 1.45em;
+}
+
+.siteplan__here[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .siteplan__here .icon {
+    animation: here-bob 1.6s ease-in-out infinite;
+  }
+
+  @keyframes here-bob {
+    50% {
+      transform: translateY(-14%);
+    }
+  }
+}
+
+/* The Brief and the Record, on the map edge: --x and --y place them so they stay inside the paper */
+.siteplan__page {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  translate: calc(var(--x) * -1%) calc(var(--y) * -1%);
+}
+
+.siteplan__page .pill {
+  box-shadow: 0 0 0 2px rgb(255 244 214 / 0.8), 0 3px 10px rgb(20 33 61 / 0.3);
+  font-size: max(0.72rem, 1.2cqi);
+}
+
+.siteplan__hint {
+  display: none;
+  margin: 0;
+  padding: var(--space-2xs) var(--space-s);
+  color: var(--c-ink-soft);
+  font-size: var(--step--1);
+  text-align: center;
+}
+
+@media (pointer: coarse) {
+  .siteplan__hint {
+    display: block;
+  }
+}
+
+/* Phones: the dialog fills the screen and the map opens zoomed to its height, centred on where the visitor is */
+@media (max-width: 48rem) {
+  .siteplan {
+    inline-size: 100%;
+    block-size: 100dvh;
+    border-radius: 0;
+  }
+
+  .siteplan__head h2 {
+    font-size: var(--step-1);
+  }
+
+  .siteplan__tool,
+  .siteplan__close {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+  }
+
+  .siteplan__num {
+    font-size: max(0.55rem, 1.05cqi);
+  }
+
+  .siteplan__name {
+    font-size: max(0.62rem, 1.65cqi);
+  }
+}
+
+/* Beside an edge entry (on the Brief and Record pages), kept inside the paper like the entry itself */
+.siteplan__here--page {
+  translate: calc(var(--x) * -1%) 0;
+}

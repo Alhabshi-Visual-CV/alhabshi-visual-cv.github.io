@@ -1,0 +1,37 @@
+{
+  "name": "academic-cv",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Run of Show: Salem Alhabshi's interactive Academic CV and Statement of Purpose",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/pdf.mjs && node scripts/og.mjs",
+    "preview": "vite preview",
+    "assets:setup": "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt",
+    "assets": ".venv/bin/python scripts/process_assets.py",
+    "photos": ".venv/bin/python scripts/process_photos.py",
+    "siteplan": ".venv/bin/python scripts/siteplan_clearings.py",
+    "pdf": "node scripts/pdf.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "icons": ".venv/bin/python scripts/make_icons.py",
+    "og": "node scripts/og.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/reem-kufi": "^5.3.1",
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "lighthouse": "^13.9.1",
+    "marked": "^18.4.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

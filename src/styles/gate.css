@@ -1,0 +1,396 @@
+/* CUE 00, The Gate: the accreditation badge on its lanyard, the scanner and the two permanent links.
+   Without JavaScript and with reduced motion this is a still card; src/components/gate.ts adds the motion. */
+
+.gate {
+  --lanyard: 72px; /* lanyard length above the badge; the lanyard paths in templates.ts assume it */
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-s);
+  min-block-size: calc(100dvh - var(--topbar-h));
+  padding: 0 var(--gutter) var(--space-l);
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-mid) 55%, var(--sky-horizon));
+  overflow: clip; /* the swinging and dragged badge never adds scrollbars */
+}
+
+.gate__stage {
+  display: grid;
+  justify-items: center;
+  inline-size: 100%;
+}
+
+/* The pendulum swings around the point where the lanyard leaves the top of the screen. */
+.gate__pendulum {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-block-start: var(--lanyard);
+  transform-origin: 50% 0;
+}
+
+.gate__lanyard {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gate__lanyard path {
+  fill: none;
+  stroke: var(--c-coral);
+  stroke-width: 11;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 1px rgb(20 33 61 / 0.25));
+}
+
+.gate__badge {
+  position: relative;
+  z-index: 1;
+}
+
+.js .gate__badge {
+  cursor: grab;
+}
+
+.js .gate.is-dragging .gate__badge {
+  cursor: grabbing;
+}
+
+.badge__tilt,
+.badge {
+  transform-style: preserve-3d;
+}
+
+.badge {
+  position: relative;
+  inline-size: min(20rem, 84vw);
+}
+
+/* Metal clip where the lanyard meets the card */
+.badge__clip {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: -1.1rem;
+  inset-inline: 0;
+  inline-size: 2.4rem;
+  block-size: 1.7rem;
+  margin-inline: auto;
+  border-radius: 7px 7px 4px 4px;
+  background: linear-gradient(#e2cc85, #a88a2c);
+  box-shadow:
+    inset 0 -3px 0 rgb(0 0 0 / 0.15),
+    0 1px 2px rgb(20 33 61 / 0.3);
+  transform: translateZ(2px);
+}
+
+.badge__face {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow:
+    0 2px 4px rgb(20 33 61 / 0.1),
+    0 18px 40px rgb(20 33 61 / 0.22);
+  backface-visibility: hidden;
+}
+
+.badge__header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  block-size: 4.75rem;
+  padding: 1.1rem 1.1rem 0;
+  background: var(--c-teal);
+  color: var(--c-cream);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+html[lang='ar'] .badge__header {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+}
+
+.badge__header > span {
+  position: relative;
+}
+
+/* The punched slot for the clip */
+.badge__header::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.5rem;
+  inset-inline: 0;
+  inline-size: 2.6rem;
+  block-size: 0.5rem;
+  margin-inline: auto;
+  border-radius: var(--radius-pill);
+  background: rgb(10 20 40 / 0.45);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.5);
+}
+
+.badge__lattice {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  color: color-mix(in srgb, var(--c-cream) 26%, transparent);
+}
+
+.badge__photo {
+  position: relative;
+  display: block;
+  inline-size: 6.5rem;
+  aspect-ratio: 1;
+  margin: -2.9rem auto 0;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 16px;
+  background: var(--c-sand);
+  box-shadow: 0 3px 10px rgb(20 33 61 / 0.22);
+}
+
+.badge__photo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.badge__id {
+  padding: 0.8rem 1.25rem 0;
+  text-align: center;
+}
+
+.badge__id h1:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.badge__id h1 {
+  font-size: var(--step-3);
+  line-height: 1.1;
+}
+
+.badge__id p {
+  margin-block-start: 0.4rem;
+  font-size: var(--step--1);
+  line-height: 1.35;
+  color: var(--c-ink-soft);
+}
+
+.badge__access {
+  margin: 0.9rem 1.25rem 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: var(--c-navy);
+  color: var(--c-cream);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+html[lang='ar'] .badge__access {
+  font-family: var(--font-body);
+}
+
+.badge__focus {
+  padding: 0.8rem 1.25rem 0;
+  font-size: var(--step--1);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.badge__stamps ol {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.35rem;
+  margin: 0.9rem 0 0;
+  padding: 0.85rem 1.1rem 1.05rem;
+  border-block-start: 1px dashed var(--c-rule);
+  list-style: none;
+}
+
+.stamp {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1.5px dashed color-mix(in srgb, var(--c-gold) 75%, transparent);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: color-mix(in srgb, var(--c-wood) 70%, transparent);
+}
+
+/* Back of the badge, shown after the scan */
+.badge__back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-s);
+  padding: var(--space-m);
+  background: var(--c-navy);
+  color: var(--c-cream);
+  text-align: center;
+  transform: rotateY(180deg);
+}
+
+.badge__back .icon--dallah {
+  inline-size: 3rem;
+  block-size: 3rem;
+  color: var(--c-gold);
+}
+
+.badge__welcome {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  line-height: 1.1;
+}
+
+.badge__next {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: color-mix(in srgb, var(--c-cream) 80%, transparent);
+}
+
+/* ---------- Scanner ---------- */
+
+.gate__scanner {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-block-start: var(--space-m);
+  padding: 0.6rem 0.9rem;
+  border-radius: 14px;
+  background: var(--c-navy);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 6px 18px rgb(20 33 61 / 0.28);
+}
+
+.gate__slot {
+  position: relative;
+  inline-size: 5.5rem;
+  block-size: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: #0b1326;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6);
+}
+
+.gate__slot {
+  --flow: 1; /* the beam sweeps in the reading direction */
+}
+
+[dir='rtl'] .gate__slot {
+  --flow: -1;
+}
+
+.gate__slot::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 35%;
+  background: linear-gradient(90deg, transparent, rgb(224 122 95 / 0.9), transparent);
+  translate: calc(-110% * var(--flow)) 0;
+}
+
+.gate__scanner.is-armed .gate__slot::after {
+  animation: gate-beam 0.8s linear infinite;
+}
+
+.gate__led {
+  inline-size: 0.8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c-coral);
+  box-shadow:
+    0 0 0 3px rgb(224 122 95 / 0.25),
+    0 0 12px rgb(224 122 95 / 0.8);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.gate__scanner.is-granted .gate__led {
+  background: var(--c-go);
+  box-shadow:
+    0 0 0 3px rgb(76 175 122 / 0.3),
+    0 0 18px rgb(76 175 122 / 0.95);
+}
+
+@keyframes gate-beam {
+  to {
+    translate: calc(310% * var(--flow)) 0;
+  }
+}
+
+.gate__hint {
+  margin-block-start: var(--space-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.06em;
+  color: var(--c-ink-soft);
+}
+
+html[lang='ar'] .gate__hint {
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+}
+
+/* ---------- Actions under the badge ---------- */
+
+.gate__actions {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-s);
+}
+
+.gate__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-s);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c-cream) 85%, transparent);
+  font-size: var(--step--1);
+}
+
+.gate__links a {
+  color: var(--c-navy);
+  font-weight: 500;
+}
+
+/* Short screens: tighten so the scanner and the links stay in reach */
+@media (max-height: 44rem) {
+  .gate {
+    --lanyard: 40px;
+  }
+
+  .badge__header {
+    block-size: 4rem;
+  }
+
+  .badge__photo {
+    inline-size: 5rem;
+    margin-block-start: -2.25rem;
+  }
+
+  .gate__scanner {
+    margin-block-start: var(--space-s);
+  }
+}

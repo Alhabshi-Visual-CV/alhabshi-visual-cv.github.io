@@ -1,0 +1,86 @@
+/* Design tokens. Palette from PROJECT_BRIEF.md 4.2, fonts from 4.3. */
+
+:root {
+  /* Palette */
+  --c-teal: #1f6f78; /* Red Sea Teal: primary, links, the question chapter */
+  --c-coral: #e07a5f; /* Coral Stone: lanyard, emphasis, Al-Balad stones (decoration only on cream) */
+  --c-sand: #e9d8b4; /* Warm Sand: light backgrounds, ground */
+  --c-wood: #6b4226; /* Roshan Wood: warm text, frames */
+  --c-navy: #14213d; /* Night Navy: night, stadium, dark mode */
+  --c-cream: #fff4d6; /* Floodlight Cream: paper, floodlights */
+  --c-gold: #c9a227; /* Muted Gold: awards, stamps, 2034 */
+  --c-moss: #5b6b3a; /* Moss Green: Gainesville, UF chapter */
+  --c-go: #4caf7a; /* scanner light only: access granted */
+
+  /* Roles */
+  --c-ink: var(--c-navy);
+  --c-ink-soft: #3a4560;
+  --c-paper: var(--c-cream);
+  --c-link: var(--c-teal);
+  --c-coral-ink: #a8452d; /* coral dark enough for text on cream (5.4:1) */
+  --c-rule: color-mix(in srgb, var(--c-wood) 35%, transparent);
+  --focus-ring: var(--c-navy);
+  --focus-halo: var(--c-cream);
+
+  /* Type */
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-ar-body: 'IBM Plex Sans Arabic', 'IBM Plex Sans', 'Geeza Pro', Tahoma, sans-serif;
+  --font-ar-display: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+
+  --step--2: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.94rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.13rem + 0.35vw, 1.42rem);
+  --step-2: clamp(1.44rem, 1.32rem + 0.6vw, 1.8rem);
+  --step-3: clamp(1.73rem, 1.53rem + 1vw, 2.3rem);
+  --step-4: clamp(2.07rem, 1.75rem + 1.6vw, 2.95rem);
+  --step-5: clamp(2.49rem, 1.98rem + 2.5vw, 3.8rem);
+
+  --leading-tight: 1.15;
+  --leading: 1.6;
+
+  /* Space */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 6rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --measure: 68ch;
+
+  /* Shape */
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgb(20 33 61 / 0.08), 0 8px 24px rgb(20 33 61 / 0.12);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur: 300ms;
+  --dur-slow: 600ms;
+
+  /* Layers */
+  --topbar-h: 4rem;
+  --z-topbar: 50;
+  --z-skip: 60;
+}
+
+html[lang='ar'] {
+  --font-body: var(--font-ar-body);
+  --font-display: var(--font-ar-display);
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Sans Arabic', ui-monospace, monospace;
+}
+
+@media (max-width: 47.99rem) {
+  :root {
+    --topbar-h: 3.5rem;
+  }
+}

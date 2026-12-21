@@ -1,0 +1,458 @@
+/* The Brief (C06): the Statement of Purpose.
+   1. The plain article: without JavaScript, in "Plain text" mode and in print.
+   2. Chapters on colour fields (.is-rich, set by src/components/brief.ts): a field per chapter with paper grain, floating
+      objects in the margins, a circular wipe between chapters and a line by line reveal. With reduced motion the fields
+      and objects stay, without any movement. */
+
+/* ---------- 1. The plain article ---------- */
+
+.brief__text {
+  max-inline-size: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--gutter) var(--space-3xl);
+}
+
+.brief__text:focus {
+  outline: none;
+}
+
+.brief__chapter {
+  position: relative;
+  padding-block: var(--space-l);
+}
+
+.brief__chapter + .brief__chapter {
+  border-block-start: 1px solid var(--c-rule);
+}
+
+.brief__inner > * + * {
+  margin-block-start: var(--space-s);
+}
+
+.brief__raw {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--c-coral-ink);
+}
+
+.brief__title {
+  font-size: var(--step-5);
+}
+
+.brief__lede {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+html[lang='ar'] .brief__lede {
+  font-style: normal;
+}
+
+.brief__heading {
+  font-family: var(--font-mono);
+  font-size: var(--step-1);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+html[lang='ar'] .brief__heading {
+  font-family: var(--font-display);
+}
+
+.brief__hashes {
+  color: var(--c-coral-ink);
+}
+
+.brief__inner p {
+  font-size: var(--step-0);
+  line-height: var(--leading);
+}
+
+/* The highlight fades in after its words (brief.ts reveals them); a registered property lets it transition */
+@property --hl-on {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 45%;
+}
+
+.brief strong {
+  font-weight: inherit;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--hl, var(--c-coral)) var(--hl-on), transparent) 58%);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .brief.is-rich strong {
+    transition: --hl-on 0.8s var(--ease-out) 0.5s;
+  }
+
+  .brief.is-rich :not(.is-in) > strong {
+    --hl-on: 0%;
+  }
+}
+
+.brief__objects,
+.brief__wipe {
+  display: none;
+}
+
+.brief__signoff {
+  display: grid;
+  gap: var(--space-s);
+  padding-block: var(--space-xl) var(--space-l);
+}
+
+.brief__name {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-style: italic;
+}
+
+html[lang='ar'] .brief__name {
+  font-style: normal;
+}
+
+.brief__next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  padding: 0;
+  list-style: none;
+}
+
+/* Reading controls, at the foot of the screen */
+.brief__controls {
+  position: fixed;
+  z-index: 20;
+  inset-block-end: var(--space-s);
+  inset-inline: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3xs);
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 2 * var(--space-s));
+  margin-inline: auto;
+  padding: var(--space-3xs);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c-navy) 94%, transparent);
+  /* A light edge keeps the bar visible over the night field too */
+  box-shadow:
+    0 0 0 1px rgb(255 244 214 / 0.4),
+    0 6px 20px rgb(20 33 61 / 0.3);
+}
+
+.brief__controls .pill {
+  border-color: transparent;
+  background: transparent;
+  color: var(--c-cream);
+  font-size: var(--step--1);
+  --focus-ring: var(--c-gold);
+}
+
+.brief__controls .pill:hover,
+.brief__controls .pill[aria-pressed='true'],
+.brief__controls .pill[aria-expanded='true'] {
+  background: var(--c-cream);
+  color: var(--c-navy);
+}
+
+.brief__index {
+  position: relative;
+}
+
+.brief__index-list {
+  position: absolute;
+  inset-block-end: calc(100% + var(--space-2xs));
+  inset-inline-start: 0;
+  display: grid;
+  gap: 2px;
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 2 * var(--space-s));
+  margin: 0;
+  padding: var(--space-2xs);
+  border-radius: var(--radius-m);
+  background: var(--c-cream);
+  box-shadow: 0 10px 30px rgb(20 33 61 / 0.3);
+  list-style: none;
+}
+
+.brief__index-list[hidden] {
+  display: none;
+}
+
+.brief__index-list a {
+  display: block;
+  padding: 0.4em 0.7em;
+  border-radius: var(--radius-s);
+  color: var(--c-navy);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+html[lang='ar'] .brief__index-list a {
+  font-family: var(--font-body);
+}
+
+.brief__index-list a:hover,
+.brief__index-list a[aria-current='true'] {
+  background: color-mix(in srgb, var(--c-sand) 70%, transparent);
+}
+
+/* The running header in the top bar: the chapter heading as raw Markdown, typed in */
+.cue-label__typed {
+  font-family: var(--font-mono);
+  white-space: pre;
+}
+
+.cue-label__caret {
+  display: inline-block;
+  inline-size: 0.55ch;
+  block-size: 1.05em;
+  margin-inline-start: 1px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- 2. Chapters on colour fields ---------- */
+
+@media screen {
+  .brief.is-rich .brief__text {
+    max-inline-size: none;
+    padding: 0;
+  }
+
+  .brief.is-rich .brief__chapter {
+    isolation: isolate;
+    display: grid;
+    align-content: center;
+    min-block-size: calc(100svh - var(--topbar-h));
+    padding: var(--space-3xl) var(--gutter);
+    border: 0;
+    overflow: clip;
+    background: var(--prev);
+    color: var(--ink);
+  }
+
+  .brief.is-rich .brief__chapter--head {
+    background: var(--field);
+  }
+
+  /* Paper grain over every field: a dark fill shaped by a noise mask. A mask, not a background image, because
+     browsers count a background image as the page's largest paint and wait for it (C10: the Brief's LCP). */
+  .brief.is-rich .brief__chapter::after,
+  .brief.is-rich .brief__signoff::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: rgb(20 15 10);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0 0.04 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.06 0 0 0 0 0.04 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    opacity: 0.16;
+    mix-blend-mode: multiply;
+  }
+
+  /* The field grows as a circle from the chapter's first object (brief.ts drives the radius) */
+  .brief.is-rich .brief__wipe {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    background: var(--field);
+    clip-path: circle(var(--r, 145%) at var(--ox, 85%) var(--oy, 18%));
+  }
+
+  .brief.is-rich .brief__inner {
+    position: relative;
+    z-index: 1;
+    inline-size: 100%;
+    max-inline-size: 43rem;
+    margin-inline: auto;
+  }
+
+  .brief.is-rich .brief__inner > * + * {
+    margin-block-start: var(--space-m);
+  }
+
+  .brief.is-rich .brief__heading {
+    font-size: var(--step-2);
+  }
+
+  .brief.is-rich .brief__hashes,
+  .brief.is-rich .brief__raw {
+    color: inherit;
+    opacity: 0.6;
+  }
+
+  .brief.is-rich .brief__inner p:not(.brief__raw, .notice) {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1.55;
+  }
+
+  html[lang='ar'] .brief.is-rich .brief__inner p:not(.brief__raw, .notice) {
+    font-family: var(--font-ar-body);
+    line-height: 1.85;
+  }
+
+  .brief.is-rich .brief__title {
+    font-size: var(--step-5);
+  }
+
+  .brief.is-rich .brief__lede p {
+    font-size: var(--step-2);
+  }
+
+  /* Floating objects in the margins */
+  .brief.is-rich .brief__objects {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .brief.is-rich .brief__object {
+    position: absolute;
+    inline-size: clamp(5rem, 11vw, 10rem);
+    will-change: transform;
+  }
+
+  .brief.is-rich .brief__object--1 {
+    inset-block-start: 14%;
+    inset-inline-end: max(var(--gutter), calc(50% - 34rem));
+  }
+
+  .brief.is-rich .brief__object--2 {
+    inset-block-end: 12%;
+    inset-inline-start: max(var(--gutter), calc(50% - 34rem));
+  }
+
+  .brief.is-rich .brief__object-img {
+    display: block;
+  }
+
+  .brief.is-rich .brief__object-img img {
+    inline-size: 100%;
+    block-size: auto;
+    filter: drop-shadow(0 10px 14px rgb(20 33 61 / 0.28));
+  }
+
+  .brief.is-rich .brief__signoff {
+    position: relative;
+    isolation: isolate;
+    justify-items: center;
+    padding: var(--space-2xl) var(--gutter) calc(var(--space-3xl) + var(--space-l));
+    background: var(--field);
+    color: var(--ink);
+    text-align: center;
+  }
+
+  .brief.is-rich .brief__next {
+    justify-content: center;
+  }
+
+  /* Narrow screens: one small object, above the heading */
+  @media (max-width: 63.99rem) {
+    .brief.is-rich .brief__chapter {
+      align-content: start;
+      padding-block: calc(var(--space-3xl) + var(--space-l)) var(--space-2xl);
+    }
+
+    /* Objects keep to a small box above the heading, whatever their shape */
+    .brief.is-rich .brief__object {
+      inline-size: 5rem;
+      block-size: 5.5rem;
+    }
+
+    .brief.is-rich .brief__object-img,
+    .brief.is-rich .brief__object-img img {
+      block-size: 100%;
+    }
+
+    .brief.is-rich .brief__object-img img {
+      inline-size: 100%;
+      object-fit: contain;
+      object-position: top;
+    }
+
+    .brief.is-rich .brief__inner p:not(.brief__raw, .notice) {
+      font-size: 1.06rem;
+    }
+
+    html[lang='ar'] .brief.is-rich .brief__inner p:not(.brief__raw, .notice) {
+      line-height: 1.75;
+    }
+
+    .brief.is-rich .brief__object--1 {
+      inset-block-start: var(--space-m);
+      inset-inline-end: var(--gutter);
+    }
+
+    .brief.is-rich .brief__object--2 {
+      display: none;
+    }
+  }
+}
+
+/* The line by line reveal: words wait until their paragraph comes into view, a line at a time */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .brief.is-rich .w {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.45em);
+    transition:
+      opacity 0.5s var(--ease-out),
+      transform 0.6s var(--ease-out);
+    transition-delay: calc(var(--l, 0) * 70ms);
+  }
+
+  .brief.is-rich .is-in .w {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* In Arabic the words stay inline (fade only): an inline-block per word would break the order of English names */
+  html[lang='ar'] .brief.is-rich .w {
+    display: inline;
+  }
+
+  .brief.is-rich .brief__object-img {
+    animation: float 7s ease-in-out infinite alternate;
+  }
+
+  .brief.is-rich .brief__object--2 .brief__object-img {
+    animation-duration: 9s;
+    animation-delay: -3s;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(-6px) rotate(-3deg);
+    }
+
+    to {
+      transform: translateY(6px) rotate(3deg);
+    }
+  }
+}
+
+@media print {
+  .brief__controls,
+  .brief__objects,
+  .brief__wipe {
+    display: none !important;
+  }
+}

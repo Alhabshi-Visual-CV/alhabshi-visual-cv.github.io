@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Asset QA · Run of Show</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="./assets.css" />
+  </head>
+  <body>
+    <header class="qa-head">
+      <h1>Asset QA</h1>
+      <p>
+        Dev only (not part of the site build). Every processed asset from <code>npm run assets</code>, on a checkerboard and on each
+        sky preset, to spot green or magenta fringes. Click an image to inspect the full resolution master.
+      </p>
+      <div class="qa-tools">
+        <label>Kind <select id="kind"><option value="">All</option></select></label>
+        <label><input type="checkbox" id="flagged" /> Flagged only</label>
+        <span id="summary"></span>
+      </div>
+    </header>
+
+    <section class="qa-section" id="alignment" aria-labelledby="alignment-title">
+      <h2 id="alignment-title">Character alignment</h2>
+      <p>All poses and outfits share one canvas: feet on the coral line, head top on the teal line, torso centred. Play to flip through them; nothing should jump.</p>
+      <div class="qa-align">
+        <div class="qa-stage checker" id="stage"></div>
+        <div class="qa-stage checker" id="overlay"></div>
+      </div>
+      <p><button type="button" id="play">Play</button> <span id="pose-name" class="mono"></span></p>
+    </section>
+
+    <section class="qa-section" aria-labelledby="grid-title">
+      <h2 id="grid-title">All assets</h2>
+      <div class="qa-grid" id="grid"></div>
+    </section>
+
+    <dialog id="zoom">
+      <div class="qa-zoom-tools">
+        <span id="zoom-title" class="mono"></span>
+        <span id="zoom-bgs"></span>
+        <form method="dialog"><button>Close</button></form>
+      </div>
+      <div class="qa-zoom-body" id="zoom-body"><img id="zoom-img" alt="" /></div>
+    </dialog>
+
+    <script type="module" src="./assets.ts"></script>
+  </body>
+</html>

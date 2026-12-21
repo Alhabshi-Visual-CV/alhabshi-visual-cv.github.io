@@ -1,0 +1,123 @@
+[
+  {
+    "page": "/",
+    "performance": 66,
+    "accessibility": 98,
+    "bestPractices": 100,
+    "seo": 91,
+    "lcp": "1.9 s",
+    "cls": "0",
+    "tbt": "2,770 ms",
+    "bytes": 446,
+    "failing": [
+      "first-contentful-paint",
+      "speed-index",
+      "total-blocking-time",
+      "max-potential-fid",
+      "interactive",
+      "mainthread-work-breakdown",
+      "heading-order",
+      "hreflang",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/brief/",
+    "performance": 61,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 90,
+    "lcp": "4.2 s",
+    "cls": "0.932",
+    "tbt": "50 ms",
+    "bytes": 466,
+    "failing": [
+      "largest-contentful-paint",
+      "cumulative-layout-shift",
+      "interactive",
+      "layout-shifts",
+      "unused-css-rules",
+      "hreflang",
+      "cls-culprits-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/record/",
+    "performance": 96,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 90,
+    "lcp": "2.7 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "bytes": 205,
+    "failing": [
+      "largest-contentful-paint",
+      "unused-css-rules",
+      "hreflang",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/ar/",
+    "performance": 98,
+    "accessibility": 99,
+    "bestPractices": 100,
+    "seo": 91,
+    "lcp": "1.7 s",
+    "cls": "0.054",
+    "tbt": "40 ms",
+    "bytes": 1044,
+    "failing": [
+      "unsized-images",
+      "heading-order",
+      "hreflang",
+      "forced-reflow-insight",
+      "image-delivery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/ar/brief/",
+    "performance": 73,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 90,
+    "lcp": "2.4 s",
+    "cls": "0.942",
+    "tbt": "40 ms",
+    "bytes": 324,
+    "failing": [
+      "cumulative-layout-shift",
+      "layout-shifts",
+      "unused-css-rules",
+      "hreflang",
+      "cls-culprits-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/ar/record/",
+    "performance": 92,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 90,
+    "lcp": "3.3 s",
+    "cls": "0.019",
+    "tbt": "0 ms",
+    "bytes": 227,
+    "failing": [
+      "largest-contentful-paint",
+      "unused-css-rules",
+      "hreflang",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+]

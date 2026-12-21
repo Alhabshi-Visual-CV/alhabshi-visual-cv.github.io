@@ -1,0 +1,713 @@
+/* CUE 01 to CUE 08, The Route.
+   1. The cue stack: the layout without JavaScript, with reduced motion and in print.
+   2. The walk (.route.is-walk, screens only): src/components/route.ts pins a stage and reuses the cards as captions. */
+
+/* ---------- 1. The cue stack ---------- */
+
+.route {
+  padding: var(--space-2xl) var(--gutter);
+}
+
+.route__head {
+  max-inline-size: 60rem;
+  margin-inline: auto;
+  margin-block-end: var(--space-l);
+}
+
+.route__head h2 {
+  font-size: var(--step-4);
+}
+
+.cues {
+  display: grid;
+  gap: var(--space-l);
+  max-inline-size: 60rem;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.cue {
+  display: grid;
+  gap: var(--space-m);
+  padding: var(--space-l) var(--space-m);
+  border-radius: var(--radius-l);
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-mid) 60%, var(--sky-horizon));
+}
+
+.cue__scene {
+  display: block;
+}
+
+.cue__scene img {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.cue__scene--scene img {
+  aspect-ratio: 1914 / 822;
+  object-fit: cover;
+  border-radius: var(--radius-m);
+}
+
+.cue__scene--landmark {
+  justify-self: center;
+  inline-size: min(22rem, 75%);
+}
+
+.cue__card {
+  max-inline-size: 42rem;
+  padding: var(--space-m);
+  border-radius: var(--radius-m);
+  background: var(--c-cream);
+  box-shadow: var(--shadow-card);
+}
+
+.cue__stamp {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  color: var(--c-ink-soft);
+}
+
+/* The card names the full place after the time, so the short cue name (shown in the top bar) would repeat it */
+.cue__stamp .cue-label__sep--name,
+.cue__stamp .cue-label__name {
+  display: none;
+}
+
+.cue__title {
+  margin-block: var(--space-2xs) var(--space-s);
+  font-size: var(--step-3);
+}
+
+/* The sentence that ties a cue to the story: Salem's own voice, in the body face, above the timed log */
+.cue__title:has(+ .cue__lede) {
+  margin-block-end: var(--space-2xs);
+}
+
+.cue__lede {
+  margin-block-end: var(--space-s);
+  font-size: var(--step-0);
+  line-height: 1.45;
+}
+
+.cue__logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block-end: var(--space-s);
+}
+
+.cue__logo {
+  block-size: 2rem;
+  inline-size: auto;
+}
+
+.cue__log {
+  display: grid;
+  gap: var(--space-2xs);
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+html[lang='ar'] .cue__log {
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+}
+
+.cue__tc {
+  color: var(--c-coral-ink);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.cue__closing {
+  margin-block-start: var(--space-m);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+html[lang='ar'] .cue__closing {
+  font-style: normal;
+}
+
+.cue__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-block-start: var(--space-m);
+  padding: 0;
+  list-style: none;
+}
+
+.cue__more {
+  margin-block-start: var(--space-s);
+}
+
+.route:not(.is-walk) .cue__more {
+  display: none;
+}
+
+/* The record entries behind each cue: shown in the stack, in the drawer during the walk */
+.cue__details,
+.drawer__body {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.cue__details {
+  margin-block-start: var(--space-m);
+  padding-block-start: var(--space-s);
+  border-block-start: 1px dashed var(--c-rule);
+}
+
+.cue__entries {
+  display: grid;
+  gap: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.cue__entries .entry__title a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.cue__record {
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+/* Walk-only parts, hidden until the walk starts */
+.timeline[hidden],
+.route__hint[hidden] {
+  display: none;
+}
+
+/* ---------- 2. The walk ---------- */
+
+@media screen {
+  .route.is-walk {
+    padding: 0;
+    background: var(--c-navy);
+  }
+
+  .route.is-walk .route__head {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .route__stage {
+    --timeline-h: 2.75rem;
+    position: relative;
+    block-size: calc(100svh - var(--topbar-h));
+    overflow: hidden;
+    background: var(--c-navy);
+    touch-action: pan-y;
+    isolation: isolate;
+  }
+
+  .route__stage.is-dragging {
+    cursor: grabbing;
+  }
+
+  /* The world is laid out in physical pixels from the left (route.ts). Arabic mirrors it as a whole. */
+  .route__world {
+    position: absolute;
+    inset: 0;
+    direction: ltr;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  [dir='rtl'] .route__world {
+    transform: scaleX(-1);
+  }
+
+  .route__world img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    -webkit-user-drag: none;
+  }
+
+  .route__world picture {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    transition: opacity 0.4s var(--ease-out);
+  }
+
+  .route__world picture.is-loaded {
+    opacity: 1;
+  }
+
+  /* Sky */
+  .sky,
+  .sky__layer,
+  .sky__glow,
+  .sky__stars {
+    position: absolute;
+    inset: 0;
+  }
+
+  .sky__layer,
+  .sky__glow,
+  .sky__stars {
+    opacity: 0;
+    will-change: opacity;
+  }
+
+  .sky__glow {
+    background:
+      radial-gradient(60% 45% at 78% 105%, rgb(255 244 214 / 0.55), transparent 70%),
+      radial-gradient(35% 30% at 18% 100%, rgb(255 244 214 / 0.3), transparent 70%);
+  }
+
+  .sky__stars svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .sky__sun,
+  .sky__moon {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    border-radius: 50%;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .sky__sun {
+    inline-size: 11vmin;
+    aspect-ratio: 1;
+    margin: -5.5vmin 0 0 -5.5vmin;
+    background: radial-gradient(circle, #fff7e0 0 38%, rgb(255 222 160 / 0.75) 42%, rgb(255 210 140 / 0) 70%);
+  }
+
+  .sky__moon {
+    inline-size: 6vmin;
+    aspect-ratio: 1;
+    margin: -3vmin 0 0 -3vmin;
+    background: radial-gradient(circle at 42% 40%, #fffbe9, #f2e4bd 70%);
+    box-shadow: 0 0 4vmin rgb(255 244 214 / 0.45);
+  }
+
+  /* Moving layers */
+  .layer,
+  .panels {
+    position: absolute;
+    inset: 0;
+  }
+
+  .layer {
+    will-change: transform;
+  }
+
+  .layer > *,
+  .panel,
+  .cloud {
+    position: absolute;
+  }
+
+  .cloud {
+    color: #fff;
+    opacity: 0.55;
+  }
+
+  .cloud svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .prop--far {
+    filter: saturate(0.75) brightness(1.04);
+  }
+
+  .panel {
+    opacity: 0;
+    will-change: opacity, transform;
+  }
+
+  .panel img {
+    object-fit: cover;
+  }
+
+  .ground-strip {
+    background-repeat: repeat-x;
+    background-size: auto 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  }
+
+  .ground-strip--first {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--fade)), transparent);
+  }
+
+  .ground-strip--last {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade));
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade));
+  }
+
+  .ground-strip--first.ground-strip--last {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* The character */
+  .character {
+    position: absolute;
+    will-change: transform;
+  }
+
+  .character__body {
+    position: absolute;
+    inset: 0;
+  }
+
+  .character__body picture {
+    position: absolute;
+    inset: 0;
+    transition: none;
+  }
+
+  .character__body picture,
+  .character__body picture.is-loaded {
+    opacity: 0;
+  }
+
+  .character__body picture.is-on {
+    opacity: 1;
+  }
+
+  /* Timeline under the top bar */
+  .timeline {
+    position: absolute;
+    z-index: 3;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: var(--timeline-h);
+    padding-inline: var(--gutter);
+    background: linear-gradient(to bottom, rgb(20 33 61 / 0.55), rgb(20 33 61 / 0));
+    color: var(--c-cream);
+  }
+
+  .timeline ol {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    block-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .timeline__track {
+    position: absolute;
+    inset-block-start: 0.85rem;
+    inset-inline: calc(var(--gutter) + (100% - 2 * var(--gutter)) / 18);
+    block-size: 2px;
+    border-radius: 2px;
+    background: rgb(255 244 214 / 0.35);
+  }
+
+  .timeline__fill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--c-coral);
+    transform: scaleX(0);
+    transform-origin: left;
+    will-change: transform;
+  }
+
+  [dir='rtl'] .timeline__fill {
+    transform-origin: right;
+  }
+
+  .timeline a {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.2rem;
+    block-size: 100%;
+    padding-block-start: 0.6rem;
+    color: inherit;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    text-shadow: 0 1px 2px rgb(20 33 61 / 0.6);
+  }
+
+  /* A soft backdrop: small cream text stays at least 5.8:1 over every sky preset, even a white one (C10) */
+  .timeline__time {
+    padding: 0.05em 0.4em;
+    border-radius: var(--radius-pill);
+    background: rgb(20 33 61 / 0.72);
+    text-shadow: none;
+  }
+
+  .timeline__tick {
+    inline-size: 0.6rem;
+    aspect-ratio: 1;
+    border: 2px solid var(--c-cream);
+    border-radius: 50%;
+    background: var(--c-navy);
+  }
+
+  .timeline a[aria-current] {
+    font-weight: 600;
+  }
+
+  .timeline a[aria-current] .timeline__tick {
+    border-color: var(--c-coral);
+    background: var(--c-coral);
+    box-shadow: 0 0 0 3px rgb(224 122 95 / 0.35);
+  }
+
+  .timeline a:hover .timeline__tick {
+    background: var(--c-cream);
+  }
+
+  /* Captions: the cue cards, one on show at a time */
+  .route.is-walk .cues {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: block;
+    max-inline-size: none;
+    pointer-events: none;
+  }
+
+  /* Each caption is a column over the whole stage: the card, then its cue's interaction (C04, extras.css).
+     Only the card and the interaction's own controls take the pointer; the rest of the stage stays draggable. */
+  .route.is-walk .cue {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-xs);
+    padding: calc(var(--timeline-h) + var(--space-xs)) var(--gutter) var(--space-m);
+    border-radius: 0;
+    background: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .route.is-walk .cue.cue--low {
+    justify-content: flex-end;
+  }
+
+  .route.is-walk .cue__card,
+  .route.is-walk .cue__extra {
+    flex: none;
+    inline-size: min(31rem, 44%);
+  }
+
+  .route.is-walk .cue__card {
+    flex: 0 1 auto;
+    min-block-size: 0;
+  }
+
+  .route.is-walk .cue.is-active .cue__card {
+    pointer-events: auto;
+  }
+
+  /* Headings that receive focus only to move the reading position need no ring */
+  .route.is-walk .cue__title:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .route.is-walk .cue__scene,
+  .route.is-walk .cue__details {
+    display: none;
+  }
+
+  .route.is-walk .cue__card {
+    overflow: auto;
+    padding: var(--space-s) var(--space-m) var(--space-m);
+    background: color-mix(in srgb, var(--c-cream) 94%, transparent);
+    box-shadow: 0 2px 4px rgb(20 33 61 / 0.12), 0 14px 34px rgb(20 33 61 / 0.24);
+  }
+
+  .route.is-walk .cue__title {
+    margin-block: var(--space-3xs) var(--space-xs);
+    font-size: var(--step-2);
+    line-height: 1.15;
+  }
+
+  .route.is-walk .cue__log {
+    gap: var(--space-3xs);
+    line-height: 1.45;
+  }
+
+  .route.is-walk .cue__title:has(+ .cue__lede) {
+    margin-block-end: var(--space-3xs);
+  }
+
+  .route.is-walk .cue__lede {
+    margin-block-end: var(--space-xs);
+  }
+
+  .route.is-walk .cue__closing {
+    margin-block-start: var(--space-s);
+    font-size: var(--step-1);
+  }
+
+  .route.is-walk .cue__actions {
+    margin-block-start: var(--space-s);
+  }
+
+  /* Phones held upright: the caption spans the top, the character walks below it */
+  @media (max-aspect-ratio: 4 / 5) {
+    .route.is-walk .cue,
+    .route.is-walk .cue.cue--low {
+      justify-content: flex-start;
+      padding: calc(var(--timeline-h) + var(--space-2xs)) var(--space-s) var(--space-s);
+    }
+
+    .route.is-walk .cue__card,
+    .route.is-walk .cue__extra {
+      inline-size: 100%;
+    }
+
+    /* The interaction docks at the bottom, under the caption and beside the character */
+    .route.is-walk .cue__extra {
+      margin-block-start: auto;
+    }
+
+    .route.is-walk .cue__card {
+      max-block-size: 47svh;
+      padding: var(--space-xs) var(--space-s) var(--space-s);
+    }
+
+    .route.is-walk .cue__stamp {
+      font-size: 0.72rem;
+    }
+
+    .route.is-walk .cue__log {
+      font-size: 0.8rem;
+      line-height: 1.35;
+    }
+
+    .route.is-walk .cue__title:has(+ .cue__lede) {
+      margin-block-end: 0;
+    }
+
+    .route.is-walk .cue__lede {
+      margin-block-end: var(--space-3xs);
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+
+    html[lang='ar'] .route.is-walk .cue__log {
+      font-size: 0.92rem;
+    }
+  }
+
+  .route__hint {
+    position: absolute;
+    z-index: 2;
+    inset-block-end: var(--space-s);
+    inset-inline: 0;
+    inline-size: fit-content;
+    max-inline-size: calc(100% - 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 0.35em 1em;
+    border-radius: var(--radius-pill);
+    background: rgb(20 33 61 / 0.6);
+    color: var(--c-cream);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-shadow: 0 1px 3px rgb(20 33 61 / 0.8);
+    pointer-events: none;
+  }
+
+  html[lang='ar'] .route__hint {
+    font-family: var(--font-body);
+  }
+
+  /* The drawer behind "More" */
+  .drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline: auto 0;
+    inline-size: min(30rem, 92vw);
+    max-inline-size: none;
+    block-size: 100%;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--c-cream);
+    color: var(--c-ink);
+    box-shadow: -12px 0 40px rgb(20 33 61 / 0.25);
+    overflow: auto;
+  }
+
+  .drawer[open] {
+    animation: drawer-in 0.35s var(--ease-out);
+  }
+
+  [dir='rtl'] .drawer[open] {
+    animation-name: drawer-in-rtl;
+  }
+
+  .drawer::backdrop {
+    background: rgb(20 33 61 / 0.5);
+  }
+
+  .drawer__head {
+    position: sticky;
+    z-index: 1;
+    inset-block-start: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding: var(--space-s) var(--space-m);
+    border-block-end: 1px solid var(--c-rule);
+    background: var(--c-cream);
+  }
+
+  .drawer__title {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.04em;
+  }
+
+  .drawer__body {
+    padding: var(--space-m);
+  }
+
+  @keyframes drawer-in {
+    from {
+      translate: 100% 0;
+    }
+  }
+
+  @keyframes drawer-in-rtl {
+    from {
+      translate: -100% 0;
+    }
+  }
+}

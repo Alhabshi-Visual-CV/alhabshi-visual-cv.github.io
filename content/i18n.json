@@ -1,0 +1,298 @@
+{
+  "_note": "Every UI string, English and Arabic. Arabic is Modern Standard Arabic; digits are converted to Eastern Arabic at render time. Arabic strings are drafts until approved in C08.",
+  "en": {
+    "skip": {
+      "cv": "Skip to CV",
+      "statement": "Read the Statement"
+    },
+    "nav": {
+      "label": "Site",
+      "home": "Back to the start",
+      "sitePlan": "Site Plan",
+      "brief": "Brief",
+      "cv": "CV (PDF)",
+      "cvShort": "CV",
+      "record": "The Record",
+      "menu": "Menu",
+      "close": "Close",
+      "langSwitch": "Switch to Arabic:",
+      "sound": "Sound"
+    },
+    "cue": "CUE",
+    "sep": "·",
+    "runOfShow": "RUN OF SHOW",
+    "sections": {
+      "gate": "The Gate",
+      "route": "The Route",
+      "brief": "The Brief",
+      "record": "The Record",
+      "sitePlan": "Site Plan"
+    },
+    "pages": {
+      "route": {
+        "title": "Salem Alhabshi · Run of Show",
+        "description": "Academic CV and Statement of Purpose of Salem Alhabshi, hospitality and mega events researcher from Jeddah, applying to the PhD in Tourism, Hospitality & Event Management at the University of Florida.",
+        "cue": null
+      },
+      "brief": {
+        "title": "The Brief · Statement of Purpose · Salem Alhabshi",
+        "description": "Statement of Purpose of Salem Alhabshi for the PhD in Health & Human Performance, concentration in Tourism, Hospitality & Event Management, University of Florida.",
+        "cue": "# BRIEF.md"
+      },
+      "record": {
+        "title": "Academic CV · Salem Alhabshi",
+        "description": "Academic CV of Salem Alhabshi: MS in Hospitality & Tourism Management (Mega Events Management), FIU Chaplin School. Research on AI adoption in mega event planning.",
+        "cue": "RECORD · Academic CV"
+      }
+    },
+    "gate": {
+      "scan": "Scan to enter",
+      "welcome": "Welcome, delegate",
+      "drag": "Drag your badge to the scanner",
+      "stamps": "All Access stamps: {n} of 8 collected"
+    },
+    "route": {
+      "more": "More",
+      "readWhyUF": "Read why UF",
+      "timeline": "Run of show timeline",
+      "hint": "Scroll, swipe or use the arrow keys to walk",
+      "fullRecord": "Open The Record",
+      "camera": "Take a photo",
+      "photography": "Photography by Salem Alhabshi",
+      "poster": "Poster presentation",
+      "nextSlide": "Next slide",
+      "slideOf": "Slide {n} of {total}",
+      "gates": "Gates open",
+      "gates2": "2 gates",
+      "gates6": "6 gates",
+      "plan": "How guests are guided",
+      "static": "Fixed gate",
+      "adaptive": "Shortest queue",
+      "wait": "Wait for a new arrival",
+      "minutes": "{n} min",
+      "illustration": "Illustration, not real data.",
+      "photos": "Photos from the tournament and the stadium"
+    },
+    "siteplan": {
+      "youAreHere": "You are here",
+      "visited": "visited",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Show the whole map",
+      "hint": "Drag to move around the map, pinch to zoom.",
+      "pages": "More pages"
+    },
+    "brief": {
+      "title": "Statement of Purpose",
+      "skip": "Skip to the text",
+      "plain": "Plain text",
+      "pdf": "Download PDF",
+      "watch": "Watch",
+      "signoff": "Salem Alhabshi, Jeddah, December 2026",
+      "todo": "The Statement of Purpose is being written. The chapters below are placeholders.",
+      "index": "Contents",
+      "pause": "Pause",
+      "controls": "Reading controls",
+      "top": "Top"
+    },
+    "record": {
+      "subtitle": "Academic Curriculum Vitae",
+      "pdf": "Download PDF",
+      "present": "Present",
+      "current": "Current",
+      "arPending": "",
+      "headings": {
+        "researchInterests": "Research Interests",
+        "education": "Education",
+        "publications": "Publications and Manuscripts",
+        "presentations": "Conference Presentations",
+        "projects": "Research and Applied Projects",
+        "experience": "Professional Experience",
+        "awards": "Awards and Honours",
+        "certifications": "Certifications",
+        "service": "Leadership and Service",
+        "skills": "Research Skills",
+        "languages": "Languages",
+        "references": "References"
+      },
+      "txt": "Plain text CV",
+      "page": "Page"
+    },
+    "watch": {
+      "run": "Watch the run",
+      "controls": "Watch the run",
+      "pause": "Pause",
+      "play": "Play",
+      "previous": "Previous cue",
+      "next": "Next cue",
+      "exit": "Exit",
+      "done": "End of the run"
+    },
+    "contact": {
+      "title": "Contact",
+      "email": "Email",
+      "linkedin": "LinkedIn"
+    },
+    "footer": {
+      "pages": "Pages"
+    },
+    "dev": {
+      "confirm": "Needs your confirmation:"
+    },
+    "stamps": {
+      "unlocked": "All Access unlocked",
+      "toGate": "Your badge at the Gate"
+    },
+    "og": {
+      "alt": "{title}. Illustration: Salem Alhabshi walks along a seaside promenade at dusk toward a stadium on the horizon."
+    }
+  },
+  "ar": {
+    "skip": {
+      "cv": "انتقل إلى السيرة",
+      "statement": "اقرأ خطاب الغرض"
+    },
+    "nav": {
+      "label": "الموقع",
+      "home": "العودة إلى البداية",
+      "sitePlan": "خريطة الموقع",
+      "brief": "الخطاب",
+      "cv": "السيرة (PDF)",
+      "cvShort": "السيرة",
+      "record": "السجل",
+      "menu": "القائمة",
+      "close": "إغلاق",
+      "langSwitch": "التبديل إلى الإنجليزية:",
+      "sound": "الصوت"
+    },
+    "cue": "الإشارة",
+    "sep": "|",
+    "_sep": "A vertical bar, because a middle dot looks like the Eastern Arabic zero.",
+    "runOfShow": "جدول التشغيل",
+    "sections": {
+      "gate": "البوابة",
+      "route": "الطريق",
+      "brief": "الخطاب",
+      "record": "السجل",
+      "sitePlan": "خريطة الموقع"
+    },
+    "pages": {
+      "route": {
+        "title": "سالم الحبشي · جدول التشغيل",
+        "description": "السيرة الأكاديمية وخطاب الغرض لسالم الحبشي، الباحث في الضيافة والفعاليات الكبرى من جدة، المتقدم لبرنامج الدكتوراه في السياحة والضيافة وإدارة الفعاليات بجامعة فلوريدا.",
+        "cue": null
+      },
+      "brief": {
+        "title": "الخطاب · خطاب الغرض · سالم الحبشي",
+        "description": "خطاب الغرض لسالم الحبشي للتقديم على الدكتوراه في الصحة والأداء البشري بتركيز السياحة والضيافة وإدارة الفعاليات في جامعة فلوريدا.",
+        "cue": "# BRIEF.md"
+      },
+      "record": {
+        "title": "السيرة الأكاديمية · سالم الحبشي",
+        "description": "السيرة الأكاديمية لسالم الحبشي: ماجستير العلوم في إدارة الضيافة والسياحة بتخصص إدارة الفعاليات الكبرى من كلية Chaplin في FIU، وبحث في تبني الذكاء الاصطناعي في تخطيط الفعاليات الكبرى.",
+        "cue": "السجل · السيرة الأكاديمية"
+      }
+    },
+    "gate": {
+      "scan": "امسح للدخول",
+      "welcome": "مرحبا بك في الفعالية",
+      "drag": "اسحب شارتك إلى القارئ",
+      "stamps": "أختام الدخول الشامل: {n} من 8"
+    },
+    "route": {
+      "more": "المزيد",
+      "readWhyUF": "اقرأ لماذا UF",
+      "timeline": "الخط الزمني لجدول التشغيل",
+      "hint": "مرّر أو اسحب أو استخدم مفاتيح الأسهم لمتابعة الجولة",
+      "fullRecord": "افتح السجل",
+      "camera": "التقط صورة",
+      "photography": "من تصوير سالم الحبشي",
+      "poster": "عرض ملصق بحثي",
+      "nextSlide": "الشريحة التالية",
+      "slideOf": "الشريحة {n} من {total}",
+      "gates": "البوابات المفتوحة",
+      "gates2": "بوابتان",
+      "gates6": "6 بوابات",
+      "plan": "توجيه الزوار",
+      "static": "بوابة محددة",
+      "adaptive": "أقصر طابور",
+      "wait": "انتظار زائر يصل الآن",
+      "minutes": "{n} دقيقة",
+      "illustration": "محاكاة توضيحية، وليست بيانات حقيقية.",
+      "photos": "صور من البطولة والملعب"
+    },
+    "siteplan": {
+      "youAreHere": "أنت هنا",
+      "visited": "تمت زيارتها",
+      "zoomIn": "تكبير",
+      "zoomOut": "تصغير",
+      "fit": "اعرض الخريطة كاملة",
+      "hint": "اسحب للتنقل في الخريطة، وباعد بين إصبعين للتكبير.",
+      "pages": "صفحات أخرى"
+    },
+    "brief": {
+      "title": "خطاب الغرض",
+      "skip": "انتقل إلى النص",
+      "plain": "نص عادي",
+      "pdf": "تحميل PDF",
+      "watch": "مشاهدة",
+      "signoff": "سالم الحبشي، جدة، ديسمبر 2026",
+      "todo": "خطاب الغرض قيد الكتابة، والفصول أدناه عناوين مؤقتة.",
+      "index": "المحتويات",
+      "pause": "إيقاف مؤقت",
+      "controls": "أدوات القراءة",
+      "top": "البداية"
+    },
+    "record": {
+      "subtitle": "السيرة الذاتية الأكاديمية",
+      "pdf": "تحميل PDF",
+      "present": "حتى الآن",
+      "current": "حاليا",
+      "arPending": "",
+      "headings": {
+        "researchInterests": "الاهتمامات البحثية",
+        "education": "التعليم",
+        "publications": "المنشورات والمخطوطات",
+        "presentations": "العروض في المؤتمرات",
+        "projects": "المشاريع البحثية والتطبيقية",
+        "experience": "الخبرة المهنية",
+        "awards": "الجوائز والتكريمات",
+        "certifications": "الشهادات",
+        "service": "القيادة والخدمة",
+        "skills": "المهارات البحثية",
+        "languages": "اللغات",
+        "references": "المراجع"
+      },
+      "txt": "السيرة نصا عاديا (بالإنجليزية)",
+      "page": "صفحة"
+    },
+    "watch": {
+      "run": "شاهد الجولة",
+      "controls": "شاهد الجولة",
+      "pause": "إيقاف مؤقت",
+      "play": "تشغيل",
+      "previous": "الإشارة السابقة",
+      "next": "الإشارة التالية",
+      "exit": "خروج",
+      "done": "انتهت الجولة"
+    },
+    "contact": {
+      "title": "التواصل",
+      "email": "البريد الإلكتروني",
+      "linkedin": "LinkedIn"
+    },
+    "footer": {
+      "pages": "الصفحات"
+    },
+    "dev": {
+      "confirm": "بحاجة إلى تأكيدك:"
+    },
+    "stamps": {
+      "unlocked": "فُتح الدخول إلى جميع المناطق",
+      "toGate": "شارتك عند البوابة"
+    },
+    "og": {
+      "alt": "{title}. رسم توضيحي: سالم الحبشي يمشي على كورنيش بحري عند الغسق نحو ملعب في الأفق."
+    }
+  }
+}

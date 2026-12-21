@@ -1,0 +1,20 @@
+{
+  "_note": "Real photos for the Route (PROJECT_BRIEF.md C04). Put the files in content/photos, list them here with what they show, then run npm run photos. Blank frames show until a list has photos. Location data is stripped when the photos are processed.",
+  "_example": {
+    "file": "cue05_team_mvp_certificate.jpg",
+    "alt": {
+      "en": "FIFA World Cup 2026 Team MVP certificate",
+      "ar": "شهادة Team MVP في كأس العالم FIFA 2026"
+    }
+  },
+  "01": {
+    "frames": 3,
+    "items": [],
+    "_what": "Your photography (CUE 01 polaroids)."
+  },
+  "05": {
+    "frames": 4,
+    "items": [],
+    "_what": "Photos from the tournament and the stadium, plus the Team MVP certificate."
+  }
+}

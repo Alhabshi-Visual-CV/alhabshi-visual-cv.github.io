@@ -1,0 +1,214 @@
+:root {
+  --navy: #14213d;
+  --cream: #fff4d6;
+  --coral: #e07a5f;
+  --teal: #1f6f78;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  color: var(--navy);
+  background: #f6f1e6;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem;
+}
+
+h1,
+h2 {
+  margin: 0 0 0.5rem;
+}
+
+p {
+  max-width: 75ch;
+}
+
+.mono,
+code {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 0.85em;
+}
+
+.qa-head {
+  margin: -1.5rem -1.5rem 1.5rem;
+  padding: 1rem 1.5rem;
+  background: #f6f1e6ee;
+  border-bottom: 1px solid #0002;
+  backdrop-filter: blur(6px);
+}
+
+.qa-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.qa-section {
+  margin-bottom: 2.5rem;
+}
+
+.checker {
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #d9d9d9 25%, transparent 25%),
+    linear-gradient(-45deg, #d9d9d9 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d9d9d9 75%),
+    linear-gradient(-45deg, transparent 75%, #d9d9d9 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.qa-align {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.qa-stage {
+  position: relative;
+  height: 520px;
+  border: 1px solid #0003;
+}
+
+.qa-stage img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: auto;
+}
+
+.qa-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px dashed;
+}
+
+.qa-line--base {
+  border-color: var(--coral);
+}
+
+.qa-line--head {
+  border-color: var(--teal);
+}
+
+.qa-line--axis {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  right: auto;
+  width: 0;
+  height: auto;
+  border-top: 0;
+  border-left: 1px dashed #0006;
+}
+
+.qa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1rem;
+}
+
+.qa-card {
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px #0002;
+}
+
+.qa-card.is-flagged {
+  outline: 3px solid var(--coral);
+}
+
+.qa-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.qa-meta {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.8rem;
+  color: #3a4560;
+}
+
+.qa-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.qa-main img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.qa-main--tile {
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: auto 100%;
+}
+
+.qa-skies {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.qa-sky {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.qa-sky img {
+  max-width: 92%;
+  max-height: 92%;
+}
+
+#zoom {
+  width: 96vw;
+  height: 94vh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+}
+
+.qa-zoom-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  border-bottom: 1px solid #0002;
+}
+
+.qa-zoom-tools form {
+  margin-left: auto;
+}
+
+.qa-zoom-tools button {
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.qa-zoom-body {
+  height: calc(100% - 3rem);
+  overflow: auto;
+}
+
+.qa-zoom-body img {
+  display: block;
+  margin: 1rem auto;
+}

@@ -1,0 +1,79 @@
+{
+  "_note": "Site Plan (C05). spots: one per cue, in cue order; x and y are the centre of the clearing on the map and d its diameter, all in percent of the map width (x, d) or height (y). Tune them by hand; scripts/siteplan_clearings.py found the first values. pages: where the two edge entries sit, in the same units.",
+  "map": "v14_site_plan_empty",
+  "spots": [
+    {
+      "cue": "00",
+      "icon": "v15_01",
+      "x": 21.6,
+      "y": 78.7,
+      "d": 13.4
+    },
+    {
+      "cue": "01",
+      "icon": "v15_02",
+      "x": 49.7,
+      "y": 79.0,
+      "d": 13.5
+    },
+    {
+      "cue": "02",
+      "icon": "v15_03",
+      "x": 76.9,
+      "y": 79.0,
+      "d": 13.6
+    },
+    {
+      "cue": "03",
+      "icon": "v15_04",
+      "x": 78.2,
+      "y": 49.6,
+      "d": 13.1
+    },
+    {
+      "cue": "04",
+      "icon": "v15_05",
+      "x": 50.1,
+      "y": 49.3,
+      "d": 12.9
+    },
+    {
+      "cue": "05",
+      "icon": "v15_06",
+      "x": 21.0,
+      "y": 49.5,
+      "d": 12.9
+    },
+    {
+      "cue": "06",
+      "icon": "v15_07",
+      "x": 21.1,
+      "y": 22.7,
+      "d": 12.6
+    },
+    {
+      "cue": "07",
+      "icon": "v15_08",
+      "x": 50.1,
+      "y": 23.1,
+      "d": 12.7
+    },
+    {
+      "cue": "08",
+      "icon": "v15_09",
+      "x": 76.8,
+      "y": 22.9,
+      "d": 12.6
+    }
+  ],
+  "pages": {
+    "brief": {
+      "x": 3,
+      "y": 4
+    },
+    "record": {
+      "x": 97,
+      "y": 4
+    }
+  }
+}

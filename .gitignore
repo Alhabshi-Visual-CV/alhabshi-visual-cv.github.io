@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+.DS_Store
+*.log
+# Rebuilt by the deploy workflow from assets/raw (npm run assets)
+assets/processed/
+# Salem's planning document: application strategy and supervisors not yet contacted. Kept on this computer only.
+PROJECT_BRIEF.md
+.claude/settings.local.json

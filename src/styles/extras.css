@@ -1,0 +1,950 @@
+/* CUE 01 to 08: the small interaction at each cue (build prompt C04).
+   1. Still versions, in the cue stack (no JavaScript, reduced motion, print).
+   2. Live versions during the walk (.route.is-walk), driven by src/components/extras.ts.
+   Motion is transform and opacity only. */
+
+/* ---------- 1. Still versions ---------- */
+
+.cue__extra {
+  display: grid;
+  gap: var(--space-s);
+  max-inline-size: 42rem;
+}
+
+.route:not(.is-walk) .walk-only {
+  display: none;
+}
+
+/* Photos: Salem's own, or blank frames with a camera outline until he adds them */
+.photo {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--c-sand);
+}
+
+.photo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.photo--empty {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--c-sand) 65%, #fff);
+  color: color-mix(in srgb, var(--c-wood) 45%, transparent);
+}
+
+.photo--empty .icon {
+  inline-size: 34%;
+  block-size: auto;
+}
+
+/* CUE 01: polaroids */
+.polaroids {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.polaroid {
+  inline-size: 9rem;
+  padding: 0.5rem 0.5rem 1.7rem;
+  border-radius: 3px;
+  background: #fffdf6;
+  box-shadow: 0 1px 2px rgb(20 33 61 / 0.15), 0 10px 22px rgb(20 33 61 / 0.18);
+  rotate: -3deg;
+}
+
+.polaroid:nth-child(2) {
+  rotate: 2deg;
+}
+
+.polaroid:nth-child(3) {
+  rotate: -1deg;
+}
+
+/* CUE 02: three still leaves */
+.leaves-still {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-m);
+}
+
+.leaf-still {
+  inline-size: 1.7rem;
+  block-size: 1.7rem;
+  fill: var(--c-coral);
+  rotate: -18deg;
+}
+
+.leaf-still--b {
+  fill: var(--c-gold);
+  rotate: 24deg;
+  translate: 0 0.5rem;
+}
+
+.leaf-still--c {
+  fill: #b5562f;
+  rotate: -40deg;
+}
+
+/* CUE 03: project cards, figure and all */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project__card {
+  display: grid;
+  gap: var(--space-2xs);
+  block-size: 100%;
+  padding: var(--space-xs) var(--space-s);
+  border-radius: var(--radius-m);
+  background: var(--c-cream);
+  box-shadow: var(--shadow-card);
+  text-align: start;
+}
+
+.project__face {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+}
+
+.project__kind {
+  color: var(--c-coral-ink);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.02em;
+}
+
+.project__title {
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  line-height: 1.2;
+}
+
+.project__figure {
+  color: var(--c-teal);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.project__note {
+  font-size: var(--step--1);
+  line-height: 1.3;
+}
+
+/* CUE 04: poster slides */
+.slides {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.slide {
+  padding: var(--space-s) var(--space-m);
+  border-inline-start: 4px solid var(--c-coral);
+  border-radius: var(--radius-m);
+  background: #fffdf6;
+  box-shadow: var(--shadow-card);
+}
+
+.slide__label,
+.slide__date {
+  color: var(--c-coral-ink);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.06em;
+}
+
+.slide__label {
+  text-transform: uppercase;
+}
+
+.slide__title {
+  margin-block: var(--space-3xs) var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  line-height: 1.2;
+}
+
+.slide__authors,
+.slide__venue {
+  color: var(--c-ink-soft);
+  font-size: var(--step--1);
+  line-height: 1.4;
+}
+
+.slide__idea {
+  margin-block: var(--space-2xs);
+  font-family: var(--font-display);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+html[lang='ar'] .slide__idea {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.slide__venue {
+  font-size: var(--step--2);
+}
+
+.slide__date {
+  margin-block-start: var(--space-3xs);
+}
+
+/* CUE 05: the crowd panel, a light card like the others, since the night scenes behind it are dark */
+.crowd {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-s);
+  border-radius: var(--radius-m);
+  background: #fffdf6;
+  color: var(--c-ink);
+  box-shadow: var(--shadow-card);
+}
+
+.crowd__caption {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-style: italic;
+  line-height: 1.3;
+}
+
+html[lang='ar'] .crowd__caption {
+  font-style: normal;
+  font-weight: 500;
+}
+
+.crowd__photos {
+  display: flex;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crowd__photo {
+  inline-size: 5rem;
+  padding: 0.25rem;
+  border-radius: 3px;
+  background: #fffdf6;
+  box-shadow: 0 1px 2px rgb(20 33 61 / 0.15), 0 6px 14px rgb(20 33 61 / 0.16);
+}
+
+/* CUE 06: the research model */
+.model {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: var(--space-s);
+  border-radius: var(--radius-m);
+  background: #fffdf6;
+  box-shadow: var(--shadow-card);
+  container-type: inline-size;
+}
+
+.model__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+.model__svg--compact {
+  display: none;
+}
+
+@container (max-width: 26rem) {
+  .model__svg--wide {
+    display: none;
+  }
+
+  .model__svg--compact {
+    display: block;
+  }
+}
+
+.model__box rect {
+  fill: #fffdf6;
+  stroke: var(--c-wood);
+  stroke-width: 1.2;
+}
+
+.model__box text {
+  fill: var(--c-ink);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.model__box--trust rect {
+  stroke: var(--c-coral);
+  stroke-width: 1.8;
+}
+
+.model__box--intention rect {
+  fill: var(--c-teal);
+  stroke: none;
+}
+
+.model__box--outcome rect {
+  fill: var(--c-navy);
+  stroke: var(--c-gold);
+  stroke-width: 1.5;
+}
+
+.model__box--intention text,
+.model__box--outcome text {
+  fill: var(--c-cream);
+}
+
+.model__group rect {
+  fill: color-mix(in srgb, var(--c-sand) 30%, transparent);
+  stroke: color-mix(in srgb, var(--c-wood) 55%, transparent);
+  stroke-dasharray: 4 4;
+}
+
+.model__group text {
+  fill: var(--c-coral-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.model__arrow {
+  stroke: var(--c-wood);
+  stroke-width: 1.5;
+}
+
+.model__svg marker path {
+  fill: var(--c-wood);
+}
+
+.model__caption {
+  color: var(--c-ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+}
+
+html[lang='ar'] .model__caption {
+  font-family: var(--font-body);
+}
+
+/* CUE 07: the reserved card on the bench */
+.reserved-card {
+  justify-self: start;
+  padding: var(--space-xs) var(--space-m);
+  border: 1px solid var(--c-rule);
+  border-radius: 4px;
+  background: #fffdf6;
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-style: italic;
+}
+
+html[lang='ar'] .reserved-card {
+  font-style: normal;
+}
+
+.reserved__link {
+  margin: 0;
+}
+
+/* The night scene behind it is navy too */
+.reserved__link .pill--primary {
+  box-shadow: 0 0 0 2px rgb(255 244 214 / 0.75);
+}
+
+@media print {
+  .polaroids[aria-hidden='true'],
+  .crowd__photos[aria-hidden='true'],
+  .leaves-still {
+    display: none;
+  }
+}
+
+/* ---------- 2. Live versions, during the walk ---------- */
+
+@media screen {
+  .route.is-walk .cue.is-active .cue__extra > :not(.camera-flash, .polaroids),
+  .route.is-walk .cue.is-active .polaroid {
+    pointer-events: auto;
+  }
+
+  .route.is-walk .extra--leaves,
+  .route.is-walk .extra--camera {
+    display: contents;
+  }
+
+  .route.is-walk .leaves-still {
+    display: none;
+  }
+
+  /* Layers the walk adds over the world: falling leaves (CUE 02) and the crowd (CUE 05) */
+  .leaves,
+  .crowd-canvas {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .leaves {
+    overflow: hidden;
+  }
+
+  .leaf {
+    position: absolute;
+    inset: 0 auto auto 0;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .leaf svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .crowd-canvas {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* CUE 01: the camera in the character's hands, the flash, the polaroids */
+  .camera-spot {
+    position: absolute;
+    inset: 0 auto auto 0;
+    display: grid;
+    justify-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--c-cream);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s var(--ease-out),
+      visibility 0s 0.3s;
+  }
+
+  .camera-spot.is-ready {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s var(--ease-out);
+  }
+
+  .camera-spot__ring {
+    inline-size: 100%;
+    block-size: 100%;
+    border: 2px solid var(--c-cream);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgb(20 33 61 / 0.35);
+    animation: camera-pulse 1.8s var(--ease-out) infinite;
+  }
+
+  /* Without a camera in hand (the thobe), the button carries its own camera */
+  .camera-spot__icon {
+    display: none;
+  }
+
+  .camera-spot--icon .camera-spot__icon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--c-navy);
+  }
+
+  .camera-spot--icon .camera-spot__icon .icon {
+    inline-size: 58%;
+    block-size: 58%;
+  }
+
+  /* Beside the camera, on the side the character faces */
+  .camera-spot__label {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(100% + 0.4rem);
+    translate: 0 -50%;
+    padding: 0.2em 0.7em;
+    border-radius: var(--radius-pill);
+    background: var(--c-navy);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  html[lang='ar'] .camera-spot__label {
+    font-family: var(--font-body);
+  }
+
+  .camera-spot:hover .camera-spot__ring,
+  .camera-spot:focus-visible .camera-spot__ring {
+    border-color: var(--c-coral);
+  }
+
+  @keyframes camera-pulse {
+    0% {
+      transform: scale(0.92);
+      opacity: 1;
+    }
+
+    70%,
+    100% {
+      transform: scale(1.18);
+      opacity: 0.35;
+    }
+  }
+
+  .camera-flash {
+    position: absolute;
+    inset: 0;
+    background: #fffdf2;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .route.is-walk .polaroids {
+    position: absolute;
+    inset: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .route.is-walk .polaroid {
+    position: absolute;
+    inset: 0 auto auto 0;
+    inline-size: var(--polaroid-w, 9rem);
+    rotate: none;
+    opacity: 0;
+    visibility: hidden;
+    will-change: transform, opacity;
+  }
+
+  .route.is-walk .polaroid.is-out {
+    visibility: visible;
+  }
+
+  /* CUE 03: cards that flip to their figure */
+  .route.is-walk .projects {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .route.is-walk .project {
+    perspective: 800px;
+  }
+
+  .route.is-walk .project__card {
+    display: grid;
+    inline-size: 100%;
+    min-block-size: 7.25rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.6s var(--ease-out);
+  }
+
+  .route.is-walk .project__face {
+    grid-area: 1 / 1;
+    align-content: center;
+    padding: var(--space-xs);
+    border-radius: var(--radius-m);
+    background: color-mix(in srgb, var(--c-cream) 96%, transparent);
+    box-shadow: 0 2px 4px rgb(20 33 61 / 0.12), 0 10px 24px rgb(20 33 61 / 0.22);
+    backface-visibility: hidden;
+  }
+
+  .route.is-walk .project__back {
+    background: var(--c-navy);
+    color: var(--c-cream);
+    transform: rotateY(180deg);
+  }
+
+  .route.is-walk .project__title {
+    font-size: var(--step--1);
+  }
+
+  .route.is-walk .project__figure {
+    font-size: var(--step-1);
+  }
+
+  .route.is-walk .project__back .project__figure {
+    color: var(--c-gold);
+  }
+
+  .route.is-walk .project__card[aria-pressed='true'] {
+    transform: rotateY(180deg);
+  }
+
+  /* On the first stop the cards tip a little, to show they turn */
+  .route.is-walk .project__card.is-peek {
+    animation: project-peek 0.7s ease-in-out both;
+  }
+
+  @keyframes project-peek {
+    50% {
+      transform: rotateY(28deg);
+    }
+  }
+
+  @media (hover: hover) {
+    .route.is-walk .project__card:hover {
+      transform: rotateY(180deg);
+    }
+  }
+
+  .route.is-walk .project__card:focus-visible {
+    outline: none;
+  }
+
+  .route.is-walk .project__card:focus-visible .project__face {
+    outline: 3px solid var(--c-coral);
+    outline-offset: 2px;
+  }
+
+  /* CUE 04: slides projected on the painted screen, or a card where the screen is out of view */
+  .route.is-walk .slides {
+    display: grid;
+  }
+
+  .route.is-walk .slide {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .route.is-walk .slide.is-current {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .route.is-walk .slides--screen {
+    position: absolute;
+    inset: 0 auto auto 0;
+    container-type: size;
+    will-change: transform;
+  }
+
+  .route.is-walk .slides--screen .slide {
+    display: grid;
+    align-content: start;
+    gap: min(1.1cqi, 2.6cqh);
+    padding: min(3.5cqi, 7cqh) min(5cqi, 9cqh);
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: #2b2217;
+  }
+
+  .route.is-walk .slides--screen .slide__label,
+  .route.is-walk .slides--screen .slide__date {
+    font-size: max(0.62rem, min(1.8cqi, 4.6cqh));
+  }
+
+  .route.is-walk .slides--screen .slide__title {
+    margin: 0;
+    font-size: max(0.95rem, min(4.2cqi, 10.5cqh));
+    line-height: 1.1;
+  }
+
+  .route.is-walk .slides--screen .slide__authors,
+  .route.is-walk .slides--screen .slide__venue {
+    color: #4a3c2c;
+    font-size: max(0.66rem, min(1.9cqi, 4.8cqh));
+    line-height: 1.3;
+  }
+
+  .route.is-walk .slides--screen .slide__idea {
+    margin: 0;
+    padding-inline-start: 1.6cqi;
+    border-inline-start: 3px solid var(--c-coral);
+    font-size: max(0.8rem, min(2.6cqi, 6.6cqh));
+  }
+
+  /* On the screen the clicker sits in its lower corner */
+  .route.is-walk .slides--screen .clicker {
+    position: absolute;
+    inset-block-end: min(3cqi, 6cqh);
+    inset-inline-end: min(3cqi, 6cqh);
+  }
+
+  .clicker {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .route.is-walk .clicker__next {
+    border-color: var(--c-cream);
+    background: var(--c-cream);
+    box-shadow: 0 6px 16px rgb(20 33 61 / 0.25);
+  }
+
+  .route.is-walk .clicker__next:hover {
+    background: #fff;
+  }
+
+  .clicker__count {
+    padding: 0.2em 0.7em;
+    border-radius: var(--radius-pill);
+    background: rgb(20 33 61 / 0.7);
+    color: var(--c-cream);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+
+  /* CUE 05: the panel beside the simulation */
+  .route.is-walk .crowd {
+    gap: var(--space-2xs);
+    padding: var(--space-s);
+    border-radius: var(--radius-m);
+    background: color-mix(in srgb, var(--c-cream) 94%, transparent);
+    box-shadow: 0 2px 4px rgb(20 33 61 / 0.12), 0 14px 34px rgb(20 33 61 / 0.24);
+  }
+
+  .route.is-walk .crowd__caption {
+    font-size: var(--step-0);
+  }
+
+  .crowd__controls {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: 0;
+  }
+
+  .seg {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .seg label {
+    flex: 1;
+    display: flex;
+  }
+
+  .seg input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .seg span {
+    flex: 1;
+    padding: 0.4em 0.6em;
+    border: 1.5px solid var(--c-navy);
+    background: transparent;
+    color: var(--c-navy);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  html[lang='ar'] .seg span {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+  }
+
+  .seg label:first-of-type span {
+    border-start-start-radius: var(--radius-pill);
+    border-end-start-radius: var(--radius-pill);
+  }
+
+  .seg label:last-of-type span {
+    border-inline-start: 0;
+    border-start-end-radius: var(--radius-pill);
+    border-end-end-radius: var(--radius-pill);
+  }
+
+  .seg input:checked + span {
+    background: var(--c-navy);
+    color: var(--c-cream);
+  }
+
+  .seg input:focus-visible + span {
+    outline: 3px solid var(--c-coral);
+    outline-offset: 2px;
+  }
+
+  .crowd__how {
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+
+  .crowd__meter {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+
+  html[lang='ar'] .crowd__meter {
+    font-family: var(--font-body);
+  }
+
+  .crowd__meter output {
+    flex: none;
+    white-space: nowrap;
+    color: var(--c-coral-ink);
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+
+  /* "Illustration, not real data." ends the explanation, in a softer ink */
+  .crowd__note {
+    color: var(--c-ink-soft);
+  }
+
+  .route.is-walk .crowd__photo {
+    inline-size: 3.4rem;
+  }
+
+  /* Empty frames wait for Salem's photos in the cue stack only: in the walk they would push the panel over the character */
+  .route.is-walk .crowd__photos[aria-hidden='true'] {
+    display: none;
+  }
+
+  /* CUE 06 and 07 during the walk */
+  .route.is-walk .model {
+    background: color-mix(in srgb, #fffdf6 96%, transparent);
+    box-shadow: 0 2px 4px rgb(20 33 61 / 0.12), 0 14px 34px rgb(20 33 61 / 0.24);
+  }
+
+  .route.is-walk .reserved-card {
+    position: absolute;
+    inset: 0 auto auto 0;
+    margin: 0;
+    white-space: nowrap;
+    opacity: 0;
+    transform-origin: 50% 100%;
+    will-change: transform, opacity;
+  }
+
+  /* Wide screens: the crowd panel takes the empty sky at the top inline-start, clear of the caption */
+  @media (min-aspect-ratio: 4 / 5) {
+    .route.is-walk .extra--crowd {
+      display: contents;
+    }
+
+    .route.is-walk .crowd {
+      position: absolute;
+      inset-block-start: calc(var(--timeline-h) + var(--space-xs));
+      inset-inline-start: var(--gutter);
+      inline-size: min(30rem, 40%);
+    }
+  }
+
+  /* Phones held upright: everything docks small at the bottom */
+  @media (max-aspect-ratio: 4 / 5) {
+    .route.is-walk .projects {
+      gap: var(--space-2xs);
+    }
+
+    .route.is-walk .project__card {
+      min-block-size: 5.75rem;
+    }
+
+    .route.is-walk .project__face {
+      padding: var(--space-2xs);
+    }
+
+    .route.is-walk .project__title {
+      font-size: var(--step--1);
+    }
+
+    .route.is-walk .project__figure {
+      font-size: var(--step-1);
+    }
+
+    .route.is-walk .slide {
+      padding: var(--space-xs) var(--space-s);
+    }
+
+    .route.is-walk .slide__title {
+      font-size: var(--step-0);
+    }
+
+    .route.is-walk .crowd {
+      padding: var(--space-xs);
+    }
+
+    .route.is-walk .crowd__caption {
+      font-size: var(--step--1);
+    }
+
+    .route.is-walk .crowd__how {
+      font-size: var(--step--2);
+    }
+
+    /* The note that this is an illustration always stays */
+    .route.is-walk .crowd__photos {
+      display: none;
+    }
+
+    /* Both button groups share a row when they fit, and the plan drops below on the narrowest phones */
+    .route.is-walk .crowd__controls {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .route.is-walk .crowd__controls .seg {
+      flex: auto;
+    }
+
+    /* Each button as wide as its words, so neither group breaks onto two lines */
+    .route.is-walk .seg label {
+      flex: auto;
+    }
+
+    .route.is-walk .seg span {
+      white-space: nowrap;
+    }
+
+    .route.is-walk .crowd__meter,
+    .route.is-walk .crowd__how {
+      flex-basis: 100%;
+    }
+
+    .route.is-walk .seg span {
+      padding-inline: 0.3em;
+    }
+
+    .route.is-walk .model {
+      padding: var(--space-xs);
+    }
+  }
+}

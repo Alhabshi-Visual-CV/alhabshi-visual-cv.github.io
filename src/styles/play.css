@@ -1,0 +1,355 @@
+/* C09: All Access stamps, Watch the run and the 2034 glow. Motion is transform and opacity only, and none of it
+   carries information: the stamp count is always written out, and the Watch bar says where the run is. */
+
+/* ---------- stamps: the gold seal appears in a dashed slot */
+.stamp {
+  position: relative;
+}
+
+.stamp .seal {
+  position: absolute;
+  inset: -1.5px;
+  inline-size: calc(100% + 3px);
+  block-size: calc(100% + 3px);
+  opacity: 0;
+}
+
+.stamp > span {
+  position: relative;
+}
+
+.stamp.is-stamped {
+  border-color: transparent;
+}
+
+.stamp.is-stamped .seal {
+  opacity: 1;
+}
+
+.stamp.is-stamped > span {
+  color: var(--c-navy);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp.is-new .seal {
+    animation: stamp-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  }
+
+  @keyframes stamp-in {
+    from {
+      opacity: 0;
+      transform: scale(1.7) rotate(-14deg);
+    }
+  }
+}
+
+/* ---------- the mini badge in the top bar: eight dots, gold when stamped */
+.mini-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid var(--c-rule);
+  border-radius: var(--radius-s);
+  background: color-mix(in srgb, var(--c-cream) 80%, transparent);
+  text-decoration: none;
+}
+
+.mini-badge ol {
+  display: grid;
+  grid-template-columns: repeat(4, 0.42rem);
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mini-badge .stamp {
+  inline-size: 0.42rem;
+  border-width: 1px;
+}
+
+.mini-badge .stamp.is-stamped {
+  border-color: var(--c-gold);
+  background: var(--c-gold);
+}
+
+.mini-badge:hover {
+  border-color: var(--c-gold);
+}
+
+/* Phones: the cue label needs the room; the Gate and CUE 08 still show the stamps */
+@media (max-width: 30rem) {
+  .mini-badge {
+    display: none;
+  }
+}
+
+/* ---------- CUE 08: the full row, and "All Access unlocked" */
+.run-stamps {
+  display: grid;
+  gap: var(--space-3xs);
+  margin-block-start: var(--space-xs);
+}
+
+.run-stamps__list {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1.6rem));
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.run-stamps .stamp {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1.5px dashed color-mix(in srgb, var(--c-gold) 75%, transparent);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: color-mix(in srgb, currentColor 70%, transparent);
+}
+
+.run-stamps__text {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  opacity: 0.85;
+}
+
+html[lang='ar'] .run-stamps__text {
+  font-family: var(--font-body);
+}
+
+.run-stamps__unlocked {
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  font-weight: 600;
+  /* Deep gold: readable on the cream caption (5.6:1) */
+  color: #7a5c0e;
+}
+
+.run-stamps.is-complete .run-stamps__list {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .run-stamps.is-unlocking .stamp {
+    animation: seal-pop 0.6s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  .run-stamps.is-unlocking .run-stamps__unlocked {
+    animation: unlocked-in 0.9s var(--ease-out) 0.6s both;
+  }
+
+  @keyframes seal-pop {
+    50% {
+      transform: scale(1.18);
+    }
+  }
+
+  @keyframes unlocked-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
+.run-stamps .stamp:nth-child(2) { --i: 1; }
+.run-stamps .stamp:nth-child(3) { --i: 2; }
+.run-stamps .stamp:nth-child(4) { --i: 3; }
+.run-stamps .stamp:nth-child(5) { --i: 4; }
+.run-stamps .stamp:nth-child(6) { --i: 5; }
+.run-stamps .stamp:nth-child(7) { --i: 6; }
+.run-stamps .stamp:nth-child(8) { --i: 7; }
+
+/* ---------- Watch the run */
+.gate__watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: var(--space-3xs) var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--step--1);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.gate__watch .icon,
+.pill .icon {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+[dir='rtl'] .icon--dir {
+  transform: scaleX(-1);
+}
+
+.watch-bar {
+  position: fixed;
+  z-index: 40;
+  inset-block-end: max(var(--space-s), env(safe-area-inset-bottom));
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  inline-size: fit-content;
+  max-inline-size: calc(100% - 2 * var(--space-s));
+  margin-inline: auto;
+  padding: var(--space-3xs);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--c-navy) 94%, transparent);
+  box-shadow:
+    0 0 0 1px rgb(255 244 214 / 0.35),
+    0 8px 24px rgb(20 33 61 / 0.35);
+  color: var(--c-cream);
+  --focus-ring: var(--c-gold);
+}
+
+.watch-bar[hidden] {
+  display: none;
+}
+
+.watch-bar__btn {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.5rem;
+  min-block-size: 2.5rem;
+  padding: 0 var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  cursor: pointer;
+}
+
+html[lang='ar'] .watch-bar__btn {
+  font-family: var(--font-body);
+}
+
+.watch-bar__btn:hover {
+  background: rgb(255 244 214 / 0.14);
+}
+
+.watch-bar__btn .icon {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+}
+
+.watch-bar__toggle {
+  min-inline-size: 5.5rem;
+  background: var(--c-cream);
+  color: var(--c-navy);
+}
+
+.watch-bar__toggle:hover {
+  background: var(--c-sand);
+}
+
+.watch-bar__status {
+  padding-inline: var(--space-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  white-space: nowrap;
+}
+
+html[lang='ar'] .watch-bar__status {
+  font-family: var(--font-body);
+}
+
+.watch-bar__progress {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 1.2rem;
+  block-size: 2px;
+  background: rgb(255 244 214 / 0.18);
+}
+
+.watch-bar__progress > span {
+  position: absolute;
+  inset: 0;
+  background: var(--c-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out);
+}
+
+[dir='rtl'] .watch-bar__progress > span {
+  transform-origin: right;
+}
+
+/* The walk's own scroll hint is not needed while watching */
+.route.is-watching .route__hint {
+  display: none;
+}
+
+/* ---------- 2034: the stadium on the horizon lights up (walk and cue stack) */
+.scene-glow {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 58%, rgb(255 244 214 / 0.9), rgb(255 210 120 / 0.5) 32%, rgb(201 162 39 / 0.18) 55%, transparent 72%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 1.8s var(--ease-out);
+}
+
+/* The light on the water: a tall, narrow shimmer */
+.scene-glow--2 {
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgb(255 236 180 / 0.75), rgb(255 210 120 / 0.3) 45%, transparent 75%);
+  transition-delay: 0.6s;
+}
+
+.is-2034 .scene-glow {
+  opacity: 1;
+}
+
+.is-2034 #cue-08 .cue__scene {
+  position: relative;
+  display: block;
+}
+
+.is-2034 #cue-08 .cue__scene::after {
+  content: '';
+  position: absolute;
+  /* Painting coordinates: the picture is never mirrored in the cue stack */
+  top: 38.5%;
+  left: 58.7%;
+  width: 34%;
+  height: 30%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 58%, rgb(255 244 214 / 0.9), rgb(255 210 120 / 0.5) 32%, rgb(201 162 39 / 0.18) 55%, transparent 72%);
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-2034 .scene-glow {
+    animation: glow-breathe 3.4s ease-in-out 1.8s infinite alternate;
+  }
+
+  @keyframes glow-breathe {
+    to {
+      opacity: 0.7;
+    }
+  }
+}
+
+/* Reduced motion: the glow and the Watch progress change at once, without a fade */
+@media (prefers-reduced-motion: reduce) {
+  .scene-glow,
+  .watch-bar__progress > span {
+    transition: none;
+  }
+}

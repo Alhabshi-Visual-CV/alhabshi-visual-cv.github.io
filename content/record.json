@@ -1,0 +1,266 @@
+{
+  "_source": "PROJECT_BRIEF.md section 5.1 and 5.2 (approved academic resume, October 2026, updated 20 December 2026). Facts only from there.",
+  "_confirm": "Entries with \"confirm\": true are outlined in dev and hidden in production until you confirm them. The \"_check\" field says what to confirm.",
+  "_arabic": "English only for now. The Arabic record (C07, C08) will be an overlay keyed by each entry's id. Proper nouns and paper titles stay in English.",
+  "order": [
+    "researchInterests",
+    "education",
+    "publications",
+    "presentations",
+    "projects",
+    "experience",
+    "awards",
+    "certifications",
+    "service",
+    "skills",
+    "languages",
+    "references"
+  ],
+  "researchInterests": {
+    "confirm": true,
+    "_check": "Drafted from your research focus, working paper, posters and pilot study. Edit freely.",
+    "items": [
+      "AI adoption in mega event planning",
+      "Technology acceptance (UTAUT) and managerial trust",
+      "Mega events in Saudi Arabia: Vision 2030 and the FIFA World Cup 2034",
+      "Hospitality workforce: burnout and employee turnover",
+      "Halal food awareness in hospitality and tourism"
+    ]
+  },
+  "education": [
+    {
+      "id": "edu-ms",
+      "degree": "MS, Hospitality & Tourism Management",
+      "focus": "Specialization: Mega Events Management",
+      "institution": "Florida International University",
+      "unit": "Chaplin School of Hospitality & Tourism Management",
+      "location": "Miami, Florida",
+      "date": "2026-08",
+      "details": ["GPA 3.9/4", "School ranked #23 worldwide (QS World University Rankings 2026)"],
+      "logo": "fiu"
+    },
+    {
+      "id": "edu-bba",
+      "degree": "BBA, Business Administration",
+      "focus": "Minor in Accounting",
+      "institution": "Cedar Crest College",
+      "unit": null,
+      "location": "Allentown, Pennsylvania",
+      "date": "2023-05",
+      "details": [],
+      "logo": "cedar-crest"
+    }
+  ],
+  "publications": [
+    {
+      "id": "pub-ai",
+      "type": "Working paper",
+      "title": "Can We Plan Mega Events Using AI? An AI Application Framework for Mega Events",
+      "authors": ["Salem Alhabshi", "Dr. Miranda Kitterlin-Lynch (FIU)"],
+      "status": "Manuscript in development",
+      "_status_rule": "Not yet submitted. Never write under review or in press.",
+      "details": [
+        "Framework: UTAUT and managerial trust as drivers of AI adoption in mega events",
+        "Two-phase research design",
+        "Developed as a graduate course research project (grade A)"
+      ]
+    }
+  ],
+  "presentations": [
+    {
+      "id": "pres-auburn",
+      "type": "Poster presentation",
+      "title": "Can We Plan Mega Events Using AI?",
+      "authors": ["Salem Alhabshi"],
+      "conference": "31st Annual Graduate Education and Graduate Student Research Conference in Hospitality and Tourism",
+      "host": "Horst Schulze School of Hospitality Management, Auburn University",
+      "location": "Auburn, Alabama",
+      "date": "2026-01",
+      "dateText": "January 8 to 10, 2026"
+    },
+    {
+      "id": "pres-houston",
+      "type": "Poster presentation",
+      "title": "Burnout in Hospitality: A Comprehensive Analysis of Employee Turnover Challenges",
+      "authors": ["Salem Alhabshi", "Sonali Shard", "Cindy Andreas", "Dr. Imran Ahmad"],
+      "conference": "30th Annual Graduate Education and Graduate Student Research Conference in Hospitality and Tourism",
+      "host": "University of Houston",
+      "location": "Houston, Texas",
+      "date": "2025-01",
+      "dateText": "January 2025",
+      "confirm": true,
+      "_check": "Exact poster title as printed (5.3 item 2)."
+    }
+  ],
+  "projects": [
+    {
+      "id": "prj-halal",
+      "kind": "Pilot study (author)",
+      "title": "Halal Food Awareness Among Hospitality and Tourism Students",
+      "details": ["Survey research"],
+      "figure": null
+    },
+    {
+      "id": "prj-sandals",
+      "kind": "Strategic management plan",
+      "title": "Sandals Royal Bahamian Resort",
+      "details": [],
+      "figure": "US$2M+ projected net gains"
+    },
+    {
+      "id": "prj-youthfair",
+      "kind": "Feasibility study",
+      "title": "Miami Dade County Youth Fair",
+      "details": [],
+      "figure": "506,000+ attendees"
+    },
+    {
+      "id": "prj-fifa-sponsorship",
+      "kind": "Sponsorship proposal",
+      "title": "FIFA World Cup 2026 Sponsorship Proposal",
+      "details": [],
+      "figure": null
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-rival-dev",
+      "role": "Development and Marketing Manager",
+      "org": "Rival Al-Jamal",
+      "location": "Jeddah, Saudi Arabia",
+      "start": null,
+      "end": "present",
+      "details": ["Team of 20+"],
+      "confirm": true,
+      "_check": "Start date of this role (5.3 item 1)."
+    },
+    {
+      "id": "exp-fifa",
+      "role": "Guest Experience Team Member",
+      "org": "FIFA World Cup 2026",
+      "location": "Miami, Florida",
+      "start": "2026-06",
+      "end": "2026-07",
+      "details": [
+        "Guided attendees through ticketing, seating, dining, parking and shuttles",
+        "Supported crowd flow control",
+        "Award: FIFA World Cup Team MVP"
+      ],
+      "logo": null,
+      "_logo_rule": "No FIFA emblem. Name as text only; real photos and the Team MVP certificate instead."
+    },
+    {
+      "id": "exp-hardrock",
+      "role": "Guest Experience, VIP Hospitality Operations",
+      "org": "Hard Rock Stadium",
+      "location": "Miami, Florida",
+      "start": "2025-11",
+      "end": "2026-06",
+      "details": [
+        "Premium VIP hospitality at Formula 1 and NFL events",
+        "Crowd flow and emergency safety protocols",
+        "Award: Rockstar Racemaker Award"
+      ],
+      "logo": "hard-rock-stadium"
+    },
+    {
+      "id": "exp-consultant",
+      "role": "Business Development Consultant (Freelance)",
+      "org": null,
+      "location": "Remote",
+      "start": "2025-05",
+      "end": "2026-08",
+      "details": [
+        "Feasibility studies and market research for US education and Saudi manufacturing clients",
+        "Supervised a digital marketing specialist"
+      ]
+    },
+    {
+      "id": "exp-rival-ops",
+      "role": "Marketing and Operations Manager",
+      "org": "Rival Al-Jamal",
+      "location": "Jeddah, Saudi Arabia",
+      "start": "2023-05",
+      "end": "2025-05",
+      "details": ["600% revenue growth"]
+    },
+    {
+      "id": "exp-rival-sales",
+      "role": "Sales & Customer Service Representative (Seasonal)",
+      "org": "Rival Al-Jamal",
+      "location": "Jeddah, Saudi Arabia",
+      "start": "2013",
+      "end": "2016",
+      "details": []
+    },
+    {
+      "id": "exp-photo",
+      "role": "Professional Photographer",
+      "org": null,
+      "location": null,
+      "start": "2012",
+      "end": "present",
+      "details": []
+    }
+  ],
+  "awards": [
+    { "id": "award-mvp", "title": "FIFA World Cup 2026 Team MVP", "issuer": "FIFA World Cup 2026, Miami", "date": "2026" },
+    { "id": "award-racemaker", "title": "Rockstar Racemaker Award", "issuer": "Hard Rock Stadium", "date": null },
+    { "id": "award-attendance", "title": "100% Attendance Award", "issuer": null, "date": null }
+  ],
+  "certifications": [
+    {
+      "id": "cert-ics100",
+      "title": "FEMA IS-100.c: Introduction to Incident Command System, ICS-100",
+      "date": "2024-09",
+      "note": "Completed after the Event Safety & Security course with Mr. Raymond A. Martinez at FIU"
+    },
+    {
+      "id": "cert-is15",
+      "title": "FEMA IS-15.b: Special Events Contingency Planning for Public Safety Agencies",
+      "date": "2024-10",
+      "note": "Completed after the Event Safety & Security course with Mr. Raymond A. Martinez at FIU"
+    },
+    { "id": "cert-ciscm", "title": "Certified International Supply Chain Manager (CISCM)", "date": null },
+    { "id": "cert-ciscp", "title": "Certified International Supply Chain Professional (CISCP)", "date": null },
+    { "id": "cert-teams", "title": "Managing Effective Teams", "date": null },
+    { "id": "cert-tot", "title": "Training of Trainers", "date": null }
+  ],
+  "service": [
+    {
+      "id": "svc-scu",
+      "role": "President",
+      "org": "Saudi Clubs Union in Eastern Pennsylvania",
+      "start": "2022-01",
+      "end": "2023-05",
+      "details": [
+        "10+ cultural events for about 500 Saudi students",
+        "Partnerships with 5+ regional clubs",
+        "400% membership engagement"
+      ]
+    },
+    {
+      "id": "svc-msa",
+      "role": "Treasurer",
+      "org": "Muslim Students Association, Cedar Crest College",
+      "start": "2021-05",
+      "end": "2023-05",
+      "details": []
+    }
+  ],
+  "skills": {
+    "confirm": true,
+    "_check": "5.3 item 4: list a tool or method only after you have used it on real data. Drafted from your projects; edit or add tools.",
+    "items": [
+      "Survey research design and administration (pilot study)",
+      "Theory-driven research frameworks: UTAUT and managerial trust",
+      "Feasibility studies and market research",
+      "Academic poster presentation"
+    ]
+  },
+  "languages": [
+    { "name": "Arabic", "level": "Native" },
+    { "name": "English", "level": "Fluent" }
+  ],
+  "references": "References available upon request"
+}
