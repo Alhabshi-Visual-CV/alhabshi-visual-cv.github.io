@@ -41,7 +41,7 @@
       },
       "record": {
         "title": "Academic CV · Salem Alhabshi",
-        "description": "Academic CV of Salem Alhabshi: MS in Hospitality & Tourism Management (Mega Events Management), FIU Chaplin School. Research on AI adoption in mega event planning.",
+        "description": "Academic CV of Salem Alhabshi: M.S. in Hospitality Management (Mega Events Management), FIU Chaplin School. Research on AI adoption and governance in tourism, hospitality, and event management.",
         "cue": "RECORD · Academic CV"
       }
     },
@@ -104,16 +104,14 @@
       "headings": {
         "researchInterests": "Research Interests",
         "education": "Education",
-        "publications": "Publications and Manuscripts",
+        "research": "Research Projects",
         "presentations": "Conference Presentations",
-        "projects": "Research and Applied Projects",
+        "curriculum": "Curriculum Development",
+        "projects": "Selected Applied Projects at Florida International University",
         "experience": "Professional Experience",
-        "awards": "Awards and Honours",
-        "certifications": "Certifications",
         "service": "Leadership and Service",
-        "skills": "Research Skills",
-        "languages": "Languages",
-        "references": "References"
+        "awards": "Selected Honors",
+        "methods": "Methods, Training, and Languages"
       },
       "txt": "Plain text CV",
       "page": "Page"
@@ -189,7 +187,7 @@
       },
       "record": {
         "title": "السيرة الأكاديمية · سالم الحبشي",
-        "description": "السيرة الأكاديمية لسالم الحبشي: ماجستير العلوم في إدارة الضيافة والسياحة بتخصص إدارة الفعاليات الكبرى من كلية Chaplin في FIU، وبحث في تبني الذكاء الاصطناعي في تخطيط الفعاليات الكبرى.",
+        "description": "السيرة الأكاديمية لسالم الحبشي: ماجستير العلوم في إدارة الضيافة بتخصص إدارة الفعاليات الكبرى من كلية Chaplin في FIU، وبحث في تبني الذكاء الاصطناعي وحوكمته في إدارة السياحة والضيافة والفعاليات.",
         "cue": "السجل · السيرة الأكاديمية"
       }
     },
@@ -252,16 +250,14 @@
       "headings": {
         "researchInterests": "الاهتمامات البحثية",
         "education": "التعليم",
-        "publications": "المنشورات والمخطوطات",
+        "research": "المشاريع البحثية",
         "presentations": "العروض في المؤتمرات",
-        "projects": "المشاريع البحثية والتطبيقية",
+        "curriculum": "تطوير المناهج",
+        "projects": "مشاريع تطبيقية مختارة في Florida International University",
         "experience": "الخبرة المهنية",
-        "awards": "الجوائز والتكريمات",
-        "certifications": "الشهادات",
         "service": "القيادة والخدمة",
-        "skills": "المهارات البحثية",
-        "languages": "اللغات",
-        "references": "المراجع"
+        "awards": "تكريمات مختارة",
+        "methods": "المناهج والتدريب واللغات"
       },
       "txt": "السيرة نصا عاديا (بالإنجليزية)",
       "page": "صفحة"

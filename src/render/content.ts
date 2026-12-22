@@ -42,12 +42,21 @@ export interface Cue {
 
 export type CueExtra =
   | { type: 'camera' | 'leaves' }
-  | { type: 'cards'; items: string[] }
+  | { type: 'cards'; items: CardItem[] }
   | { type: 'posters'; items: ({ record: string; idea: L10n } & Confirmable)[] }
   | { type: 'crowd'; caption: L10n; how: L10n }
-  | { type: 'model'; title: L10n; group: L10n; constructs: L10n[]; intention: L10n; outcome: L10n }
+  | { type: 'model'; title: L10n; group: L10n; constructs: L10n[]; trust: L10n; outcome: L10n }
   | { type: 'reserved'; card: L10n; chapter: number }
   | { type: 'horizon'; poses: string[] }
+
+/** A CUE 03 project card: the kind and name on the front, a figure or word and its note on the back. */
+export interface CardItem {
+  record: string
+  kind: L10n
+  name: L10n
+  figure: L10n
+  note: L10n
+}
 
 /** Salem's real photos (content/photos.json), by cue id. */
 export interface PhotoList {
@@ -78,38 +87,45 @@ export interface Profile {
   website: { url: string } & Confirmable
   badge: { role: L10n; access: L10n; focus: L10n }
   closing: L10n & Confirmable
-  references: L10n
   disclaimer: L10n
   /** Official logo files allowed by brief 4.5, by id; file is null until Salem adds it to assets/logos. */
   logos: Record<string, { name: string; file: string | null; permission?: string } | string>
 }
 
-type Range = { start: string | null; end: string | null }
-type Details = { details?: string[] }
-
-/** The Arabic words of the CV (record.ar.json): lists, and per entry id the fields that translate.
- *  Names of people, institutions, papers, awards and certificates stay in English. */
+/** The Arabic words of the CV (record.ar.json), by entry id. A field that is missing stays in English: names of people,
+ *  institutions, papers, awards and courses. */
 export interface RecordOverlay {
-  researchInterests?: string[]
-  skills?: string[]
-  languages?: Record<string, string>
-  entries: Record<string, Record<string, string | string[]>>
+  researchInterests?: string
+  entries: Record<string, { title?: string; lines?: string[]; status?: string; text?: string; link?: string }>
 }
 
-export interface RecordFile {
-  order: string[]
-  researchInterests: { items: string[] } & Confirmable
-  education: ({ id: string; degree: string; focus: string | null; institution: string; unit: string | null; location: string; date: string; logo: string | null } & Details & Confirmable)[]
-  publications: ({ id: string; type: string; title: string; authors: string[]; status: string } & Details & Confirmable)[]
-  presentations: ({ id: string; type: string; title: string; authors: string[]; conference: string; host: string; location: string; date: string; dateText: string } & Confirmable)[]
-  projects: ({ id: string; kind: string; title: string; figure: string | null } & Details & Confirmable)[]
-  experience: ({ id: string; role: string; org: string | null; location: string | null } & Range & Details & Confirmable)[]
-  awards: ({ id: string; title: string; issuer: string | null; date: string | null } & Confirmable)[]
-  certifications: ({ id: string; title: string; date: string | null; note?: string } & Confirmable)[]
-  service: ({ id: string; role: string; org: string } & Range & Details & Confirmable)[]
-  skills: { items: string[] } & Confirmable
-  languages: { name: string; level: string }[]
-  references: string
+/** One CV entry (record.json). Every section has the same shape, as in Salem's CV of 22 December 2026. */
+export interface RecordEntry extends Confirmable {
+  id: string
+  title: string
+  /** Under the title: a degree, a subtitle. */
+  lines?: string[]
+  authors?: string[]
+  /** What was done, in a sentence or more. */
+  text?: string
+  link?: { label: string; href: string }
+  /** At the end of the line: one date, a range, or a status. */
+  date?: string
+  start?: string
+  end?: string
+  status?: string
+  logo?: string
+  /** Education: the institution's name alone (schema.org). */
+  school?: string
+  /** Presentations: the venue lines of the CUE 04 slide. */
+  slide?: { conference: string; host: string }
+}
+
+export type RecordSection = 'education' | 'research' | 'presentations' | 'curriculum' | 'projects' | 'experience' | 'service' | 'awards' | 'methods'
+
+export type RecordFile = Record<RecordSection, RecordEntry[]> & {
+  order: (RecordSection | 'researchInterests')[]
+  researchInterests: { text: string; topics: string[] } & Confirmable
 }
 
 /** One processed image from assets/processed/manifest.json (C01 pipeline). */

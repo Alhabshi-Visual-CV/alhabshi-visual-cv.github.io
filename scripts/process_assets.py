@@ -422,9 +422,39 @@ def normalise_characters(assets: list[Asset]) -> None:
 # ---------------------------------------------------------------- ground strips
 
 
+def level_columns(data: np.ndarray) -> tuple[np.ndarray, float]:
+    """Take out the slow drift of light from one side to the other (the promenade darkens by a fifth from left to right).
+    Repeated, it shows as a hard step at every seam, which no short cross-fade hides. The paving's own pattern stays."""
+    height, width = data.shape[:2]
+    out = data.copy()
+    # A wide moving average, mirrored at the ends, in four bands of rows (the light also changes with depth)
+    span = width // 5 | 1
+    kernel = np.hanning(span + 2)[1:-1]
+    kernel /= kernel.sum()
+    ground = data[..., 3] > 128
+    rows = np.flatnonzero(ground.any(1))
+    edges = np.linspace(rows[0], rows[-1] + 1, 5).astype(int)
+    centres, gains = [], []
+    for top, bottom in zip(edges[:-1], edges[1:]):
+        weight = ground[top:bottom, :, None]
+        mean = (data[top:bottom, :, :3] * weight).sum(0) / np.maximum(weight.sum(0), 1)
+        slow = np.stack([np.convolve(np.pad(mean[:, c], span // 2, mode="reflect"), kernel, mode="valid") for c in range(3)], axis=1)
+        gains.append(slow.mean(0) / np.maximum(slow, 1))
+        centres.append((top + bottom) / 2)
+    drift = float(max(np.ptp(g) for g in gains))
+    stack = np.stack(gains)  # bands, columns, channels
+    at = np.interp(np.arange(height), centres, np.arange(4))
+    low = np.floor(at).astype(int)
+    high = np.minimum(low + 1, 3)
+    mix = (at - low)[:, None, None]
+    out[..., :3] = np.clip(data[..., :3] * (stack[low] * (1 - mix) + stack[high] * mix), 0, 255)
+    return out, drift
+
+
 def make_tileable(img: Image.Image, seam: int = 64) -> tuple[Image.Image, str]:
-    """Check that the left and right edges meet; if not, cross-fade a 64 px seam."""
-    data = np.asarray(img).astype(np.float64)
+    """Level the light across the strip, then check that the left and right edges meet; if not, cross-fade a 64 px seam."""
+    data, drift = level_columns(np.asarray(img).astype(np.float64))
+    img = Image.fromarray(np.round(data).astype(np.uint8))
     ground = data[..., 3] > 128
     rows = ground.any(1)
     left, right = data[rows, :4, :3], data[rows, -4:, :3]
@@ -432,14 +462,14 @@ def make_tileable(img: Image.Image, seam: int = 64) -> tuple[Image.Image, str]:
     inner = data[rows, :, :3]
     typical = float(np.abs(np.diff(inner, axis=1)).mean())
     if seam_diff <= 2.5 * typical:
-        return img, f"tiles cleanly (edge diff {seam_diff:.1f}, typical {typical:.1f})"
+        return img, f"light levelled by {drift:.0%}, tiles cleanly (edge diff {seam_diff:.1f}, typical {typical:.1f})"
     w = data.shape[1]
     t = np.linspace(0, 1, seam)[None, :, None]
     blended = data[:, w - seam :] * (1 - t) + data[:, :seam] * t
     out = data[:, : w - seam].copy()
     out[:, :seam] = blended
     fixed = Image.fromarray(np.round(out).astype(np.uint8))  # 4 channels: RGBA
-    return fixed, f"seam fixed with a {seam} px cross-fade (edge diff {seam_diff:.1f}, typical {typical:.1f})"
+    return fixed, f"light levelled by {drift:.0%}, seam fixed with a {seam} px cross-fade (edge diff {seam_diff:.1f}, typical {typical:.1f})"
 
 
 # ---------------------------------------------------------------- export

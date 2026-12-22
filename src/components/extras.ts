@@ -5,7 +5,7 @@
 // brings them to life. Every one is optional, short and keyboard accessible; motion is transform and opacity only.
 //   01 camera    click the camera in the character's hands: a flash, and three polaroids slide out
 //   02 leaves    maple leaves drift down, more of them the faster the visitor walks
-//   03 cards     project cards flip to their headline figure on hover, tap, Enter or Space
+//   03 cards     project cards flip to what each project was about, on hover, tap, Enter or Space
 //   04 posters   a clicker switches the painted screen between the two posters
 //   05 crowd     a small crowd flow simulation over the stadium plaza, clearly an illustration, not real data
 //   06 model     the research model draws itself
@@ -45,7 +45,8 @@ export interface WalkView {
   size(): { W: number; H: number }
   painting(k: number): Painting | null
   /** The character's frame in the world (before the Arabic mirror). */
-  character(): Box
+  /** The character at rest at cue k, before the Arabic mirror. */
+  character(k: number): Box
   /** The frame the character shows when standing at stop k. */
   rest(k: number): string
   setPose(k: number, id: string | null): void
@@ -89,6 +90,18 @@ function paintBox(view: WalkView, p: Painting, b: Box): Box {
   return { x: view.rtl ? W - x - w : x, y: p.top + b.y * p.height, w, h: b.h * p.height }
 }
 
+/** The character at rest at cue k, in stage pixels. */
+function characterBox(view: WalkView, k: number): Box {
+  const box = view.character(k)
+  return view.rtl ? { ...box, x: view.size().W - box.x - box.w } : box
+}
+
+/** An element's place in its caption column, which covers the stage. Offsets, so a running fade or slide does not count. */
+const offsetBox = (node: HTMLElement): Box => ({ x: node.offsetLeft, y: node.offsetTop, w: node.offsetWidth, h: node.offsetHeight })
+
+/** Two boxes closer than `gap`. */
+const near = (a: Box, b: Box, gap: number) => a.x < b.x + b.w + gap && a.x + a.w + gap > b.x && a.y < b.y + b.h + gap && a.y + a.h + gap > b.y
+
 /** Photos wait for their first showing during the walk (templates.ts photoFrames). */
 function wake(node: Element) {
   node.querySelectorAll('source[data-wait]').forEach((source) => source.remove())
@@ -130,8 +143,7 @@ const MAKERS: Record<string, Maker> = {
 
     const layout = () => {
       const { W, H } = view.size()
-      const raw = view.character()
-      const ch = view.rtl ? { ...raw, x: W - raw.x - raw.w } : raw
+      const ch = characterBox(view, k)
       const fx = view.rtl ? 1 - place.x - place.w : place.x
       const cam = { x: ch.x + fx * ch.w, y: ch.y + place.y * ch.h, w: place.w * ch.w, h: place.h * ch.h }
       const size = Math.max(44, cam.w, cam.h)
@@ -384,18 +396,19 @@ const MAKERS: Record<string, Maker> = {
     // On the painted screen when it is in view and large enough, and clear of the caption; otherwise a card
     const place = () => {
       const p = view.painting(k)
-      const { W } = view.size()
-      const card = view.cards[k].querySelector<HTMLElement>('.cue__card')
+      const { W, H } = view.size()
+      const cue = view.cards[k]
+      const card = cue.querySelector<HTMLElement>('.cue__card')
       let fit = false
-      if (p && card) {
+      if (p && card && W / H >= 0.8) {
         const r = paintBox(view, p, SCREEN)
         const inView = Math.min(W, r.x + r.w) - Math.max(0, r.x)
-        // Where the caption's top will be once the slides leave the column for the screen
-        const gap = parseFloat(getComputedStyle(view.cards[k]).rowGap) || 0
-        const leaving = onScreen ? 0 : root.offsetHeight + gap // the whole interaction leaves the column
-        const capTop = card.offsetTop + leaving
+        // The caption's top once the slides have left the column for the screen. From its full height, not from where it
+        // is now: beside the slides it is squeezed, and a place that depends on that would flip back and forth.
+        const column = getComputedStyle(cue)
+        const capTop = cue.clientHeight - parseFloat(column.paddingBottom) - (parseFloat(column.rowGap) || 0) - card.scrollHeight
         if (card.offsetLeft < r.x + r.w && card.offsetLeft + card.offsetWidth > r.x && capTop < r.y + r.h) r.h = capTop - 14 - r.y
-        fit = inView >= r.w * 0.94 && r.w >= 300 && r.h >= 190
+        fit = inView >= r.w * 0.94 && r.w >= 300 && r.h >= 170
         if (fit) {
           const size = `${Math.round(r.w)}x${Math.round(r.h)}`
           if (size !== shownSize) {
@@ -447,7 +460,8 @@ const MAKERS: Record<string, Maker> = {
     const output = root?.querySelector<HTMLOutputElement>('[data-crowd-wait]')
     const canvas = document.createElement('canvas')
     const ctx = canvas.getContext('2d')
-    if (!root || !form || !output) return null
+    const panel = root?.querySelector<HTMLElement>('.crowd')
+    if (!root || !form || !output || !panel) return null
     if (!ctx) {
       // No canvas: the still version stays (the caption and the photos)
       form.hidden = true
@@ -528,6 +542,14 @@ const MAKERS: Record<string, Maker> = {
         canvas.height = Math.round(H * dpr)
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
         painted = false
+        // The panel never covers the character: where it would reach the head, it becomes a column beside it
+        panel.style.removeProperty('inline-size')
+        if (W / H < 0.8) return
+        const ch = characterBox(view, k)
+        const box = offsetBox(panel)
+        if (!near(box, ch, 8)) return
+        const room = view.rtl ? box.x + box.w - (ch.x + ch.w) : ch.x - box.x
+        panel.style.inlineSize = `${Math.max(200, Math.floor(room - 12))}px`
       },
       frame(f) {
         const { W, H } = view.size()
@@ -562,6 +584,7 @@ const MAKERS: Record<string, Maker> = {
       },
       destroy() {
         form.removeEventListener('change', settings)
+        panel.style.removeProperty('inline-size')
         canvas.remove()
       },
     }
@@ -580,9 +603,10 @@ const MAKERS: Record<string, Maker> = {
         const q = <T extends Element>(sel: string) => [...svg.querySelectorAll<T>(sel)]
         const arrows = q<SVGLineElement>('.model__arrow')
         const origin = (_: number, el: Element) => `${el.getAttribute('x1')} ${el.getAttribute('y1')}`
-        tl.fromTo(q('.model__group, .model__box:not(.model__box--intention):not(.model__box--outcome)'), { opacity: 0, scale: 0.86, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.1, ease: 'back.out(1.6)' }, 0)
+        // The perceptions, their arrows, the trust they lead to, the last arrow, the intention to adopt
+        tl.fromTo(q('.model__group, .model__box:not(.model__box--trust):not(.model__box--outcome)'), { opacity: 0, scale: 0.86, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.1, ease: 'back.out(1.6)' }, 0)
           .fromTo(arrows.slice(0, -1), { opacity: 0, scale: 0, svgOrigin: origin }, { opacity: 1, scale: 1, duration: 0.45, stagger: 0.07, ease: 'power2.out' }, 0.55)
-          .fromTo(q('.model__box--intention'), { opacity: 0, scale: 0.8, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.8)' }, 1.05)
+          .fromTo(q('.model__box--trust'), { opacity: 0, scale: 0.8, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.8)' }, 1.05)
           .fromTo(arrows.slice(-1), { opacity: 0, scale: 0, svgOrigin: origin }, { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out' }, 1.4)
           .fromTo(q('.model__box--outcome'), { opacity: 0, scale: 0.8, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, 1.7)
       }
@@ -610,6 +634,37 @@ const MAKERS: Record<string, Maker> = {
     const BENCH_CARD = { x: 0.621, y: 0.724, w: 0.023, h: 0.027 }
     const lift = { p: 0 }
     let up = false
+    let spot: { x: number; y: number } | null = null
+
+    /** Where the lifted card comes to rest: above the bench, or the nearest free place, clear of the caption, the
+     *  "Read why UF" button and the character. */
+    const findSpot = (r: Box, w: number, h: number) => {
+      const { W, H } = view.size()
+      const cue = view.cards[k]
+      const ch = characterBox(view, k)
+      const taken = [{ ...ch, x: ch.x + ch.w * 0.2, w: ch.w * 0.6 }, ...[cue.querySelector<HTMLElement>('.cue__card'), link].filter((node): node is HTMLElement => Boolean(node)).map(offsetBox)]
+      const maxX = Math.max(12, W - w - 12)
+      const top = parseFloat(getComputedStyle(cue).paddingTop) || 48
+      const aboveBench = Math.max(top, r.y - h - 6)
+      const want = { x: clamp(r.x + r.w / 2 - w / 2, 12, maxX), y: Math.max(top, r.y - Math.min(H * 0.2, 150) - h) }
+      // With some air around it, or a little less on a small screen; on the smallest ones, below the bench
+      for (const [gap, lowest] of [[12, aboveBench], [5, aboveBench], [5, H - h - 12]]) {
+        if (!taken.some((box) => near({ ...want, w, h }, box, gap))) return want
+        let best = want
+        let bestCost = Infinity
+        for (let y = top; y <= lowest; y += 6) {
+          for (let x = 12; x <= maxX; x += 6) {
+            const cost = Math.hypot(x - want.x, y - want.y)
+            if (cost < bestCost && !taken.some((box) => near({ x, y, w, h }, box, gap))) {
+              best = { x, y }
+              bestCost = cost
+            }
+          }
+        }
+        if (bestCost < Infinity) return best
+      }
+      return want
+    }
     const place = () => {
       const painting = view.painting(k)
       if (!painting) return
@@ -618,29 +673,19 @@ const MAKERS: Record<string, Maker> = {
       const h = card.offsetHeight || 1
       const t = lift.p
       const start = r.w / w
-      const W = view.size().W
       const x0 = r.x + r.w / 2 - w / 2
-      const from = r.y + r.h / 2 - h / 2
-      // It rises above the bench, but never over the "Read why UF" button
-      let to = r.y - Math.min(view.size().H * 0.2, 150) - h
-      if (link) {
-        const stage = view.stage.getBoundingClientRect()
-        const b = link.getBoundingClientRect()
-        const top = b.top - stage.top
-        const bottom = b.bottom - stage.top
-        const xEnd = clamp(x0, 12, Math.max(12, W - w - 12))
-        if (xEnd < b.right - stage.left && xEnd + w > b.left - stage.left && to < bottom + 12 && to + h > top - 12) {
-          to = bottom + 12 + h < r.y - 4 ? bottom + 12 : top - 12 - h
-        }
-      }
-      const y = from + (to - from) * t
-      // Lifting, it also moves fully into view
-      const x = x0 + (clamp(x0, 12, Math.max(12, W - w - 12)) - x0) * t
+      const y0 = r.y + r.h / 2 - h / 2
+      if (t > 0 && !spot) spot = findSpot(r, w, h)
+      const x = x0 + ((spot?.x ?? x0) - x0) * t
+      const y = y0 + ((spot?.y ?? y0) - y0) * t
       card.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${start + (1 - start) * t}) rotate(${(1 - t) * -5}deg)`
       card.style.opacity = String(Math.min(1, t * 2.5))
     }
     return {
-      layout: place,
+      layout() {
+        spot = null
+        place()
+      },
       frame(f, on) {
         if (on) place()
         if (on && !up && at(f, k)) {
@@ -650,6 +695,7 @@ const MAKERS: Record<string, Maker> = {
           up = false
           gsap.killTweensOf(lift)
           lift.p = 0
+          spot = null
           card.style.opacity = '0'
         }
       },

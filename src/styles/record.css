@@ -100,10 +100,27 @@ html[lang='ar'] .record__sub {
   color: var(--c-wood);
 }
 
+/* Title and date share the first line; everything under them takes the full width */
 .entry {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--space-l);
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-l);
+}
+
+.entry__main {
+  display: contents;
+}
+
+.entry__main > * {
+  grid-column: 1 / -1;
+}
+
+.entry__main > .entry__title {
+  grid-area: 1 / 1;
+}
+
+.entry__date {
+  grid-area: 1 / 2;
 }
 
 .entry + .entry {
@@ -123,18 +140,46 @@ html[lang='ar'] .record__sub {
   color: var(--c-ink-soft);
 }
 
-.entry__details {
-  display: grid;
-  gap: 0.15em;
-  margin-block-start: var(--space-3xs);
-  padding-inline-start: 1.1em;
-  font-size: var(--step--1);
-  line-height: 1.5;
+.entry__text,
+.record__text,
+.record__terms {
+  font-size: 0.97rem;
+  line-height: 1.55;
 }
 
-.entry__details li::marker,
-.record__list li::marker {
-  color: var(--c-wood);
+.entry__text {
+  margin-block-start: 0.2rem;
+}
+
+.entry__link {
+  margin-block-start: 0.15rem;
+  font-size: var(--step--1);
+}
+
+.entry__link a {
+  color: var(--c-teal);
+  text-underline-offset: 0.2em;
+}
+
+/* Honors, methods, training and languages: a name, then its words beside it */
+.record__terms {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0;
+}
+
+.term {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: var(--space-s);
+}
+
+.term dt {
+  font-weight: 600;
+}
+
+.term dd {
+  margin: 0;
 }
 
 .entry__date {
@@ -162,21 +207,25 @@ html[lang='ar'] .entry__date {
   object-fit: contain;
 }
 
-.record__list {
-  display: grid;
-  gap: var(--space-3xs);
-  padding-inline-start: 1.1em;
-}
-
 @media (max-width: 40rem) {
   .entry {
-    grid-template-columns: 1fr;
-    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .entry__main > .entry__title,
+  .entry__date {
+    grid-area: auto;
   }
 
   .entry__date {
     order: -1;
     justify-items: start;
     text-align: start;
+    white-space: normal;
+  }
+
+  .term {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 }

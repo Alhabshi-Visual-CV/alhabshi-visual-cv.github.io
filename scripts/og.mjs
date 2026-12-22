@@ -68,7 +68,7 @@ h1{font-family:${ar ? "'Reem Kufi'" : "'Fraunces'"},serif;font-weight:600;font-s
 p.line{font-size:${ar ? 28 : 27}px;line-height:1.4;text-wrap:balance;opacity:.95}
 p.line + p.line{font-size:${ar ? 24 : 23}px;opacity:.82}
 </style><body><img src="${pathToFileURL(PICTURE).href}" alt=""><div class="veil"></div>
-<div class="text"><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(title)}</h1><div class="rule"></div>${lines
+<div class="text"><p class="eyebrow">${eyebrow.startsWith('#') ? `<bdi dir="ltr">${esc(eyebrow)}</bdi>` : esc(eyebrow)}</p><h1>${esc(title)}</h1><div class="rule"></div>${lines
     .filter(Boolean)
     .map((line) => `<p class="line">${esc(line)}</p>`)
     .join('')}</div></body></html>`

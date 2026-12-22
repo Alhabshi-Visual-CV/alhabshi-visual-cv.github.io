@@ -44,10 +44,13 @@ const MONTHS: Record<Lang, string[]> = {
   ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
 }
 
-/** "2026-08" → "Aug 2026"; "2012" → "2012"; Gregorian months in both languages. */
-export function formatDate(lang: Lang, value: string): string {
+const LONG_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+/** "2026-08" → "Aug 2026" ("August 2026" when long); "2012" → "2012"; Gregorian months in both languages. */
+export function formatDate(lang: Lang, value: string, long = false): string {
   const [year, month] = value.split('-')
-  const text = month ? `${MONTHS[lang][Number(month) - 1]} ${year}` : year
+  const names = long && lang === 'en' ? LONG_MONTHS : MONTHS[lang]
+  const text = month ? `${names[Number(month) - 1]} ${year}` : year
   return num(lang, text)
 }
 

@@ -42,6 +42,9 @@ const rows = []
 try {
   for (const page of PAGES) {
     const result = await lighthouse(`${base}${page}`, { port: chrome.port, output: 'json', logLevel: 'error' })
+    // A page that did not load scores 0 everywhere: say why instead of writing it down as a result
+    const failed = result.lhr.runtimeError
+    if (failed) throw new Error(`${page}: ${failed.code} ${failed.message}`)
     const { categories, audits } = result.lhr
     const score = (id) => Math.round((categories[id]?.score ?? 0) * 100)
     const row = {

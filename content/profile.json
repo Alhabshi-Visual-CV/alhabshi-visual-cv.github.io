@@ -16,8 +16,8 @@
     },
     "access": { "en": "ACCESS: ALL AREAS", "ar": "الدخول: جميع المناطق" },
     "focus": {
-      "en": "Research focus: AI adoption in mega event planning",
-      "ar": "محور البحث: تبني الذكاء الاصطناعي في تخطيط الفعاليات الكبرى"
+      "en": "Research focus: AI adoption and responsible use",
+      "ar": "محور البحث: تبني الذكاء الاصطناعي واستخدامه المسؤول"
     }
   },
   "target": {
@@ -38,10 +38,6 @@
     "fiu": { "name": "Florida International University, Chaplin School", "file": null, "permission": "pending", "_note": "Ask brand@fiu.edu before publishing." },
     "cedar-crest": { "name": "Cedar Crest College", "file": null, "permission": "recommended" },
     "hard-rock-stadium": { "name": "Hard Rock Stadium", "file": null, "permission": "recommended", "_note": "Experience card only." }
-  },
-  "references": {
-    "en": "References available upon request",
-    "ar": "تُقدَّم المراجع عند الطلب"
   },
   "disclaimer": {
     "en": "All logos and trademarks belong to their respective owners. They appear only to identify institutions where I studied or worked, and do not imply endorsement.",

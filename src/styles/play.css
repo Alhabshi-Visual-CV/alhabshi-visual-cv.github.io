@@ -135,6 +135,18 @@ html[lang='ar'] .run-stamps__text {
   position: relative;
 }
 
+/* On phones the unlocked line says it all: the count would only repeat it */
+@media screen and (max-aspect-ratio: 4 / 5) {
+  .route.is-walk .run-stamps.is-complete .run-stamps__text {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .run-stamps.is-unlocking .stamp {
     animation: seal-pop 0.6s var(--ease-out) both;

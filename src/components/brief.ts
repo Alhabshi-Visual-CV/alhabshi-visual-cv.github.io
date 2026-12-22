@@ -113,6 +113,8 @@ export function initBrief(root: HTMLElement) {
     if (!typed || !spoken || raw === shown) return
     shown = raw
     spoken.textContent = raw
+    // "# BRIEF.md" reads left to right in Arabic too, or its "#" lands at the wrong end
+    typed.dir = /[\u0600-\u06FF]/.test(raw) ? 'rtl' : 'ltr'
     clearInterval(typing)
     if (reduce.matches) {
       typed.textContent = raw

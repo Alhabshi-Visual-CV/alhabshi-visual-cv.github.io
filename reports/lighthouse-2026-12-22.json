@@ -1,0 +1,104 @@
+[
+  {
+    "page": "/",
+    "performance": 93,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "2.0 s",
+    "cls": "0",
+    "tbt": "240 ms",
+    "bytes": 498,
+    "failing": [
+      "first-contentful-paint",
+      "total-blocking-time",
+      "max-potential-fid",
+      "forced-reflow-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/brief/",
+    "performance": 98,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "2.4 s",
+    "cls": "0",
+    "tbt": "20 ms",
+    "bytes": 474,
+    "failing": [
+      "unused-css-rules",
+      "lcp-discovery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/record/",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "bytes": 231,
+    "failing": [
+      "unused-css-rules",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/ar/",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0.002",
+    "tbt": "90 ms",
+    "bytes": 399,
+    "failing": [
+      "forced-reflow-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/ar/brief/",
+    "performance": 97,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "2.6 s",
+    "cls": "0",
+    "tbt": "20 ms",
+    "bytes": 398,
+    "failing": [
+      "largest-contentful-paint",
+      "unused-css-rules",
+      "lcp-discovery-insight",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  {
+    "page": "/ar/record/",
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": "0.9 s",
+    "cls": "0",
+    "tbt": "0 ms",
+    "bytes": 302,
+    "failing": [
+      "unused-css-rules",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+]

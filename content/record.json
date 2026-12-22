@@ -1,265 +1,138 @@
 {
-  "_source": "PROJECT_BRIEF.md section 5.1 and 5.2 (approved academic resume, October 2026, updated 20 December 2026). Facts only from there.",
-  "_confirm": "Entries with \"confirm\": true are outlined in dev and hidden in production until you confirm them. The \"_check\" field says what to confirm.",
-  "_arabic": "English only for now. The Arabic record (C07, C08) will be an overlay keyed by each entry's id. Proper nouns and paper titles stay in English.",
-  "order": [
-    "researchInterests",
-    "education",
-    "publications",
-    "presentations",
-    "projects",
-    "experience",
-    "awards",
-    "certifications",
-    "service",
-    "skills",
-    "languages",
-    "references"
-  ],
+  "_source": "Salem's CV of 22 December 2026 (Salem_Alhabshi_Academic_CV(1).pdf), word for word and in its order. It replaces the CV facts of PROJECT_BRIEF.md 5.1. Left out on purpose: the phone number (never published). Added by the site: its own address in the contact line.",
+  "_fields": "Every entry: title (bold), lines (under it), authors, text (a sentence or more), link, and at the end of the line a date (date, or start and end) or a status. Entries with \"confirm\": true are outlined in dev and hidden in production; \"_check\" says what to confirm. The Arabic words are in record.ar.json, by entry id.",
+  "order": ["education", "researchInterests", "research", "presentations", "curriculum", "projects", "experience", "service", "awards", "methods"],
   "researchInterests": {
-    "confirm": true,
-    "_check": "Drafted from your research focus, working paper, posters and pilot study. Edit freely.",
-    "items": [
-      "AI adoption in mega event planning",
-      "Technology acceptance (UTAUT) and managerial trust",
-      "Mega events in Saudi Arabia: Vision 2030 and the FIFA World Cup 2034",
-      "Hospitality workforce: burnout and employee turnover",
-      "Halal food awareness in hospitality and tourism"
-    ]
+    "text": "AI adoption and governance in tourism, hospitality, and event management. Specific interests include how staff evaluate AI advice, how students learn to use AI responsibly at work, and how AI-assisted service affects guest trust and satisfaction.",
+    "topics": ["AI adoption and governance in tourism, hospitality, and event management", "How staff evaluate AI advice", "How students learn to use AI responsibly at work", "How AI-assisted service affects guest trust and satisfaction"],
+    "_topics": "The same interests as short phrases, for search engines (schema.org knowsAbout)."
   },
   "education": [
     {
       "id": "edu-ms",
-      "degree": "MS, Hospitality & Tourism Management",
-      "focus": "Specialization: Mega Events Management",
-      "institution": "Florida International University",
-      "unit": "Chaplin School of Hospitality & Tourism Management",
-      "location": "Miami, Florida",
+      "title": "Florida International University, Miami, FL",
+      "lines": ["M.S. in Hospitality Management, specialization in Mega Events Management", "Chaplin School of Hospitality & Tourism Management, GPA 3.94/4.00"],
       "date": "2026-08",
-      "details": ["GPA 3.9/4", "School ranked #23 worldwide (QS World University Rankings 2026)"],
+      "school": "Florida International University",
       "logo": "fiu"
     },
     {
-      "id": "edu-bba",
-      "degree": "BBA, Business Administration",
-      "focus": "Minor in Accounting",
-      "institution": "Cedar Crest College",
-      "unit": null,
-      "location": "Allentown, Pennsylvania",
+      "id": "edu-bs",
+      "title": "Cedar Crest College, Allentown, PA",
+      "lines": ["B.S. in Business Administration, minor in Accounting"],
       "date": "2023-05",
-      "details": [],
+      "school": "Cedar Crest College",
       "logo": "cedar-crest"
     }
   ],
-  "publications": [
+  "research": [
     {
       "id": "pub-ai",
-      "type": "Working paper",
-      "title": "Can We Plan Mega Events Using AI? An AI Application Framework for Mega Events",
-      "authors": ["Salem Alhabshi", "Dr. Miranda Kitterlin-Lynch (FIU)"],
-      "status": "Manuscript in development",
+      "title": "Can We Plan Mega Events Using AI?",
+      "lines": ["A Trust-Based Conceptual Framework for AI Adoption in Mega Event Governance"],
+      "authors": ["Salem Alhabshi", "Miranda Kitterlin-Lynch"],
+      "status": "Manuscript in preparation",
       "_status_rule": "Not yet submitted. Never write under review or in press.",
-      "details": [
-        "Framework: UTAUT and managerial trust as drivers of AI adoption in mega events",
-        "Two-phase research design",
-        "Developed as a graduate course research project (grade A)"
-      ]
+      "text": "Co-developed a conceptual model linking managers’ perceptions of AI capability and governance integrity to trust in the system and their intention to adopt it. Drew on organizational trust theory and the Unified Theory of Acceptance and Use of Technology."
+    },
+    {
+      "id": "prj-halal",
+      "title": "Understanding Halal Awareness Among Hospitality and Tourism Students",
+      "lines": ["A Pilot Survey Study"],
+      "text": "Designed a pilot survey and a scoring rubric for five knowledge items. Analyzed 20 students’ responses to questions about familiarity with halal food and menu choices. Compared domestic and international students’ knowledge scores using Welch’s t-test."
     }
   ],
   "presentations": [
     {
       "id": "pres-auburn",
-      "type": "Poster presentation",
       "title": "Can We Plan Mega Events Using AI?",
-      "authors": ["Salem Alhabshi"],
-      "conference": "31st Annual Graduate Education and Graduate Student Research Conference in Hospitality and Tourism",
-      "host": "Horst Schulze School of Hospitality Management, Auburn University",
-      "location": "Auburn, Alabama",
+      "authors": ["Salem Alhabshi", "Miranda Kitterlin-Lynch"],
+      "text": "Poster presented at the 31st Annual Graduate Education and Graduate Student Research Conference in Hospitality and Tourism, Auburn University, Auburn, AL.",
+      "link": { "label": "Conference abstract, p. 192", "href": "https://www.gradconfht.com/wp-content/uploads/2026/01/Conference-Proceedings-2026.pdf#page=227" },
       "date": "2026-01",
-      "dateText": "January 8 to 10, 2026"
+      "slide": { "conference": "31st Annual Graduate Education and Graduate Student Research Conference in Hospitality and Tourism", "host": "Auburn University, Auburn, AL" }
     },
     {
       "id": "pres-houston",
-      "type": "Poster presentation",
-      "title": "Burnout in Hospitality: A Comprehensive Analysis of Employee Turnover Challenges",
-      "authors": ["Salem Alhabshi", "Sonali Shard", "Cindy Andreas", "Dr. Imran Ahmad"],
-      "conference": "30th Annual Graduate Education and Graduate Student Research Conference in Hospitality and Tourism",
-      "host": "University of Houston",
-      "location": "Houston, Texas",
+      "title": "Burnout in Hospitality",
+      "lines": ["A Comprehensive Analysis of Employee Turnover Challenges"],
+      "text": "Prepared the poster from the research team’s proposal and presented it at the 30th Annual Graduate Education and Graduate Student Research Conference in Hospitality and Tourism, University of Houston, Houston, TX.",
       "date": "2025-01",
-      "dateText": "January 2025",
-      "confirm": true,
-      "_check": "Exact poster title as printed (5.3 item 2)."
+      "slide": { "conference": "30th Annual Graduate Education and Graduate Student Research Conference in Hospitality and Tourism", "host": "University of Houston, Houston, TX" }
+    }
+  ],
+  "curriculum": [
+    {
+      "id": "cur-ai",
+      "title": "AI in Hospitality: A Practical Workshop for Tomorrow’s Hospitality Leaders",
+      "text": "Proposed a workshop to Dr. Michael Cheng, dean of FIU’s Chaplin School. At his request, developed and submitted a seven-module curriculum on AI in hospitality and events, including source verification, guest privacy, bias, hotel pricing, and crowd management."
     }
   ],
   "projects": [
     {
-      "id": "prj-halal",
-      "kind": "Pilot study (author)",
-      "title": "Halal Food Awareness Among Hospitality and Tourism Students",
-      "details": ["Survey research"],
-      "figure": null
-    },
-    {
-      "id": "prj-sandals",
-      "kind": "Strategic management plan",
-      "title": "Sandals Royal Bahamian Resort",
-      "details": [],
-      "figure": "US$2M+ projected net gains"
+      "id": "prj-fifa-planning",
+      "title": "2026 FIFA World Cup, Miami host city planning",
+      "text": "Interviewed Raymond A. Martinez, chief operating officer of the Miami Host Committee, about contingency planning for severe weather. Integrated the interview with research on agency coordination and the long-term use of event facilities."
     },
     {
       "id": "prj-youthfair",
-      "kind": "Feasibility study",
-      "title": "Miami Dade County Youth Fair",
-      "details": [],
-      "figure": "506,000+ attendees"
+      "title": "Miami-Dade County Youth Fair, Passport Journey feasibility study",
+      "text": "Co-designed a four-stage activity passport with Abdulgader Turkistani. Used the Event Design Canvas to propose ways to direct visitors toward less congested areas of the fair."
     },
     {
-      "id": "prj-fifa-sponsorship",
-      "kind": "Sponsorship proposal",
-      "title": "FIFA World Cup 2026 Sponsorship Proposal",
-      "details": [],
-      "figure": null
+      "id": "prj-sandals",
+      "title": "Sandals Royal Bahamian Resort, strategic marketing plan",
+      "text": "Contributed to a team analysis of competing properties, prospective guests, and the financial implications of proposed marketing initiatives."
     }
   ],
   "experience": [
     {
-      "id": "exp-rival-dev",
-      "role": "Development and Marketing Manager",
-      "org": "Rival Al-Jamal",
-      "location": "Jeddah, Saudi Arabia",
-      "start": "2026-09",
-      "end": "present",
-      "details": ["Team of 20+"],
-      "_source": "Start date from Salem, 21 December 2026."
-    },
-    {
       "id": "exp-fifa",
-      "role": "Guest Experience Team Member",
-      "org": "FIFA World Cup 2026",
-      "location": "Miami, Florida",
+      "title": "Guest Experience Team Member, FIFA World Cup 2026",
+      "text": "Helped spectators in Miami find accessible routes, seats, and shuttle connections. Answered ticketing questions and guided guests through congested areas.",
       "start": "2026-06",
       "end": "2026-07",
-      "details": [
-        "Guided attendees through ticketing, seating, dining, parking and shuttles",
-        "Supported crowd flow control",
-        "Award: FIFA World Cup Team MVP"
-      ],
-      "logo": null,
-      "_logo_rule": "No FIFA emblem. Name as text only; real photos and the Team MVP certificate instead."
+      "_logo_rule": "No FIFA emblem. Name as text only."
     },
     {
       "id": "exp-hardrock",
-      "role": "Guest Experience, VIP Hospitality Operations",
-      "org": "Hard Rock Stadium",
-      "location": "Miami, Florida",
+      "title": "Guest Experience and VIP Hospitality, Hard Rock Stadium",
+      "text": "Coordinated premium guest check-in and wayfinding at Formula 1 and NFL events in Miami. Worked with security and operations staff to manage crowd movement.",
       "start": "2025-11",
       "end": "2026-06",
-      "details": [
-        "Premium VIP hospitality at Formula 1 and NFL events",
-        "Crowd flow and emergency safety protocols",
-        "Award: Rockstar Racemaker Award"
-      ],
       "logo": "hard-rock-stadium"
     },
     {
       "id": "exp-consultant",
-      "role": "Business Development Consultant (Freelance)",
-      "org": null,
-      "location": "Remote",
+      "title": "Business Development Consultant, Freelance",
+      "text": "Assessed entry into the Indian market for a U.S. education provider, reviewed recruitment campaigns, and evaluated the feasibility of a manufacturing venture in Jeddah.",
       "start": "2025-05",
-      "end": "2026-08",
-      "details": [
-        "Feasibility studies and market research for US education and Saudi manufacturing clients",
-        "Supervised a digital marketing specialist"
-      ]
+      "end": "2026-08"
     },
     {
       "id": "exp-rival-ops",
-      "role": "Marketing and Operations Manager",
-      "org": "Rival Al-Jamal",
-      "location": "Jeddah, Saudi Arabia",
+      "title": "Marketing and Operations Manager, Rival Al-Jamal, Jeddah",
+      "text": "Led a team of more than 10 employees across retail and e-commerce. Managed promotional campaigns, vendor negotiations, and customer service.",
       "start": "2023-05",
-      "end": "2025-05",
-      "details": ["600% revenue growth"]
-    },
-    {
-      "id": "exp-rival-sales",
-      "role": "Sales & Customer Service Representative (Seasonal)",
-      "org": "Rival Al-Jamal",
-      "location": "Jeddah, Saudi Arabia",
-      "start": "2013",
-      "end": "2016",
-      "details": []
-    },
-    {
-      "id": "exp-photo",
-      "role": "Professional Photographer",
-      "org": null,
-      "location": null,
-      "start": "2012",
-      "end": "present",
-      "details": []
+      "end": "2025-05"
     }
-  ],
-  "awards": [
-    { "id": "award-mvp", "title": "FIFA World Cup 2026 Team MVP", "issuer": "FIFA World Cup 2026, Miami", "date": "2026" },
-    { "id": "award-racemaker", "title": "Rockstar Racemaker Award", "issuer": "Hard Rock Stadium", "date": null },
-    { "id": "award-attendance", "title": "100% Attendance Award", "issuer": null, "date": null }
-  ],
-  "certifications": [
-    {
-      "id": "cert-ics100",
-      "title": "FEMA IS-100.c: Introduction to Incident Command System, ICS-100",
-      "date": "2024-09",
-      "note": "Completed after the Event Safety & Security course with Mr. Raymond A. Martinez at FIU"
-    },
-    {
-      "id": "cert-is15",
-      "title": "FEMA IS-15.b: Special Events Contingency Planning for Public Safety Agencies",
-      "date": "2024-10",
-      "note": "Completed after the Event Safety & Security course with Mr. Raymond A. Martinez at FIU"
-    },
-    { "id": "cert-ciscm", "title": "Certified International Supply Chain Manager (CISCM)", "date": null },
-    { "id": "cert-ciscp", "title": "Certified International Supply Chain Professional (CISCP)", "date": null },
-    { "id": "cert-teams", "title": "Managing Effective Teams", "date": null },
-    { "id": "cert-tot", "title": "Training of Trainers", "date": null }
   ],
   "service": [
     {
       "id": "svc-scu",
-      "role": "President",
-      "org": "Saudi Clubs Union in Eastern Pennsylvania",
+      "title": "President, Saudi Clubs Union in Eastern Pennsylvania",
+      "text": "Co-founded five student clubs and organized at least eight cultural and social events for approximately 500 students. Oversaw budgets, vendor coordination, and on-site logistics.",
       "start": "2022-01",
-      "end": "2023-05",
-      "details": [
-        "10+ cultural events for about 500 Saudi students",
-        "Partnerships with 5+ regional clubs",
-        "400% membership engagement"
-      ]
-    },
-    {
-      "id": "svc-msa",
-      "role": "Treasurer",
-      "org": "Muslim Students Association, Cedar Crest College",
-      "start": "2021-05",
-      "end": "2023-05",
-      "details": []
+      "end": "2023-05"
     }
   ],
-  "skills": {
-    "confirm": true,
-    "_check": "5.3 item 4: list a tool or method only after you have used it on real data. Drafted from your projects; edit or add tools.",
-    "items": [
-      "Survey research design and administration (pilot study)",
-      "Theory-driven research frameworks: UTAUT and managerial trust",
-      "Feasibility studies and market research",
-      "Academic poster presentation"
-    ]
-  },
-  "languages": [
-    { "name": "Arabic", "level": "Native" },
-    { "name": "English", "level": "Fluent" }
+  "awards": [
+    { "id": "award-mvp", "title": "FIFA World Cup Team MVP", "text": "Guest experience and team support, Miami, 2026." },
+    { "id": "award-racemaker", "title": "Rockstar Racemaker Award", "text": "Formula 1 VIP hospitality, Hard Rock Stadium, 2026." }
   ],
-  "references": "References available upon request"
+  "methods": [
+    { "id": "mtl-methods", "title": "Research methods", "text": "Survey design, rubric development, descriptive statistics, Welch’s t-test, literature reviews, and interviews." },
+    { "id": "mtl-training", "title": "Professional training", "text": "FEMA IS-15.B, Special Events Contingency Planning for Public Safety, and ICS-100, Introduction to the Incident Command System. Training of Trainers and advanced Excel." },
+    { "id": "mtl-languages", "title": "Languages", "text": "Arabic (native) and English (fluent)." }
+  ]
 }

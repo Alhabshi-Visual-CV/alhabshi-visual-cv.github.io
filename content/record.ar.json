@@ -1,89 +1,74 @@
 {
-  "_source": "Arabic overlay for record.json, keyed by each entry's id (C07). Only words that translate are here: names of people, institutions, organizations, conferences, papers, studies, awards and certificates stay in English as in record.json. Modern Standard Arabic, written 21 December 2026 for Salem to review. Digits are converted to Eastern Arabic at render time.",
-  "researchInterests": [
-    "تبني الذكاء الاصطناعي في تخطيط الفعاليات الكبرى",
-    "قبول التقنية (UTAUT) والثقة الإدارية",
-    "الفعاليات الكبرى في المملكة العربية السعودية: رؤية 2030 وكأس العالم FIFA 2034",
-    "القوى العاملة في الضيافة: الاحتراق الوظيفي ودوران الموظفين",
-    "الوعي بالطعام الحلال في الضيافة والسياحة"
-  ],
-  "skills": [
-    "تصميم البحوث المسحية وتطبيقها (دراسة تجريبية)",
-    "أطر بحثية قائمة على النظرية: UTAUT والثقة الإدارية",
-    "دراسات الجدوى وأبحاث السوق",
-    "عرض الملصقات البحثية الأكاديمية"
-  ],
-  "languages": {
-    "Arabic": "العربية (اللغة الأم)",
-    "English": "الإنجليزية (بطلاقة)"
-  },
+  "_source": "Arabic words for record.json, keyed by each entry's id. A field that is not here stays in English: names of people, institutions, conferences, papers, awards and courses. Modern Standard Arabic, written 22 December 2026 for Salem to review. Digits are converted to Eastern Arabic at render time.",
+  "researchInterests": "تبني الذكاء الاصطناعي وحوكمته في إدارة السياحة والضيافة والفعاليات. ومن اهتماماتي المحددة: كيف يقيّم الموظفون نصائح الذكاء الاصطناعي، وكيف يتعلم الطلاب استخدامه بمسؤولية في العمل، وكيف تؤثر الخدمة المدعومة به في ثقة الضيف ورضاه.",
   "entries": {
     "edu-ms": {
-      "degree": "ماجستير العلوم في إدارة الضيافة والسياحة",
-      "focus": "التخصص: إدارة الفعاليات الكبرى",
-      "location": "ميامي، فلوريدا",
-      "details": ["المعدل التراكمي 3.9 من 4", "الكلية في المرتبة 23 عالميا (QS World University Rankings 2026)"]
+      "title": "Florida International University، ميامي، فلوريدا",
+      "lines": ["ماجستير العلوم في إدارة الضيافة بتخصص إدارة الفعاليات الكبرى", "Chaplin School of Hospitality & Tourism Management، المعدل التراكمي 3.94 من 4.00"]
     },
-    "edu-bba": {
-      "degree": "بكالوريوس إدارة الأعمال",
-      "focus": "تخصص فرعي في المحاسبة",
-      "location": "ألنتاون، بنسلفانيا"
+    "edu-bs": {
+      "title": "Cedar Crest College، ألنتاون، بنسلفانيا",
+      "lines": ["بكالوريوس العلوم في إدارة الأعمال بتخصص فرعي في المحاسبة"]
     },
     "pub-ai": {
-      "type": "ورقة عمل",
       "status": "مخطوطة قيد الإعداد",
-      "details": [
-        "الإطار: النظرية الموحدة لقبول التقنية واستخدامها (UTAUT) والثقة الإدارية بوصفهما محركين لتبني الذكاء الاصطناعي في الفعاليات الكبرى",
-        "تصميم بحثي من مرحلتين",
-        "أُعدّت مشروعا بحثيا في مقرر للدراسات العليا (بتقدير A)"
-      ]
+      "text": "شاركت في تطوير نموذج مفاهيمي يربط تصورات المديرين عن قدرات الذكاء الاصطناعي ونزاهة حوكمته بثقتهم في النظام ونيتهم تبنيه، استنادا إلى نظرية الثقة التنظيمية والنظرية الموحدة لقبول التقنية واستخدامها (UTAUT)."
     },
-    "pres-auburn": { "type": "عرض ملصق بحثي", "location": "أوبرن، ألاباما" },
-    "pres-houston": { "type": "عرض ملصق بحثي", "location": "هيوستن، تكساس" },
-    "prj-halal": { "kind": "دراسة تجريبية (مؤلف)", "details": ["بحث مسحي"] },
-    "prj-sandals": { "kind": "خطة إدارة استراتيجية", "figure": "صافي أرباح متوقعة تتجاوز 2 مليون دولار أمريكي" },
-    "prj-youthfair": { "kind": "دراسة جدوى", "figure": "أكثر من 506,000 زائر" },
-    "prj-fifa-sponsorship": { "kind": "مقترح رعاية" },
-    "exp-rival-dev": { "role": "مدير التطوير والتسويق", "location": "جدة، المملكة العربية السعودية", "details": ["فريق من أكثر من 20 موظفا"] },
+    "prj-halal": {
+      "text": "صممت استبانة تجريبية ومعيارا لتقييم خمسة بنود معرفية. وحللت إجابات 20 طالبا عن أسئلة حول معرفتهم بالطعام الحلال واختياراتهم من قوائم الطعام. وقارنت درجات المعرفة بين الطلاب المحليين والدوليين باختبار Welch’s t-test."
+    },
+    "pres-auburn": {
+      "text": "ملصق بحثي قُدّم في 31st Annual Graduate Education and Graduate Student Research Conference in Hospitality and Tourism في Auburn University، أوبرن، ألاباما.",
+      "link": "ملخص المؤتمر، ص 192"
+    },
+    "pres-houston": {
+      "text": "أعددت الملصق من مقترح الفريق البحثي، وقدّمته في 30th Annual Graduate Education and Graduate Student Research Conference in Hospitality and Tourism في University of Houston، هيوستن، تكساس."
+    },
+    "cur-ai": {
+      "text": "اقترحت ورشة عمل على الدكتور Michael Cheng، عميد Chaplin School في FIU. وبطلب منه، أعددت وسلّمت منهجا من سبع وحدات عن الذكاء الاصطناعي في الضيافة والفعاليات، يشمل التحقق من المصادر وخصوصية الضيوف والتحيز وتسعير الفنادق وإدارة الحشود."
+    },
+    "prj-fifa-planning": {
+      "title": "كأس العالم FIFA 2026، التخطيط في ميامي المدينة المضيفة",
+      "text": "أجريت مقابلة مع Raymond A. Martinez، الرئيس التنفيذي للعمليات في لجنة ميامي المضيفة، عن التخطيط للطوارئ عند الطقس القاسي. ودمجت المقابلة مع أبحاث عن التنسيق بين الجهات والاستخدام طويل الأمد لمرافق الفعاليات."
+    },
+    "prj-youthfair": {
+      "title": "Miami-Dade County Youth Fair، دراسة جدوى Passport Journey",
+      "text": "صممت مع Abdulgader Turkistani جواز أنشطة من أربع مراحل. واستخدمت Event Design Canvas لاقتراح طرق توجّه الزوار نحو المناطق الأقل ازدحاما في المعرض."
+    },
+    "prj-sandals": {
+      "title": "Sandals Royal Bahamian Resort، خطة تسويق استراتيجية",
+      "text": "أسهمت مع فريق في تحليل المنشآت المنافسة والضيوف المحتملين والآثار المالية للمبادرات التسويقية المقترحة."
+    },
     "exp-fifa": {
-      "role": "عضو فريق تجربة الزوار",
-      "location": "ميامي، فلوريدا",
-      "details": [
-        "إرشاد الحضور في التذاكر والمقاعد والمطاعم والمواقف والحافلات",
-        "دعم ضبط تدفق الحشود",
-        "جائزة: FIFA World Cup Team MVP"
-      ]
+      "title": "عضو فريق تجربة الزوار، كأس العالم FIFA 2026",
+      "text": "ساعدت المتفرجين في ميامي على إيجاد المسارات الميسّرة والمقاعد والحافلات الترددية. وأجبت عن أسئلة التذاكر، وأرشدت الزوار عبر المناطق المزدحمة."
     },
     "exp-hardrock": {
-      "role": "تجربة الزوار، عمليات ضيافة كبار الزوار",
-      "location": "ميامي، فلوريدا",
-      "details": [
-        "ضيافة كبار الزوار في فعاليات Formula 1 وNFL",
-        "بروتوكولات تدفق الحشود والسلامة في حالات الطوارئ",
-        "جائزة: Rockstar Racemaker Award"
-      ]
+      "title": "تجربة الزوار وضيافة كبار الزوار، Hard Rock Stadium",
+      "text": "نسّقت تسجيل دخول ضيوف الفئات المميزة وإرشادهم في فعاليات Formula 1 وNFL في ميامي. وعملت مع موظفي الأمن والعمليات على إدارة حركة الحشود."
     },
     "exp-consultant": {
-      "role": "مستشار تطوير أعمال (عمل حر)",
-      "location": "عن بُعد",
-      "details": [
-        "دراسات جدوى وأبحاث سوق لعملاء في قطاع التعليم في الولايات المتحدة وقطاع التصنيع في المملكة العربية السعودية",
-        "الإشراف على أخصائي تسويق رقمي"
-      ]
+      "title": "مستشار تطوير أعمال، عمل حر",
+      "text": "قيّمت دخول السوق الهندية لجهة تعليمية أمريكية، وراجعت حملات الاستقطاب، ودرست جدوى مشروع تصنيع في جدة."
     },
-    "exp-rival-ops": { "role": "مدير التسويق والعمليات", "location": "جدة، المملكة العربية السعودية", "details": ["نمو في الإيرادات بنسبة 600%"] },
-    "exp-rival-sales": { "role": "ممثل مبيعات وخدمة عملاء (موسمي)", "location": "جدة، المملكة العربية السعودية" },
-    "exp-photo": { "role": "مصور محترف" },
-    "award-mvp": { "issuer": "FIFA World Cup 2026، ميامي" },
-    "award-attendance": { "title": "جائزة الحضور الكامل بنسبة 100%" },
-    "cert-ics100": { "note": "أُكملت بعد مقرر Event Safety & Security مع الأستاذ Raymond A. Martinez في FIU" },
-    "cert-is15": { "note": "أُكملت بعد مقرر Event Safety & Security مع الأستاذ Raymond A. Martinez في FIU" },
-    "cert-teams": { "title": "إدارة الفرق الفعالة" },
-    "cert-tot": { "title": "تدريب المدربين" },
+    "exp-rival-ops": {
+      "title": "مدير التسويق والعمليات، Rival Al-Jamal، جدة",
+      "text": "قدت فريقا من أكثر من 10 موظفين في متاجر التجزئة والتجارة الإلكترونية. وأدرت الحملات الترويجية والتفاوض مع الموردين وخدمة العملاء."
+    },
     "svc-scu": {
-      "role": "رئيس",
-      "details": ["أكثر من 10 فعاليات ثقافية لنحو 500 طالب سعودي", "شراكات مع أكثر من 5 أندية إقليمية", "تفاعل الأعضاء بنسبة 400%"]
+      "title": "رئيس اتحاد الأندية السعودية في شرق بنسلفانيا",
+      "text": "شاركت في تأسيس خمسة أندية طلابية، ونظّمت ما لا يقل عن ثماني فعاليات ثقافية واجتماعية لنحو 500 طالب. وأشرفت على الميزانيات والتنسيق مع الموردين والتنظيم الميداني."
     },
-    "svc-msa": { "role": "أمين الصندوق" }
+    "award-mvp": { "text": "تجربة الزوار ودعم الفريق، ميامي، 2026." },
+    "award-racemaker": { "text": "ضيافة كبار الزوار في Formula 1، Hard Rock Stadium، 2026." },
+    "mtl-methods": {
+      "title": "مناهج البحث",
+      "text": "تصميم الاستبانات، وتطوير معايير التقييم، والإحصاء الوصفي، واختبار Welch’s t-test، ومراجعة الأدبيات، والمقابلات."
+    },
+    "mtl-training": {
+      "title": "التدريب المهني",
+      "text": "دورتا FEMA: مقرر IS-15.B (Special Events Contingency Planning for Public Safety) ومقرر ICS-100 (Introduction to the Incident Command System). وتدريب المدربين، وبرنامج Excel المتقدم."
+    },
+    "mtl-languages": { "title": "اللغات", "text": "العربية (اللغة الأم) والإنجليزية (بطلاقة)." }
   }
 }

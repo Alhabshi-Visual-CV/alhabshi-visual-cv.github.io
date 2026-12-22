@@ -282,7 +282,11 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
   let H = 1
   let charH = 1
   let charW = 1
-  let charY = 0 // the character's lift above the ground line (the conference stage is higher)
+  // Where the feet stand at each cue, and how large the character is there: on upright phones both make room for the
+  // caption above (measure()), elsewhere the feet follow the painted floor at full size
+  let feet = stops.map(() => 0)
+  let scale = stops.map(() => 1)
+  let present = stops.map(() => 1) // 0 where the smallest phones leave no room for him
   let portrait = false
   let extras: ReturnType<typeof createExtras> | null = null
   const poseOverride = new Map<number, string>()
@@ -402,6 +406,31 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
     return (H - panel.height) / 2 + panel.tune.floor * panel.height
   }
 
+  /** Upright phones: the caption, and the interaction under it, fill the upper part of the stage. The character stands
+   *  whole below them: a little lower on the floor first, then smaller where that is not enough. */
+  const measure = () => {
+    stops.forEach((_, k) => {
+      feet[k] = floorOf(k)
+      scale[k] = present[k] = 1
+      if (!portrait) return
+      let bottom = 0
+      cards[k].querySelectorAll<HTMLElement>('.cue__card, .cue__extra').forEach((node) => {
+        if (node.offsetHeight) bottom = Math.max(bottom, node.offsetTop + node.offsetHeight)
+      })
+      bottom += 0.012 * H
+      feet[k] = Math.max(feet[k], Math.min(0.975 * H, bottom + charH))
+      const room = (feet[k] - bottom) / charH
+      scale[k] = clamp(room, 0.4, 1)
+      present[k] = room < 0.36 ? 0 : 1
+    })
+  }
+  /** The character's box at rest at cue k, before the Arabic mirror. */
+  const characterAt = (k: number) => {
+    const w = charW * scale[k]
+    const h = charH * scale[k]
+    return { x: CHAR_X * W - w / 2, y: feet[k] - (ref?.base ?? 1) * h, w, h }
+  }
+
   // ---------- layout (on every ScrollTrigger refresh)
   const layout = () => {
     W = stage.clientWidth || innerWidth
@@ -410,15 +439,18 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
     charH = Math.round(H * (portrait ? 0.32 : 0.42))
     charW = ref ? (charH * ref.w) / ref.h : charH * 0.62
     setBox(character, CHAR_X * W - charW / 2, GROUND_Y * H - (ref?.base ?? 1) * charH, charW, charH)
+    character.style.transformOrigin = `50% ${(ref?.base ?? 1) * 100}%`
     for (const picture of frames.values()) picture.querySelectorAll('source, img').forEach((node) => ((node as HTMLImageElement).sizes = sizes(charW)))
     clouds.querySelectorAll<HTMLElement>('.cloud').forEach((cloud, i) => {
       const w = (0.16 + (i % 3) * 0.06) * Math.max(W, 700)
       setBox(cloud, (i * 0.37 + (i % 2) * 0.11) * W, (0.06 + ((i * 7) % 5) * 0.045) * H, w, w * 0.4)
     })
     items.forEach((item) => item.place())
+    measure()
     lastLoadCue = -9
     render(true)
     extras?.layout()
+    cards.forEach(markCut)
   }
 
   // ---------- loading: nothing until the visitor starts walking, then a window of one cue either side
@@ -550,7 +582,8 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
     const now = performance.now()
     const moving = now - lastMove < 140
     const lo = Math.floor(c)
-    const feet = floorOf(lo) + (floorOf(Math.min(last, lo + 1)) - floorOf(lo)) * smooth(0, 1, c - lo)
+    const between = (at: number[]) => at[lo] + (at[Math.min(last, lo + 1)] - at[lo]) * smooth(0, 1, c - lo)
+    const size = between(scale)
     const outfit = Math.abs(c - k) < 0.5 ? outfitAt(k) : null
     let id: string
     const step = Math.floor(dist / (charH * 0.42)) % 2
@@ -566,11 +599,20 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
       shownFrame = id
     }
     const bob = moving ? -Math.abs(Math.sin((Math.PI * dist) / (charH * 0.42))) * charH * 0.014 : 0
-    const y = feet - GROUND_Y * H + bob
-    charY = y
-    character.style.transform = `translate3d(0, ${y}px, 0)`
+    character.style.transform = `translate3d(0, ${between(feet) - GROUND_Y * H + bob}px, 0) scale(${size})`
     body.style.transform = `scaleX(${face})`
+    fade(character, between(present))
   }
+
+  // A caption that is taller than its place scrolls; its lower edge fades out while there is more to read (route.css)
+  function markCut(card: HTMLElement) {
+    const box = card.querySelector<HTMLElement>('.cue__card')
+    if (box) box.classList.toggle('is-cut', box.scrollHeight - box.clientHeight - box.scrollTop > 4)
+  }
+  const boxes = cards.map((card) => card.querySelector<HTMLElement>('.cue__card')!)
+  boxes.forEach((box, k) => box.addEventListener('scroll', () => markCut(cards[k]), { ...on, passive: true }))
+  const resized = new ResizeObserver(() => cards.forEach(markCut))
+  boxes.forEach((box) => resized.observe(box))
 
   // ---------- captions: the cue cards, one at a time, typed in like a production log on the first visit
   const originals = cards.map((card) => [...card.querySelectorAll<HTMLElement>('.cue__log > li')].map((li) => li.innerHTML))
@@ -703,7 +745,7 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
       const p = panelList.find((entry) => entry.k === k)
       return p ? { shift: p.shift, top: (H - p.height) / 2, width: p.item.width, height: p.height } : null
     },
-    character: () => ({ x: CHAR_X * W - charW / 2, y: GROUND_Y * H - (ref?.base ?? 1) * charH + charY, w: charW, h: charH }),
+    character: characterAt,
     setPose: (k, id) => {
       if (id) {
         poseOverride.set(k, id)
@@ -928,6 +970,8 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
       arm()
       scrollTo(0, yFor(hashCue))
     })
+  // The captions change height when their fonts arrive
+  document.fonts?.ready.then(() => !ac.signal.aborted && layout())
   if (document.readyState === 'complete') start()
   else addEventListener('load', start, { ...on, once: true })
 
@@ -935,6 +979,7 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
     destroy() {
       ac.abort()
       gsap.ticker.remove(tick)
+      resized.disconnect()
       extras?.destroy()
       extras = null
       ScrollTrigger.removeEventListener('scrollEnd', snap)
@@ -945,6 +990,7 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
         gsap.killTweensOf(card)
         gsap.set(card, { clearProps: 'opacity,transform' })
         card.classList.remove('is-active', 'cue--low')
+        boxes[k].classList.remove('is-cut')
         card.querySelectorAll<HTMLElement>('.cue__log > li').forEach((li, i) => (li.innerHTML = originals[k][i]))
         card.querySelectorAll('*').forEach((node) => gsap.set(node, { clearProps: 'opacity,transform' }))
       })
@@ -965,6 +1011,8 @@ function splitWords(li: HTMLElement) {
   visual.setAttribute('aria-hidden', 'true')
   for (const node of [...li.childNodes]) {
     if (node.nodeType === Node.ELEMENT_NODE) {
+      // The timecode, or an English title isolated in an Arabic line: each types in as one piece
+      if (!(node as Element).classList.contains('cue__tc')) (node as Element).classList.add('w')
       visual.append(node)
       continue
     }

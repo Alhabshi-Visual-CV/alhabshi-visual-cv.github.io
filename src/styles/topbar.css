@@ -9,9 +9,9 @@
   gap: var(--space-xs);
   min-block-size: var(--topbar-h);
   padding-inline: var(--gutter);
-  /* Nearly opaque, without a backdrop blur: blurring the moving walk under the bar on every frame stutters
-     on older office computers, and behind 95% cream the blur barely showed */
-  background: color-mix(in srgb, var(--c-cream) 95%, transparent);
+  /* Solid, without a backdrop blur: blurring the moving walk under the bar on every frame stutters on older office
+     computers, and at 95% the Gate's words showed through faintly while it scrolled away */
+  background: var(--c-cream);
   border-block-end: 1px solid var(--c-rule);
 }
 

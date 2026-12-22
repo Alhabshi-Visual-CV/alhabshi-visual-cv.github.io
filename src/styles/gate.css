@@ -150,7 +150,8 @@ html[lang='ar'] .badge__header {
   display: block;
   inline-size: 6.5rem;
   aspect-ratio: 1;
-  margin: -2.9rem auto 0;
+  /* Its top edge stays under "RUN OF SHOW", which would run into it otherwise */
+  margin: -2.45rem auto 0;
   overflow: hidden;
   border: 3px solid #fff;
   border-radius: 16px;
@@ -387,7 +388,7 @@ html[lang='ar'] .gate__hint {
 
   .badge__photo {
     inline-size: 5rem;
-    margin-block-start: -2.25rem;
+    margin-block-start: -1.75rem;
   }
 
   .gate__scanner {

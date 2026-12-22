@@ -417,12 +417,13 @@ html[lang='ar'] .cue__closing {
 
   /* Timeline under the top bar */
   .timeline {
+    --timeline-pad: var(--gutter);
     position: absolute;
     z-index: 3;
     inset-block-start: 0;
     inset-inline: 0;
     block-size: var(--timeline-h);
-    padding-inline: var(--gutter);
+    padding-inline: var(--timeline-pad);
     background: linear-gradient(to bottom, rgb(20 33 61 / 0.55), rgb(20 33 61 / 0));
     color: var(--c-cream);
   }
@@ -430,7 +431,7 @@ html[lang='ar'] .cue__closing {
   .timeline ol {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(9, 1fr);
+    grid-template-columns: repeat(9, minmax(0, 1fr));
     block-size: 100%;
     margin: 0;
     padding: 0;
@@ -440,7 +441,7 @@ html[lang='ar'] .cue__closing {
   .timeline__track {
     position: absolute;
     inset-block-start: 0.85rem;
-    inset-inline: calc(var(--gutter) + (100% - 2 * var(--gutter)) / 18);
+    inset-inline: calc(var(--timeline-pad) + (100% - 2 * var(--timeline-pad)) / 18);
     block-size: 2px;
     border-radius: 2px;
     background: rgb(255 244 214 / 0.35);
@@ -481,6 +482,27 @@ html[lang='ar'] .cue__closing {
     border-radius: var(--radius-pill);
     background: rgb(20 33 61 / 0.72);
     text-shadow: none;
+  }
+
+  /* Phones: nine times share the width, the last one whole, down to 320 px */
+  @media (max-width: 40rem) {
+    .timeline {
+      --timeline-pad: 0.4rem;
+    }
+
+    .timeline a {
+      font-size: 0.6rem;
+      letter-spacing: 0;
+    }
+
+    .timeline__time {
+      padding-inline: 0.2em;
+      border-radius: 0.4em;
+    }
+
+    html[lang='ar'] .timeline a {
+      font-size: 0.68rem;
+    }
   }
 
   .timeline__tick {
@@ -568,6 +590,12 @@ html[lang='ar'] .cue__closing {
     box-shadow: 0 2px 4px rgb(20 33 61 / 0.12), 0 14px 34px rgb(20 33 61 / 0.24);
   }
 
+  /* More to read below: the lower edge fades out (route.ts sets the class while the caption can still scroll) */
+  .route.is-walk .cue__card.is-cut {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), rgb(0 0 0 / 0.15));
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), rgb(0 0 0 / 0.15));
+  }
+
   .route.is-walk .cue__title {
     margin-block: var(--space-3xs) var(--space-xs);
     font-size: var(--step-2);
@@ -596,6 +624,83 @@ html[lang='ar'] .cue__closing {
     margin-block-start: var(--space-s);
   }
 
+  /* Short laptop screens and phones: "More" sits beside the time at the top of the caption, always in view */
+  @media (max-aspect-ratio: 4 / 5), (max-height: 46rem) {
+    .route.is-walk .cue__card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-content: start;
+    }
+
+    .route.is-walk .cue__card > * {
+      grid-column: 1 / -1;
+    }
+
+    .route.is-walk .cue__card > .cue__stamp {
+      grid-area: 1 / 1;
+      align-self: center;
+    }
+
+    .route.is-walk .cue__card > .cue__more {
+      grid-area: 1 / 2;
+      margin: 0;
+    }
+  }
+
+  /* Short laptop screens (1366x768 leaves about 600 px under the browser's bars and the top bar) */
+  @media (min-aspect-ratio: 4 / 5) and (max-height: 46rem) {
+    .route.is-walk .cue {
+      padding-block-end: var(--space-s);
+    }
+
+    /* The place name stays clear of "More" beside it */
+    .route.is-walk .cue__stamp {
+      font-size: 0.85rem;
+      letter-spacing: 0;
+    }
+
+    .route.is-walk .cue__card {
+      padding: var(--space-xs) var(--space-m) var(--space-s);
+    }
+
+    .route.is-walk .cue__title {
+      margin-block-end: var(--space-2xs);
+      font-size: var(--step-1);
+    }
+
+    .route.is-walk .cue__lede {
+      margin-block-end: var(--space-2xs);
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+
+    .route.is-walk .cue__log {
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    html[lang='ar'] .route.is-walk .cue__log {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .route.is-walk .cue__closing {
+      margin-block-start: var(--space-xs);
+      font-size: var(--step-0);
+    }
+
+    .route.is-walk .cue__actions {
+      margin-block-start: var(--space-xs);
+    }
+  }
+
+  /* The shortest laptop windows (a zoomed or 125% scaled screen) */
+  @media (min-aspect-ratio: 4 / 5) and (max-height: 39rem) {
+    html:not([lang='ar']) .route.is-walk .cue__log {
+      line-height: 1.3;
+    }
+  }
+
   /* Phones held upright: the caption spans the top, the character walks below it */
   @media (max-aspect-ratio: 4 / 5) {
     .route.is-walk .cue,
@@ -609,23 +714,77 @@ html[lang='ar'] .cue__closing {
       inline-size: 100%;
     }
 
-    /* The interaction docks at the bottom, under the caption and beside the character */
-    .route.is-walk .cue__extra {
-      margin-block-start: auto;
+    /* The interaction follows right under the caption; the character stands below both (measure() in route.ts) */
+    .route.is-walk .cue {
+      gap: var(--space-2xs);
     }
 
     .route.is-walk .cue__card {
-      max-block-size: 47svh;
-      padding: var(--space-xs) var(--space-s) var(--space-s);
+      column-gap: var(--space-2xs);
+      padding: var(--space-xs) var(--space-s);
+    }
+
+    /* A smaller pill, with a touch area that reaches past its edge */
+    .route.is-walk .cue__more {
+      position: relative;
+      min-block-size: 1.9rem;
+      padding-block: 0.2em;
+    }
+
+    .route.is-walk .cue__more::after {
+      content: '';
+      position: absolute;
+      inset: -0.5rem;
+    }
+
+    .route.is-walk .cue__actions .pill {
+      min-block-size: 2.2rem;
+    }
+
+    /* He stands on the ground strip where the caption pushes him lower, still behind the foreground props */
+    .route__world .character {
+      z-index: 1;
+    }
+
+    .route__world .layer--fore {
+      z-index: 2;
+    }
+
+    .route.is-walk .route__hint {
+      max-inline-size: calc(100% - 1rem);
+      padding-inline: 0.8em;
+      font-size: 0.68rem;
+      letter-spacing: 0;
+    }
+
+    .route.is-walk .cue__title {
+      margin-block-end: var(--space-2xs);
+      font-size: 1.35rem;
+    }
+
+    .route.is-walk .cue__closing {
+      margin-block-start: var(--space-xs);
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+
+    .route.is-walk .cue__actions {
+      margin-block-start: var(--space-xs);
     }
 
     .route.is-walk .cue__stamp {
       font-size: 0.72rem;
     }
 
+    /* The body face reads better than the mono one at this size, and takes fewer lines; the timecodes stay mono */
     .route.is-walk .cue__log {
-      font-size: 0.8rem;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
       line-height: 1.35;
+    }
+
+    .route.is-walk .cue__tc {
+      font-size: 0.78rem;
     }
 
     .route.is-walk .cue__title:has(+ .cue__lede) {
@@ -640,6 +799,41 @@ html[lang='ar'] .cue__closing {
 
     html[lang='ar'] .route.is-walk .cue__log {
       font-size: 0.92rem;
+    }
+  }
+
+  /* The narrowest phones, 320 to 375 px */
+  @media (max-aspect-ratio: 4 / 5) and (max-width: 23.5rem) {
+    .route.is-walk .cue {
+      padding-inline: var(--space-2xs);
+    }
+
+    .route.is-walk .cue__title {
+      font-size: 1.2rem;
+    }
+
+    .route.is-walk .cue__stamp {
+      font-size: 0.68rem;
+      letter-spacing: 0;
+    }
+
+    .route.is-walk .cue__lede,
+    .route.is-walk .cue__log {
+      font-size: 0.82rem;
+    }
+
+    html[lang='ar'] .route.is-walk .cue__log {
+      font-size: 0.88rem;
+    }
+
+    .route.is-walk .cue__closing {
+      font-size: 0.92rem;
+    }
+
+    .route.is-walk .cue__actions .pill {
+      min-block-size: 2rem;
+      padding-inline: 0.75em;
+      font-size: 0.75rem;
     }
   }
 

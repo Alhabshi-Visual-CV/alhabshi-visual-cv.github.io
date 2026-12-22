@@ -1,6 +1,6 @@
 // Build-time HTML for every page. All visible text comes from /content.
 import { marked } from 'marked'
-import type { AssetFile, Confirmable, Content, Cue, CueExtra, Lang, L10n, PageId, SkyPreset } from './content.ts'
+import type { AssetFile, Confirmable, Content, Cue, CueExtra, Lang, L10n, PageId, RecordEntry, RecordSection, SkyPreset } from './content.ts'
 import { formatDate, formatRange, num, pick, translator } from './i18n.ts'
 import { WALK_MEDIA } from './media.ts'
 import { CAMERA_SVG, CLICKER_SVG, CLOSE_SVG, DALLAH_SVG, FIT_SVG, LEAF_PATH, MENU_SVG, NEXT_SVG, PIN_SVG, PLAY_SVG, PREV_SVG, ROSHAN_SVG, SEAL_SVG, SOUND_OFF_SVG, SOUND_ON_SVG, STAMP_SVG } from './icons.ts'
@@ -16,6 +16,13 @@ export interface PageCtx {
 
 export const esc = (text: string): string =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+/** A line of text in the page's language, ready for HTML. On Arabic pages an English title that ends in a question mark is
+ *  isolated: in a right to left line its "?" would otherwise jump to the other end of the title. */
+export function line(lang: Lang, text: string): string {
+  const html = esc(num(lang, text))
+  return lang === 'ar' ? html.replace(/[A-Za-z][A-Za-z0-9&;,:'’ .-]*\?/g, (title) => `<bdi lang="en">${title}</bdi>`) : html
+}
 
 export function pageHref(ctx: PageCtx, page: PageId, lang: Lang = ctx.lang): string {
   return ctx.base + (lang === 'ar' ? 'ar/' : '') + (page === 'route' ? '' : `${page}/`)
@@ -50,7 +57,8 @@ function cueLabelHtml(ctx: PageCtx, cue: Cue): string {
  *  like a cue's name, so the label never ends in an ellipsis. */
 function pageLabelHtml(text: string): string {
   const at = text.indexOf(' · ')
-  if (at < 0) return `<span class="cue-label__id">${esc(text)}</span>`
+  // "# BRIEF.md" is raw Markdown: left to right in Arabic too, or its "#" lands at the wrong end
+  if (at < 0) return `<span class="cue-label__id"><bdi dir="ltr">${esc(text)}</bdi></span>`
   return `<span class="cue-label__id">${esc(text.slice(0, at))}</span><span class="cue-label__sep cue-label__sep--name" aria-hidden="true"> · </span><span class="cue-label__name">${esc(text.slice(at + 3))}</span>`
 }
 
@@ -320,7 +328,7 @@ function renderRoute(ctx: PageCtx): string {
     const sky = skyPresets[cue.sky]
     const text = ctx.lang === 'ar' ? cue.lines.ar : cue.lines.en
     const times = lineTimes(cue.time, cues[cues.indexOf(cue) + 1]?.time ?? null, text.length)
-    const lines = text.map((line, i) => `<li><span class="cue__tc">${num(ctx.lang, times[i])}</span> ${esc(num(ctx.lang, line))}</li>`).join('')
+    const lines = text.map((words, i) => `<li><span class="cue__tc">${num(ctx.lang, times[i])}</span> ${line(ctx.lang, words)}</li>`).join('')
     const closing =
       cue.id === '08'
         ? `${renderClosing(ctx)}
@@ -347,7 +355,7 @@ function renderRoute(ctx: PageCtx): string {
         <article class="cue__card" aria-labelledby="cue-${cue.id}-title">
           <p class="cue__stamp">${cueLabelHtml(ctx, cue)}<span class="cue__place"> ${esc(t('sep'))} ${esc(pick(ctx.lang, cue.place))}</span></p>
           <h3 class="cue__title" id="cue-${cue.id}-title">${esc(pick(ctx.lang, cue.title))}</h3>
-          ${cue.lede ? `<p class="cue__lede">${esc(num(ctx.lang, pick(ctx.lang, cue.lede)))}</p>` : ''}
+          ${cue.lede ? `<p class="cue__lede">${line(ctx.lang, pick(ctx.lang, cue.lede))}</p>` : ''}
           ${logos ? `<p class="cue__logos">${logos}</p>` : ''}
           <ul class="cue__log" role="list">${lines}</ul>${closing}
           ${hasDetails ? `<button type="button" class="pill cue__more js-only" data-more="${cue.id}" aria-haspopup="dialog" aria-controls="cue-drawer">${esc(t('route.more'))}</button>` : ''}
@@ -511,19 +519,16 @@ const EXTRAS: { [T in CueExtra['type']]?: (ctx: PageCtx, cue: Cue, extra: ExtraO
   },
 
   cards(ctx, _cue, extra) {
-    const en = englishAttrs(ctx)
     const cards = extra.items
-      .map((id) => ctx.content.record.projects.find((p) => p.id === id))
-      .map((p) => {
-        if (!p) return ''
-        const attrs = confirmAttrs(ctx, p)
+      .map((item) => {
+        const project = ctx.content.record.projects.find((p) => p.id === item.record)
+        const attrs = project ? confirmAttrs(ctx, project) : null
         if (attrs === null) return ''
-        // The figure splits into its number and its words: "US$2M+" / "projected net gains"
-        const [big, small] = p.figure ? [p.figure.split(' ')[0], p.figure.split(' ').slice(1).join(' ')] : [p.kind, '']
+        const p = (value: L10n) => line(ctx.lang, pick(ctx.lang, value))
         return `
             <li class="project"${attrs}><span class="project__card" data-flip>
-              <span class="project__face project__front"${en}><span class="project__kind">${esc(p.kind)}</span><span class="project__title">${esc(p.title)}</span></span>
-              <span class="project__face project__back"${en}><span class="project__figure">${esc(big)}</span>${small ? `<span class="project__note">${esc(small)}</span>` : ''}</span>
+              <span class="project__face project__front"><span class="project__kind">${p(item.kind)}</span><span class="project__title">${p(item.name)}</span></span>
+              <span class="project__face project__back"><span class="project__figure">${p(item.figure)}</span><span class="project__note">${p(item.note)}</span></span>
             </span></li>`
       })
       .join('')
@@ -537,17 +542,17 @@ const EXTRAS: { [T in CueExtra['type']]?: (ctx: PageCtx, cue: Cue, extra: ExtraO
       .map((item) => {
         const p = ctx.content.record.presentations.find((e) => e.id === item.record)
         const attrs = p ? confirmAttrs(ctx, p) : null
-        if (!p || attrs === null) return ''
+        if (!p?.slide || attrs === null) return ''
         const ideaAttrs = confirmAttrs(ctx, item)
-        const date = ctx.lang === 'ar' ? formatDate('ar', p.date) : esc(p.dateText)
+        const title = [p.title, ...(p.lines ?? [])].join(': ')
         return `
             <article class="slide" aria-labelledby="slide-${p.id}" data-slide${attrs}>
               <p class="slide__label">${esc(t('route.poster'))}</p>
-              <h4 class="slide__title" id="slide-${p.id}"${en}>${esc(p.title)}</h4>
-              ${p.authors.length > 1 ? `<p class="slide__authors"${en}>${esc(p.authors.join(', '))}</p>` : ''}
+              <h4 class="slide__title" id="slide-${p.id}"${en}>${esc(title)}</h4>
+              ${p.authors ? `<p class="slide__authors"${en}>${esc(p.authors.join(' and '))}</p>` : ''}
               ${ideaAttrs === null ? '' : `<p class="slide__idea"${ideaAttrs}>${esc(pick(ctx.lang, item.idea))}</p>`}
-              <p class="slide__venue"${en}>${esc(p.conference)}<br>${esc(`${p.host}, ${p.location}`)}</p>
-              <p class="slide__date">${date}</p>
+              <p class="slide__venue"${en}><span class="slide__conference">${esc(p.slide.conference)}<br></span>${esc(p.slide.host)}</p>
+              <p class="slide__date">${esc(formatDate(ctx.lang, p.date ?? '', true))}</p>
             </article>`
       })
       .filter(Boolean)
@@ -584,18 +589,17 @@ const EXTRAS: { [T in CueExtra['type']]?: (ctx: PageCtx, cue: Cue, extra: ExtraO
   },
 
   model(ctx, _cue, extra) {
-    const p = (value: L10n) => pick(ctx.lang, value)
-    const constructs = extra.constructs.map(p)
-    const utaut = constructs.slice(0, 4)
+    const p = (value: L10n) => esc(pick(ctx.lang, value))
+    const comma = ctx.lang === 'ar' ? '، ' : ', '
     // Screen readers get the model as a short ordered list; the drawing is decoration on top.
     return `
           <figure class="model">
             ${modelSvg(ctx, extra, 'wide')}${modelSvg(ctx, extra, 'compact')}
-            <figcaption class="model__caption">${esc(p(extra.title))}</figcaption>
+            <figcaption class="model__caption">${p(extra.title)}</figcaption>
             <ol class="sr-only">
-              <li>${esc(p(extra.group))}: ${esc(utaut.join(ctx.lang === 'ar' ? '، ' : ', '))}${ctx.lang === 'ar' ? '؛' : ';'} ${esc(constructs.slice(4).join(ctx.lang === 'ar' ? '، ' : ', '))}</li>
-              <li>${esc(p(extra.intention))}</li>
-              <li>${esc(p(extra.outcome))}</li>
+              <li>${p(extra.group)}: ${extra.constructs.map(p).join(comma)}</li>
+              <li>${p(extra.trust)}</li>
+              <li>${p(extra.outcome)}</li>
             </ol>
           </figure>`
   },
@@ -635,18 +639,18 @@ function photoFrames(ctx: PageCtx, cueId: string, cls: string, sizes: string): {
   return { html, real: true }
 }
 
-/** The research model of CUE 06 as an SVG: four UTAUT constructs and managerial trust lead to behavioural intention,
- *  which leads to AI adoption. Words come from content; Arabic mirrors the drawing. */
+/** The research model of CUE 06 as an SVG: managers' perceptions (AI capability, governance integrity) lead to trust in the
+ *  system, which leads to the intention to adopt it. Words come from content; Arabic mirrors the drawing. */
 function modelSvg(ctx: PageCtx, extra: ExtraOf<'model'>, variant: 'wide' | 'compact'): string {
   const rtl = ctx.lang === 'ar'
   const g =
     variant === 'wide'
-      ? { vw: 520, vh: 252, box: { x: 8, w: 170, h: 34, y0: 26, step: 44, gap: 8 }, bi: { x: 236, w: 128, h: 46 }, out: { x: 392, w: 124, h: 74 }, mid: 137 }
-      : { vw: 320, vh: 222, box: { x: 4, w: 160, h: 30, y0: 20, step: 38, gap: 6 }, bi: { x: 204, w: 112, h: 46 }, out: { x: 204, w: 112, h: 74 }, mid: 93 }
+      ? { vw: 458, vh: 112, box: { x: 9, w: 146, h: 32, y0: 24, step: 40 }, trust: { x: 208, w: 92, h: 50 }, out: { x: 352, w: 98, h: 50 } }
+      : { vw: 344, vh: 110, box: { x: 8, w: 142, h: 31, y0: 24, step: 39 }, trust: { x: 178, w: 72, h: 58 }, out: { x: 272, w: 70, h: 58 } }
   const fx = (x: number, w = 0) => (rtl ? g.vw - x - w : x)
   const charW = rtl ? 5.6 : 6.3
   const wrap = (text: string, width: number) => {
-    const max = Math.floor((width - 14) / charW)
+    const max = Math.floor((width - 10) / charW)
     const lines: string[] = []
     for (const word of text.split(' ')) {
       const lastLine = lines[lines.length - 1]
@@ -659,26 +663,26 @@ function modelSvg(ctx: PageCtx, extra: ExtraOf<'model'>, variant: 'wide' | 'comp
     const lines = wrap(text, w)
     const lineH = 14
     const top = y + h / 2 - ((lines.length - 1) * lineH) / 2
-    const tspans = lines.map((line, i) => `<tspan x="${fx(x, w) + w / 2}" y="${top + i * lineH}">${esc(line)}</tspan>`).join('')
+    const tspans = lines.map((words, i) => `<tspan x="${fx(x, w) + w / 2}" y="${top + i * lineH}">${esc(words)}</tspan>`).join('')
     return `<g class="model__box ${cls}"><rect x="${fx(x, w)}" y="${y}" width="${w}" height="${h}" rx="8"/><text text-anchor="middle" dominant-baseline="central">${tspans}</text></g>`
   }
   const arrow = (x1: number, y1: number, x2: number, y2: number) =>
     `<line class="model__arrow" x1="${fx(x1)}" y1="${y1}" x2="${fx(x2)}" y2="${y2}" marker-end="url(#model-head-${variant})"/>`
 
   const p = (value: L10n) => pick(ctx.lang, value)
-  const { box: b, bi, out } = g
-  const ys = extra.constructs.map((_, i) => b.y0 + i * b.step + (i >= 4 ? b.gap : 0))
-  const biY = variant === 'wide' ? g.mid - bi.h / 2 : 70
-  const outY = variant === 'wide' ? g.mid - out.h / 2 : 140
-  const groupBottom = ys[3] + b.h + 6
+  const { box: b, trust, out } = g
+  const ys = extra.constructs.map((_, i) => b.y0 + i * b.step)
+  const bottom = ys[ys.length - 1] + b.h
+  const mid = (b.y0 + bottom) / 2
   const parts = [
     `<defs><marker id="model-head-${variant}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>`,
-    `<g class="model__group"><rect x="${fx(b.x - 6, b.w + 12)}" y="${b.y0 - 8}" width="${b.w + 12}" height="${groupBottom - b.y0 + 8}" rx="12"/><text x="${fx(b.x - 2)}" y="${b.y0 - 13}" text-anchor="${rtl ? 'end' : 'start'}">${esc(p(extra.group))}</text></g>`,
-    ...extra.constructs.map((c, i) => box(i >= 4 ? 'model__box--trust' : '', b.x, ys[i], b.w, b.h, p(c))),
-    box('model__box--intention', bi.x, biY, bi.w, bi.h, p(extra.intention)),
-    box('model__box--outcome', out.x, outY, out.w, out.h, p(extra.outcome)),
-    ...ys.map((y) => arrow(b.x + b.w, y + b.h / 2, bi.x - 2, biY + bi.h / 2)),
-    variant === 'wide' ? arrow(bi.x + bi.w, g.mid, out.x - 2, g.mid) : arrow(bi.x + bi.w / 2, biY + bi.h, out.x + out.w / 2, outY - 2),
+    // text-anchor follows the page's direction: "start" is the right edge in Arabic, so the label grows into the drawing
+    `<g class="model__group"><rect x="${fx(b.x - 7, b.w + 14)}" y="${b.y0 - 8}" width="${b.w + 14}" height="${bottom - b.y0 + 16}" rx="12"/><text x="${fx(b.x - 4)}" y="${b.y0 - 14}" text-anchor="start">${esc(p(extra.group))}</text></g>`,
+    ...extra.constructs.map((c, i) => box('', b.x, ys[i], b.w, b.h, p(c))),
+    box('model__box--trust', trust.x, mid - trust.h / 2, trust.w, trust.h, p(extra.trust)),
+    box('model__box--outcome', out.x, mid - out.h / 2, out.w, out.h, p(extra.outcome)),
+    ...ys.map((y, i) => arrow(b.x + b.w, y + b.h / 2, trust.x - 2, mid + (i - (ys.length - 1) / 2) * 14)),
+    arrow(trust.x + trust.w, mid, out.x - 2, mid),
   ]
   return `<svg class="model__svg model__svg--${variant}" viewBox="0 0 ${g.vw} ${g.vh}" aria-hidden="true" focusable="false">${parts.join('')}</svg>`
 }
@@ -766,7 +770,7 @@ function renderBrief(ctx: PageCtx): string {
     )
     .join('')
   const last = chapters.length
-  const index = [`<li><a href="#text"><span class="brief__hashes" aria-hidden="true"># </span>BRIEF.md</a></li>`]
+  const index = [`<li><a href="#text"><bdi dir="ltr"><span class="brief__hashes" aria-hidden="true"># </span>BRIEF.md</bdi></a></li>`]
     .concat(chapters.map((ch) => `<li><a href="#${ch.id}"><span class="brief__hashes" aria-hidden="true">## </span>${esc(num(ctx.lang, ch.heading))}</a></li>`))
     .join('')
   const pdf = ctx.content.statementPdf
@@ -777,7 +781,7 @@ function renderBrief(ctx: PageCtx): string {
       <article class="brief__text" id="text" aria-labelledby="brief-title" tabindex="-1">
         <header class="brief__chapter brief__chapter--head" data-raw="# BRIEF.md" style="${style(0)}">${objects(0)}
           <div class="brief__inner">
-            <p class="brief__raw" aria-hidden="true"># BRIEF.md</p>
+            <p class="brief__raw" aria-hidden="true"><bdi dir="ltr"># BRIEF.md</bdi></p>
             <h1 class="brief__title" id="brief-title">${esc(t('brief.title'))}</h1>
             ${isDraft ? `<p class="notice" role="note">${esc(t('brief.todo'))}</p>` : ''}
             ${intro ? `<div class="brief__lede">${md(intro)}</div>` : ''}
@@ -815,47 +819,42 @@ function logoImg(ctx: PageCtx, id: string, className: string): string {
 
 /** One CV entry, ready to print: used by The Record and by each cue's details on the Route. Every field is HTML. */
 interface EntryParts {
-  item: Confirmable & { id: string }
+  item: RecordEntry
   title: string
   lines: string[]
+  text: string
+  link: string
   when: string
-  details: string[]
   logo: string
 }
 
-/** The list sections of record.json as entry parts, in file order, keyed by section.
+const RECORD_SECTIONS: RecordSection[] = ['education', 'research', 'presentations', 'curriculum', 'projects', 'experience', 'service', 'awards', 'methods']
+
+/** The sections of record.json as entry parts, in file order, keyed by section.
  *  In Arabic the words come from record.ar.json (by entry id); names stay English, isolated so the line reads right to left. */
-function recordEntries(ctx: PageCtx): Record<string, EntryParts[]> {
+function recordEntries(ctx: PageCtx): Record<RecordSection, EntryParts[]> {
   const t = translator(ctx.content, ctx.lang)
   const { record, recordAr } = ctx.content
   const ar = ctx.lang === 'ar'
   const words = { present: t('record.present'), current: t('record.current') }
-  const date = (value: string | null) => (value ? formatDate(ctx.lang, value) : '')
-  /** English text as it is; on Arabic pages marked as English. */
-  const en = (value: string | null | undefined) => (!value ? '' : ar ? `<bdi lang="en">${esc(value)}</bdi>` : esc(value))
-  /** A field that translates: the Arabic overlay if there is one, else the English. */
-  const field = (id: string, key: string, value: string | null | undefined) => {
-    const o = ar ? recordAr.entries[id]?.[key] : undefined
-    return typeof o === 'string' ? esc(num(ctx.lang, o)) : en(value)
+  /** The Arabic words if there are any, else the English, marked as English on Arabic pages. */
+  const say = (value: string | undefined, arabic: string | undefined) =>
+    !value ? '' : ar && arabic ? line('ar', arabic) : ar ? `<bdi lang="en">${esc(value)}</bdi>` : esc(value)
+  const parts = (e: RecordEntry): EntryParts => {
+    const o = recordAr.entries[e.id] ?? {}
+    // Salem's own name stands out among the authors, as in his CV
+    const authors = (e.authors ?? []).map((name) => (name === ctx.content.profile.name.en ? `<strong>${say(name, undefined)}</strong>` : say(name, undefined)))
+    return {
+      item: e,
+      title: say(e.title, o.title),
+      lines: [...(e.lines ?? []).map((value, i) => say(value, o.lines?.[i])), authors.join(ar ? ' و' : ' and ')].filter(Boolean),
+      text: say(e.text, o.text),
+      link: e.link ? `<a href="${esc(e.link.href)}" rel="noopener">${say(e.link.label, o.link)}</a>` : '',
+      when: e.status ? say(e.status, o.status) : esc(e.date ? formatDate(ctx.lang, e.date) : e.start ? formatRange(ctx.lang, e.start, e.end ?? null, words) : ''),
+      logo: e.logo ? logoImg(ctx, e.logo, 'entry__logo') : '',
+    }
   }
-  const details = (id: string, list: string[] | undefined) => {
-    const o = ar ? recordAr.entries[id]?.details : undefined
-    return Array.isArray(o) ? o.map((d) => esc(num(ctx.lang, d))) : (list ?? []).map((d) => en(d))
-  }
-  const join = (...parts: string[]) => parts.filter(Boolean).join(ar ? '، ' : ', ')
-  const quoted = (title: string) => (ar ? `<bdi lang="en">&ldquo;${esc(title)}&rdquo;</bdi>` : `&ldquo;${esc(title)}&rdquo;`)
-  const people = (names: string[]) => names.map(en).join(ar ? '، ' : ', ')
-  const logo = (id: unknown) => (typeof id === 'string' ? logoImg(ctx, id, 'entry__logo') : '')
-  return {
-    education: record.education.map((e) => ({ item: e, title: field(e.id, 'degree', e.degree), lines: [field(e.id, 'focus', e.focus), join(en(e.institution), en(e.unit), field(e.id, 'location', e.location))], when: date(e.date), details: details(e.id, e.details), logo: logo(e.logo) })),
-    publications: record.publications.map((e) => ({ item: e, title: quoted(e.title), lines: [people(e.authors), join(field(e.id, 'type', e.type), field(e.id, 'status', e.status))], when: '', details: details(e.id, e.details), logo: '' })),
-    presentations: record.presentations.map((e) => ({ item: e, title: quoted(e.title), lines: [people(e.authors), join(field(e.id, 'type', e.type), en(e.conference), en(e.host), field(e.id, 'location', e.location))], when: date(e.date), details: [], logo: '' })),
-    projects: record.projects.map((e) => ({ item: e, title: en(e.title), lines: [join(field(e.id, 'kind', e.kind), field(e.id, 'figure', e.figure))], when: '', details: details(e.id, e.details), logo: '' })),
-    experience: record.experience.map((e) => ({ item: e, title: field(e.id, 'role', e.role), lines: [join(en(e.org), field(e.id, 'location', e.location))], when: formatRange(ctx.lang, e.start, e.end, words), details: details(e.id, e.details), logo: logo((e as { logo?: unknown }).logo) })),
-    awards: record.awards.map((e) => ({ item: e, title: field(e.id, 'title', e.title), lines: [field(e.id, 'issuer', e.issuer)], when: date(e.date), details: [], logo: '' })),
-    certifications: record.certifications.map((e) => ({ item: e, title: field(e.id, 'title', e.title), lines: [field(e.id, 'note', e.note)], when: date(e.date), details: [], logo: '' })),
-    service: record.service.map((e) => ({ item: e, title: field(e.id, 'role', e.role), lines: [en(e.org)], when: formatRange(ctx.lang, e.start, e.end, words), details: details(e.id, e.details), logo: '' })),
-  }
+  return Object.fromEntries(RECORD_SECTIONS.map((key) => [key, record[key].map(parts)])) as Record<RecordSection, EntryParts[]>
 }
 
 /** An entry as HTML. On The Record it carries its id as an anchor; elsewhere its title links to that anchor. */
@@ -864,16 +863,26 @@ function entryHtml(ctx: PageCtx, e: EntryParts, opts: { tag: 'div' | 'li'; headi
   if (attrs === null) return ''
   const id = opts.link ? '' : ` id="${e.item.id}"`
   const title = opts.link ? `<a href="${opts.link}#${e.item.id}">${e.title}</a>` : e.title
-  const detailList = e.details.length ? `<ul class="entry__details">${e.details.map((d) => `<li>${d}</li>`).join('')}</ul>` : ''
+  const when = `${e.when}${e.logo}`
   return `
           <${opts.tag} class="entry"${id}${attrs}>
             <div class="entry__main">
               <${opts.heading} class="entry__title">${title}</${opts.heading}>
-              ${e.lines.filter(Boolean).map((line) => `<p class="entry__line">${line}</p>`).join('')}
-              ${detailList}
+              ${e.lines.map((words) => `<p class="entry__line">${words}</p>`).join('')}
+              ${e.text ? `<p class="entry__text">${e.text}</p>` : ''}
+              ${e.link ? `<p class="entry__link">${e.link}</p>` : ''}
             </div>
-            <p class="entry__date">${esc(e.when)}${e.logo}</p>
+            ${when ? `<p class="entry__date">${when}</p>` : ''}
           </${opts.tag}>`
+}
+
+/** Short entries as "Label  text" lines, as in Salem's CV (honors, methods, training and languages). */
+function termsHtml(ctx: PageCtx, list: EntryParts[]): string {
+  const rows = list
+    .map((e) => ({ e, attrs: confirmAttrs(ctx, e.item) }))
+    .filter(({ attrs }) => attrs !== null)
+    .map(({ e, attrs }) => `<div class="term" id="${e.item.id}"${attrs}><dt>${e.title}</dt> <dd>${e.text}</dd></div>`)
+  return rows.length ? `<dl class="record__terms">${rows.join('')}</dl>` : ''
 }
 
 /** The running header of printed pages and the PDFs (print.css): CSS cannot read it from the page, so each page sets it. */
@@ -888,7 +897,7 @@ function printHeader(ctx: PageCtx, text: string, fromSecondPage: boolean): strin
 /** schema.org Person for search engines (C07): only facts already on the page. */
 function personJsonLd(ctx: PageCtx): string {
   const { profile, record } = ctx.content
-  const interests = confirmAttrs(ctx, record.researchInterests) === null ? [] : record.researchInterests.items
+  const interests = confirmAttrs(ctx, record.researchInterests) === null ? [] : record.researchInterests.topics
   const person = {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -898,7 +907,7 @@ function personJsonLd(ctx: PageCtx): string {
     ...(confirmAttrs(ctx, profile.website) === null ? {} : { url: profile.website.url }),
     sameAs: [profile.linkedin],
     homeLocation: { '@type': 'Place', name: profile.home.en },
-    alumniOf: [...new Set(record.education.filter((e) => confirmAttrs(ctx, e) !== null).map((e) => e.institution))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+    alumniOf: [...new Set(record.education.filter((e) => confirmAttrs(ctx, e) !== null).flatMap((e) => e.school ?? []))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
     knowsAbout: interests.length ? interests : [profile.badge.focus.en.replace(/^Research focus:\s*/, '')],
   }
   return `<script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>`
@@ -910,40 +919,23 @@ function renderRecord(ctx: PageCtx): string {
   const { record, recordAr, profile } = ctx.content
   const ar = ctx.lang === 'ar'
   const entries = recordEntries(ctx)
-  const text = (value: string) => esc(num(ctx.lang, value))
-  const list = (items: string[], overlay?: string[]) => {
-    const shown = ar && overlay?.length === items.length ? overlay.map(text) : items.map((i) => (ar ? `<bdi lang="en">${esc(i)}</bdi>` : esc(i)))
-    return `<ul class="record__list">${shown.map((i) => `<li>${i}</li>`).join('')}</ul>`
-  }
-  const entryList = (key: string) => entries[key].map((e) => entryHtml(ctx, e, { tag: 'div', heading: 'h3' })).join('')
-
-  const sections: Record<string, () => string> = {
-    researchInterests: () => (confirmAttrs(ctx, record.researchInterests) === null ? '' : list(record.researchInterests.items, recordAr.researchInterests)),
-    education: () => entryList('education'),
-    publications: () => entryList('publications'),
-    presentations: () => entryList('presentations'),
-    projects: () => entryList('projects'),
-    experience: () => entryList('experience'),
-    awards: () => entryList('awards'),
-    certifications: () => entryList('certifications'),
-    service: () => entryList('service'),
-    skills: () => (confirmAttrs(ctx, record.skills) === null ? '' : list(record.skills.items, recordAr.skills)),
-    languages: () =>
-      `<ul class="record__list">${record.languages.map((l) => `<li>${ar && recordAr.languages?.[l.name] ? text(recordAr.languages[l.name]) : esc(`${l.name} (${l.level})`)}</li>`).join('')}</ul>`,
-    references: () => `<p>${esc(pick(ctx.lang, profile.references))}</p>`,
-  }
-
-  const sectionConfirm = (key: string) => {
-    const value = record[key as keyof typeof record]
-    return value && typeof value === 'object' && !Array.isArray(value) ? confirmAttrs(ctx, value as Confirmable) ?? '' : ''
+  const interests = record.researchInterests
+  const interestAttrs = confirmAttrs(ctx, interests)
+  const section = (key: (typeof record.order)[number]): string => {
+    if (key === 'researchInterests') {
+      const words = ar && recordAr.researchInterests ? line('ar', recordAr.researchInterests) : esc(interests.text)
+      return interestAttrs === null ? '' : `<p class="record__text"${interestAttrs}>${words}</p>`
+    }
+    if (key === 'awards' || key === 'methods') return termsHtml(ctx, entries[key])
+    return entries[key].map((e) => entryHtml(ctx, e, { tag: 'div', heading: 'h3' })).join('')
   }
 
   const body = record.order
     .map((key) => {
-      const inner = sections[key]?.()
-      if (!inner || !inner.trim()) return ''
+      const inner = section(key)
+      if (!inner.trim()) return ''
       return `
-      <section class="record__section" id="${key}" aria-labelledby="${key}-title"${sectionConfirm(key)}>
+      <section class="record__section" id="${key}" aria-labelledby="${key}-title">
         <h2 class="record__heading" id="${key}-title">${esc(t(`record.headings.${key}`))}</h2>${inner}
       </section>`
     })
@@ -998,23 +990,24 @@ export function renderCvText(ctx: PageCtx): string {
     t('record.subtitle'),
     [profile.home.en, profile.email, profile.linkedin, ...website].join(' | '),
   ]
-  const lists: Record<string, string[] | null> = {
-    researchInterests: shown(record.researchInterests) ? record.researchInterests.items : null,
-    skills: shown(record.skills) ? record.skills.items : null,
-    languages: record.languages.map((l) => `${l.name} (${l.level})`),
-  }
   for (const key of record.order) {
     const lines: string[] = []
-    if (key === 'references') lines.push(profile.references.en)
-    else if (key in lists) (lists[key] ?? []).forEach((item) => lines.push(`- ${item}`))
-    else
-      for (const e of entries[key] ?? []) {
+    if (key === 'researchInterests') {
+      if (shown(record.researchInterests)) lines.push(record.researchInterests.text)
+    } else {
+      const terms = key === 'awards' || key === 'methods'
+      for (const e of entries[key]) {
         if (!shown(e.item)) continue
+        if (terms) {
+          lines.push(`${plain(e.title)}: ${plain(e.text)}`)
+          continue
+        }
         if (lines.length) lines.push('')
-        lines.push(plain(e.title) + (e.when ? ` (${e.when})` : ''))
-        e.lines.map(plain).filter(Boolean).forEach((line) => lines.push(`  ${line}`))
-        e.details.map(plain).forEach((d) => lines.push(`  - ${d}`))
+        lines.push(plain(e.title) + (e.when ? ` (${plain(e.when)})` : ''))
+        ;[...e.lines, e.text].map(plain).filter(Boolean).forEach((words) => lines.push(`  ${words}`))
+        if (e.item.link) lines.push(`  ${e.item.link.label}: ${e.item.link.href}`)
       }
+    }
     if (lines.length) out.push('', t(`record.headings.${key}`).toUpperCase(), ...lines)
   }
   return `${out.join('\n')}\n`

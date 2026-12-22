@@ -44,8 +44,14 @@ async function printPage(cdp, url) {
   return Buffer.from(data, 'base64')
 }
 
-const withTimeout = (promise, what) =>
-  Promise.race([promise, new Promise((_, fail) => setTimeout(() => fail(new Error(`${what} took longer than ${TIMEOUT / 1000} s`)), TIMEOUT))])
+/** The timer is cleared when the page is done: left running, it kept the script (and the build) waiting out the minute. */
+const withTimeout = (promise, what) => {
+  let timer
+  const late = new Promise((_, fail) => {
+    timer = setTimeout(() => fail(new Error(`${what} took longer than ${TIMEOUT / 1000} s`)), TIMEOUT)
+  })
+  return Promise.race([promise, late]).finally(() => clearTimeout(timer))
+}
 
 const chrome = findChrome()
 if (!chrome) {

@@ -1,5 +1,5 @@
 {
-  "_source": "PROJECT_BRIEF.md sections 2.4, 4.5 and C03/C04. Facts only from section 5. Headlines and log lines are editable copy.",
+  "_source": "Facts from Salem's CV and Statement of 22 December 2026 (record.json, brief.en.md). CUE 01 also keeps what Salem confirmed on 20 and 21 December 2026 and the CV leaves out: the family business, the current role and photography. Headlines and log lines are editable copy.",
   "_fields": {
     "label": "Short name for the top bar, e.g. CUE 05 · 20:00 · Matchday",
     "title": "Large Fraunces headline in the caption card",
@@ -35,12 +35,12 @@
         "en": [
           "Salem Alhabshi, Jeddah, Saudi Arabia.",
           "PhD applicant, Tourism, Hospitality & Event Management.",
-          "Research focus: AI adoption in mega event planning."
+          "Research focus: AI adoption and responsible use."
         ],
         "ar": [
           "سالم الحبشي، جدة، المملكة العربية السعودية.",
           "متقدم لبرنامج الدكتوراه في السياحة والضيافة وإدارة الفعاليات.",
-          "محور البحث: تبني الذكاء الاصطناعي في تخطيط الفعاليات الكبرى."
+          "محور البحث: تبني الذكاء الاصطناعي واستخدامه المسؤول."
         ]
       },
       "interaction": { "en": "Scan the badge to enter.", "ar": "امسح الشارة للدخول." },
@@ -62,13 +62,13 @@
       "lines": {
         "en": [
           "Rival Al-Jamal, the family business in Jeddah: seasonal sales, 2013 to 2016.",
-          "Marketing and Operations Manager, 2023 to 2025: 600% revenue growth.",
+          "Marketing and Operations Manager, 2023 to 2025: a team of more than 10 across retail and e-commerce.",
           "Now: Development and Marketing Manager, team of 20+.",
           "Professional photographer since 2012."
         ],
         "ar": [
           "Rival Al-Jamal، مؤسسة العائلة في جدة: مبيعات موسمية من 2013 إلى 2016.",
-          "مدير التسويق والعمليات من 2023 إلى 2025: نمو في الإيرادات بنسبة 600%.",
+          "مدير التسويق والعمليات من 2023 إلى 2025: فريق من أكثر من 10 موظفين في متاجر التجزئة والتجارة الإلكترونية.",
           "الآن: مدير التطوير والتسويق مع فريق يتجاوز 20 شخصا.",
           "مصور محترف منذ 2012."
         ]
@@ -83,7 +83,7 @@
       "outfit": "thobe",
       "sky": "06:30",
       "logos": [],
-      "record": ["exp-rival-dev", "exp-rival-ops", "exp-rival-sales", "exp-photo"],
+      "record": ["exp-rival-ops"],
       "extra": {
         "type": "camera",
         "_note": "Click the camera: a flash, then the CUE 01 photos from content/photos.json slide out."
@@ -99,15 +99,13 @@
       "lines": {
         "en": [
           "Cedar Crest College, Allentown, Pennsylvania.",
-          "BBA in Business Administration, Minor in Accounting, May 2023.",
-          "President, Saudi Clubs Union in Eastern Pennsylvania: 10+ cultural events for about 500 Saudi students.",
-          "Treasurer, Muslim Students Association."
+          "B.S. in Business Administration, minor in Accounting, May 2023.",
+          "President, Saudi Clubs Union in Eastern Pennsylvania: five student clubs co-founded, at least eight events for approximately 500 students."
         ],
         "ar": [
           "Cedar Crest College، ألنتاون، بنسلفانيا.",
-          "بكالوريوس إدارة الأعمال بتخصص فرعي في المحاسبة، مايو 2023.",
-          "رئيس اتحاد الأندية السعودية في شرق بنسلفانيا: أكثر من 10 فعاليات ثقافية لنحو 500 طالب سعودي.",
-          "أمين صندوق جمعية الطلاب المسلمين."
+          "بكالوريوس العلوم في إدارة الأعمال بتخصص فرعي في المحاسبة، مايو 2023.",
+          "رئيس اتحاد الأندية السعودية في شرق بنسلفانيا: المشاركة في تأسيس خمسة أندية طلابية، وما لا يقل عن ثماني فعاليات لنحو 500 طالب."
         ]
       },
       "interaction": {
@@ -120,7 +118,7 @@
       "outfit": null,
       "sky": "09:00",
       "logos": ["cedar-crest"],
-      "record": ["edu-bba", "svc-scu", "svc-msa"],
+      "record": ["edu-bs", "svc-scu"],
       "extra": {
         "type": "leaves"
       }
@@ -134,21 +132,21 @@
       "lede": { "en": "Next, a master's in Miami, focused on mega events.", "ar": "بعدها الماجستير في ميامي، بتخصص إدارة الفعاليات الكبرى." },
       "lines": {
         "en": [
-          "FIU Chaplin School of Hospitality & Tourism Management, ranked #23 worldwide (QS 2026).",
-          "MS in Hospitality & Tourism Management, Mega Events Management. GPA 3.9, August 2026.",
-          "Applied work: Sandals strategic plan, Youth Fair feasibility study, FIFA World Cup 2026 sponsorship proposal.",
-          "Freelance business development consultant, 2025 to 2026."
+          "FIU Chaplin School of Hospitality & Tourism Management.",
+          "M.S. in Hospitality Management, specialization in Mega Events Management. GPA 3.94, August 2026.",
+          "Applied projects: World Cup host city planning, Youth Fair feasibility study, Sandals marketing plan.",
+          "A seven-module AI workshop curriculum, developed at the dean's request."
         ],
         "ar": [
-          "كلية Chaplin للضيافة والسياحة في FIU، المرتبة 23 عالميا (QS 2026).",
-          "ماجستير العلوم في إدارة الضيافة والسياحة بتخصص إدارة الفعاليات الكبرى، بمعدل 3.9، أغسطس 2026.",
-          "مشاريع تطبيقية: خطة Sandals الاستراتيجية، ودراسة جدوى Youth Fair، ومقترح رعاية لكأس العالم FIFA 2026.",
-          "مستشار تطوير أعمال مستقل من 2025 إلى 2026."
+          "كلية Chaplin للضيافة والسياحة في FIU.",
+          "ماجستير العلوم في إدارة الضيافة بتخصص إدارة الفعاليات الكبرى، بمعدل 3.94، أغسطس 2026.",
+          "مشاريع تطبيقية: تخطيط المدينة المضيفة لكأس العالم FIFA، ودراسة جدوى Youth Fair، وخطة تسويق Sandals.",
+          "منهج ورشة عن الذكاء الاصطناعي من سبع وحدات، أُعدّ بطلب من عميد الكلية."
         ]
       },
       "interaction": {
-        "en": "Three project cards flip to reveal their headline figure.",
-        "ar": "بطاقات المشاريع تنقلب لتكشف الرقم الأبرز."
+        "en": "Three project cards flip to show what each one was about.",
+        "ar": "بطاقات المشاريع تنقلب لتكشف مضمون كل مشروع."
       },
       "scene": "v06_miami_school",
       "ground": "v13_ground_promenade",
@@ -156,15 +154,33 @@
       "outfit": "gown",
       "sky": "11:30",
       "logos": ["fiu"],
-      "record": ["edu-ms", "prj-sandals", "prj-youthfair", "prj-fifa-sponsorship", "exp-consultant"],
+      "record": ["edu-ms", "prj-fifa-planning", "prj-youthfair", "prj-sandals", "cur-ai", "exp-consultant"],
       "extra": {
         "type": "cards",
         "items": [
-          "prj-sandals",
-          "prj-youthfair",
-          "prj-fifa-sponsorship"
+          {
+            "record": "prj-fifa-planning",
+            "kind": { "en": "Host city planning", "ar": "تخطيط المدينة المضيفة" },
+            "name": { "en": "2026 FIFA World Cup, Miami", "ar": "كأس العالم FIFA 2026، ميامي" },
+            "figure": { "en": "Interview", "ar": "مقابلة" },
+            "note": { "en": "with the Miami Host Committee's chief operating officer, on severe weather plans.", "ar": "مع الرئيس التنفيذي للعمليات في لجنة ميامي المضيفة، عن خطط الطقس القاسي." }
+          },
+          {
+            "record": "prj-youthfair",
+            "kind": { "en": "Feasibility study", "ar": "دراسة جدوى" },
+            "name": { "en": "Miami-Dade County Youth Fair", "ar": "Miami-Dade County Youth Fair" },
+            "figure": { "en": "4 stages", "ar": "4 مراحل" },
+            "note": { "en": "in an activity passport, to guide visitors to less congested areas.", "ar": "في جواز أنشطة يوجّه الزوار نحو المناطق الأقل ازدحاما." }
+          },
+          {
+            "record": "prj-sandals",
+            "kind": { "en": "Strategic marketing plan", "ar": "خطة تسويق استراتيجية" },
+            "name": { "en": "Sandals Royal Bahamian Resort", "ar": "Sandals Royal Bahamian Resort" },
+            "figure": { "en": "Team analysis", "ar": "تحليل جماعي" },
+            "note": { "en": "of competing properties, prospective guests and financial implications.", "ar": "للمنشآت المنافسة والضيوف المحتملين والآثار المالية." }
+          }
         ],
-        "_note": "Project ids from record.json; each card flips to its figure (or its kind when it has no figure)."
+        "_note": "record: the entry in record.json. Each card flips from its kind and name to figure and note."
       }
     },
     {
@@ -176,8 +192,8 @@
       "lines": {
         "en": [
           "Annual Graduate Education and Graduate Student Research Conference in Hospitality and Tourism.",
-          "January 2025, University of Houston: poster on burnout in hospitality.",
-          "January 2026, Auburn University: poster, Can We Plan Mega Events Using AI?"
+          "January 2025, University of Houston: Burnout in Hospitality.",
+          "January 2026, Auburn University: Can We Plan Mega Events Using AI?"
         ],
         "ar": [
           "المؤتمر السنوي للدراسات العليا وبحوث طلاب الدراسات العليا في الضيافة والسياحة.",
@@ -202,17 +218,15 @@
           {
             "record": "pres-houston",
             "idea": {
-              "en": "Burnout as a driver of employee turnover in hospitality.",
-              "ar": "الاحتراق الوظيفي بوصفه دافعا لدوران الموظفين في قطاع الضيافة."
-            },
-            "confirm": true,
-            "_check": "Key idea drafted from the poster title. Confirm it or write the poster's main finding."
+              "en": "Employee burnout and turnover in hospitality, from a research team's proposal.",
+              "ar": "الاحتراق الوظيفي ودوران الموظفين في الضيافة، من مقترح فريق بحثي."
+            }
           },
           {
             "record": "pres-auburn",
             "idea": {
-              "en": "UTAUT and managerial trust as drivers of AI adoption in mega events.",
-              "ar": "نظرية UTAUT والثقة الإدارية بوصفهما محركين لتبني الذكاء الاصطناعي في الفعاليات الكبرى."
+              "en": "How organizers might use AI to plan mega events.",
+              "ar": "كيف يمكن للمنظمين أن يستخدموا الذكاء الاصطناعي في تخطيط الفعاليات الكبرى."
             }
           }
         ],
@@ -228,14 +242,14 @@
       "lede": { "en": "While finishing my master's, I worked stadium events in Miami.", "ar": "وبالتزامن مع إنهاء الماجستير، عملت في فعاليات الملاعب في ميامي." },
       "lines": {
         "en": [
-          "Hard Rock Stadium, November 2025 to June 2026: VIP hospitality operations at Formula 1 and NFL events. Rockstar Racemaker Award.",
+          "Hard Rock Stadium, November 2025 to June 2026: guest experience and VIP hospitality at Formula 1 and NFL events. Rockstar Racemaker Award.",
           "FIFA World Cup 2026, Miami, June to July 2026: Guest Experience Team. Team MVP.",
-          "Ticketing, seating, dining, parking, shuttles and crowd flow."
+          "Accessible routes, seats, ticketing questions, shuttle connections and crowd movement."
         ],
         "ar": [
-          "ملعب Hard Rock، من نوفمبر 2025 إلى يونيو 2026: عمليات ضيافة كبار الزوار في فعاليات فورمولا 1 وNFL، وجائزة Rockstar Racemaker.",
+          "ملعب Hard Rock، من نوفمبر 2025 إلى يونيو 2026: تجربة الزوار وضيافة كبار الزوار في فعاليات فورمولا 1 وNFL، وجائزة Rockstar Racemaker.",
           "كأس العالم FIFA 2026، ميامي، من يونيو إلى يوليو 2026: فريق تجربة الزوار، وجائزة Team MVP.",
-          "التذاكر والمقاعد والمطاعم والمواقف والحافلات وتدفق الحشود."
+          "المسارات الميسّرة والمقاعد وأسئلة التذاكر والحافلات وحركة الحشود."
         ]
       },
       "interaction": {
@@ -270,16 +284,14 @@
       "title": { "en": "After the final whistle, the question.", "ar": "بعد صافرة النهاية يبدأ السؤال." },
       "lines": {
         "en": [
-          "Working paper with Dr. Miranda Kitterlin-Lynch: Can We Plan Mega Events Using AI?",
-          "Framework: UTAUT and managerial trust as drivers of AI adoption. Two-phase design.",
-          "Status: manuscript in development.",
-          "Pilot study: Halal food awareness among hospitality and tourism students."
+          "With Dr. Miranda Kitterlin-Lynch: Can We Plan Mega Events Using AI? Manuscript in preparation.",
+          "Theory: organizational trust and the Unified Theory of Acceptance and Use of Technology.",
+          "Pilot survey: halal awareness among 20 hospitality and tourism students."
         ],
         "ar": [
-          "ورقة عمل مع Dr. Miranda Kitterlin-Lynch بعنوان Can We Plan Mega Events Using AI?",
-          "الإطار: نظرية UTAUT والثقة الإدارية بوصفهما محركين لتبني الذكاء الاصطناعي، بتصميم بحثي من مرحلتين.",
-          "الحالة: مخطوطة قيد التطوير.",
-          "دراسة تجريبية: الوعي بالطعام الحلال لدى طلاب الضيافة والسياحة."
+          "مع الدكتورة Miranda Kitterlin-Lynch: مخطوطة قيد الإعداد بعنوان Can We Plan Mega Events Using AI?",
+          "النظرية: الثقة التنظيمية والنظرية الموحدة لقبول التقنية واستخدامها.",
+          "استبانة تجريبية: الوعي بالحلال لدى 20 طالبا من طلاب الضيافة والسياحة."
         ]
       },
       "interaction": {
@@ -295,45 +307,15 @@
       "record": ["pub-ai", "prj-halal"],
       "extra": {
         "type": "model",
-        "title": {
-          "en": "Research model of the working paper",
-          "ar": "نموذج البحث في ورقة العمل"
-        },
-        "group": {
-          "en": "UTAUT",
-          "ar": "UTAUT"
-        },
+        "title": { "en": "Conceptual model of the manuscript", "ar": "النموذج المفاهيمي للمخطوطة" },
+        "group": { "en": "Managers' perceptions", "ar": "تصورات المديرين" },
         "constructs": [
-          {
-            "en": "Performance expectancy",
-            "ar": "الأداء المتوقع"
-          },
-          {
-            "en": "Effort expectancy",
-            "ar": "الجهد المتوقع"
-          },
-          {
-            "en": "Social influence",
-            "ar": "التأثير الاجتماعي"
-          },
-          {
-            "en": "Facilitating conditions",
-            "ar": "الظروف الميسّرة"
-          },
-          {
-            "en": "Managerial trust",
-            "ar": "الثقة الإدارية"
-          }
+          { "en": "AI capability", "ar": "قدرات الذكاء الاصطناعي" },
+          { "en": "Governance integrity", "ar": "نزاهة الحوكمة" }
         ],
-        "intention": {
-          "en": "Behavioural intention",
-          "ar": "النية السلوكية"
-        },
-        "outcome": {
-          "en": "AI adoption in mega event planning",
-          "ar": "تبني الذكاء الاصطناعي في تخطيط الفعاليات الكبرى"
-        },
-        "_note": "The first four constructs form the UTAUT group; the last one stands apart. Edit the wording freely."
+        "trust": { "en": "Trust in the system", "ar": "الثقة بالنظام" },
+        "outcome": { "en": "Intention to adopt", "ar": "نية التبني" },
+        "_note": "From the CV: managers' perceptions of AI capability and governance integrity, linked to trust in the system and the intention to adopt it. The boxes under the group label are the perceptions."
       }
     },
     {
@@ -383,7 +365,7 @@
       "title": { "en": "The horizon: 2030 and 2034.", "ar": "الأفق: 2030 و2034." },
       "lines": {
         "en": [
-          "Saudi Vision 2030 puts tourism, events and AI at its centre, and Saudi Arabia hosts the FIFA World Cup 2034."
+          "Saudi Vision 2030 puts tourism, events and AI at its center, and Saudi Arabia hosts the FIFA World Cup 2034."
         ],
         "ar": [
           "تضع رؤية السعودية 2030 السياحة والفعاليات والذكاء الاصطناعي في صدارة أولوياتها، وتستضيف المملكة كأس العالم FIFA 2034."
