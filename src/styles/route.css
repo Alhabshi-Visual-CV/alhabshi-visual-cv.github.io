@@ -400,6 +400,16 @@ html[lang='ar'] .cue__closing {
     inset: 0;
   }
 
+  /* A soft shadow where the shoes meet the ground (its top is the sole line, set in route.ts) */
+  .character__shadow {
+    position: absolute;
+    inset-inline: 8%;
+    block-size: 5.5%;
+    translate: 0 -62%;
+    background: radial-gradient(closest-side, rgb(20 33 61 / 0.5), rgb(20 33 61 / 0.28) 55%, rgb(20 33 61 / 0));
+    will-change: opacity;
+  }
+
   .character__body picture {
     position: absolute;
     inset: 0;
@@ -739,15 +749,6 @@ html[lang='ar'] .cue__closing {
 
     .route.is-walk .cue__actions .pill {
       min-block-size: 2.2rem;
-    }
-
-    /* He stands on the ground strip where the caption pushes him lower, still behind the foreground props */
-    .route__world .character {
-      z-index: 1;
-    }
-
-    .route__world .layer--fore {
-      z-index: 2;
     }
 
     .route.is-walk .route__hint {

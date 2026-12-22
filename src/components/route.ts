@@ -4,7 +4,7 @@
 // When motion is allowed and the screen is tall enough, this module pins a stage over the Route and turns
 // vertical scroll (also drag, swipe and the arrow keys) into a walk through one painted world, back to front:
 //   sky (crossfaded presets, sun, moon, stars, clouds) · far props · landmarks · full scene panels ·
-//   the character · ground strips · foreground props
+//   ground strips · the character · foreground props
 // The cue cards become the captions. Everything moves by transform or opacity only.
 // Arabic mirrors the whole world with one scaleX(-1) (route.css): the images flip and the walk runs right to left,
 // while the captions, which live outside the world, are not mirrored.
@@ -70,7 +70,9 @@ const url = (src: string) => URLS[src] ?? src
 // ---- tuning (layout shares are of the stage width W or height H)
 const SEGMENT = 0.85 // scroll per cue, in viewport heights
 const CHAR_X = 0.3 // the character stands here (0.7 in Arabic, through the mirror)
-const GROUND_Y = 0.88 // ground line of the landmark cues
+const GROUND_Y = 0.88 // ground line of the landmark cues: the far edge of the grass, sand or paving
+const STAND = 0.04 // the character stands this far onto that ground, in front of it, and not on its edge
+const SINK = 0.012 // buildings and trees stand behind that edge, their bases a little below it, so no sky shows under them
 const SPEED = { clouds: 0.06, far: 0.55, fore: 1.45 }
 const IDLE = 'v02_pose_idle'
 const WALK = ['v02_pose_walk_a', 'v02_pose_walk_b']
@@ -173,10 +175,11 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
   const panels = el('panels')
   const character = el('character')
   const body = el('character__body')
-  character.append(body)
+  const shadow = el('character__shadow') // on the ground of CUE 01 to 03; the painted scenes have their own light
+  character.append(shadow, body)
   const ground = el('layer layer--ground')
   const fore = el('layer layer--fore')
-  world.append(sky, clouds, far, near, panels, character, ground, fore)
+  world.append(sky, clouds, far, near, panels, ground, character, fore)
 
   // The timeline, captions and hint move into the stage; comments keep their places for destroy().
   const moved = [timeline, list, hint].map((node) => {
@@ -302,7 +305,7 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
     })
   }
   const farStart = items.length
-  FAR.forEach(prop(far, 'prop prop--far', SPEED.far, () => GROUND_Y * H - 0.015 * H))
+  FAR.forEach(prop(far, 'prop prop--far', SPEED.far, () => (GROUND_Y + SINK) * H))
   const farItems = items.slice(farStart)
   FORE.forEach(prop(fore, 'prop prop--fore', SPEED.fore, () => H * 1.02))
 
@@ -318,7 +321,7 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
         if (tune.foot) h /= tune.foot / (a.base ?? 1) // the painted footing sinks below the ground line
         item.width = (h * a.w) / a.h
         const foot = tune.foot ?? a.base ?? 1
-        setBox(item.box, (k + CHAR_X + 0.27) * W - item.width / 2, GROUND_Y * H - foot * h, item.width, h)
+        setBox(item.box, (k + CHAR_X + 0.27) * W - item.width / 2, (GROUND_Y + SINK) * H - foot * h, item.width, h)
       })
     } else {
       const entry = { k, tune, height: 0, shift: 0, item: undefined as unknown as Item }
@@ -402,7 +405,7 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
   // Feet follow each scene's floor: the conference stage is higher than the street
   const floorOf = (k: number) => {
     const panel = panelList.find((p) => p.k === k)
-    if (!panel?.tune.floor) return GROUND_Y * H
+    if (!panel?.tune.floor) return (GROUND_Y + STAND) * H
     return (H - panel.height) / 2 + panel.tune.floor * panel.height
   }
 
@@ -440,6 +443,7 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
     charW = ref ? (charH * ref.w) / ref.h : charH * 0.62
     setBox(character, CHAR_X * W - charW / 2, GROUND_Y * H - (ref?.base ?? 1) * charH, charW, charH)
     character.style.transformOrigin = `50% ${(ref?.base ?? 1) * 100}%`
+    shadow.style.top = `${(ref?.base ?? 1) * 100}%`
     for (const picture of frames.values()) picture.querySelectorAll('source, img').forEach((node) => ((node as HTMLImageElement).sizes = sizes(charW)))
     clouds.querySelectorAll<HTMLElement>('.cloud').forEach((cloud, i) => {
       const w = (0.16 + (i % 3) * 0.06) * Math.max(W, 700)
@@ -564,6 +568,7 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
       for (const node of [sky, clouds, far, near]) node.style.visibility = hidden ? 'hidden' : ''
     }
     fade(ground, 1 - cover)
+    fade(shadow, 1 - cover)
     if (!hidden) paintSky(c)
 
     // Far props drift slowly, so they would show at the neighbouring stops too: they haze in near their own place
@@ -582,8 +587,10 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
     const now = performance.now()
     const moving = now - lastMove < 140
     const lo = Math.floor(c)
-    const between = (at: number[]) => at[lo] + (at[Math.min(last, lo + 1)] - at[lo]) * smooth(0, 1, c - lo)
-    const size = between(scale)
+    const between = (at: number[], from = 0, to = 1) => at[lo] + (at[Math.min(last, lo + 1)] - at[lo]) * smooth(from, to, c - lo)
+    // The floor and the size change with the scene (render() fades panels over the same stretch), so the feet stay on
+    // the ground that is on show
+    const size = between(scale, 0.35, 0.65)
     const outfit = Math.abs(c - k) < 0.5 ? outfitAt(k) : null
     let id: string
     const step = Math.floor(dist / (charH * 0.42)) % 2
@@ -599,7 +606,7 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
       shownFrame = id
     }
     const bob = moving ? -Math.abs(Math.sin((Math.PI * dist) / (charH * 0.42))) * charH * 0.014 : 0
-    character.style.transform = `translate3d(0, ${between(feet) - GROUND_Y * H + bob}px, 0) scale(${size})`
+    character.style.transform = `translate3d(0, ${between(feet, 0.35, 0.65) - GROUND_Y * H + bob}px, 0) scale(${size})`
     body.style.transform = `scaleX(${face})`
     fade(character, between(present))
   }
@@ -628,7 +635,6 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
       gsap.to(old, { opacity: 0, y: -6, duration: 0.2, overwrite: true })
     }
     active = show
-    ticks.forEach((link, i) => (i === show + 1 ? link.setAttribute('aria-current', 'step') : link.removeAttribute('aria-current')))
     if (show < 0) return
     const card = cards[show]
     card.classList.add('is-active')
@@ -706,6 +712,7 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
     if (k === labelCue) return
     labelCue = k
     cueLabel.innerHTML = data.cues[k].label
+    ticks.forEach((link, i) => (i === k ? link.setAttribute('aria-current', 'step') : link.removeAttribute('aria-current')))
     document.dispatchEvent(new CustomEvent('route:here', { detail: { id: data.cues[k].id } }))
   }
 

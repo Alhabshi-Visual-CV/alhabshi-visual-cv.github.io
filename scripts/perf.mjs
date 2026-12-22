@@ -63,6 +63,7 @@ try {
   console.log(`  brief: ${fmt(await run('brief/', 60))}`)
 } finally {
   await cdp.close()
-  await server.close()
   rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
 }
+// Closing the server can wait forever on a connection Chrome left open; ending the script closes it at once
+process.exit(0)
