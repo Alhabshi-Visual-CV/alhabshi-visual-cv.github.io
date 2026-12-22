@@ -99,6 +99,10 @@ function characterBox(view: WalkView, k: number): Box {
 /** An element's place in its caption column, which covers the stage. Offsets, so a running fade or slide does not count. */
 const offsetBox = (node: HTMLElement): Box => ({ x: node.offsetLeft, y: node.offsetTop, w: node.offsetWidth, h: node.offsetHeight })
 
+/** Phones and tablets held upright: the same question as in route.css and measure() (route.ts). The stage is shorter
+ *  than the screen, so its own proportions would take a tablet for a laptop. */
+const upright = () => matchMedia('(max-aspect-ratio: 4 / 5)').matches
+
 /** Two boxes closer than `gap`. */
 const near = (a: Box, b: Box, gap: number) => a.x < b.x + b.w + gap && a.x + a.w + gap > b.x && a.y < b.y + b.h + gap && a.y + a.h + gap > b.y
 
@@ -152,8 +156,8 @@ const MAKERS: Record<string, Maker> = {
       from.x = cam.x + cam.w / 2
       from.y = cam.y + cam.h / 2
       // Landscape: a fan in the open sky above the character. Upright phones: a pile beside the character.
-      const portrait = W / H < 0.8
-      width = portrait ? Math.min(W * 0.28, 112) : clamp(W * 0.115, 110, 150)
+      const portrait = upright()
+      width = portrait ? Math.min(W * 0.28, 160) : clamp(W * 0.115, 110, 150)
       root.style.setProperty('--polaroid-w', `${width}px`)
       const spots = portrait
         ? [
@@ -167,6 +171,16 @@ const MAKERS: Record<string, Maker> = {
             [0.42, 0.31, 8],
           ]
       targets = spots.map(([x, y, r]) => ({ x: (view.rtl ? 1 - x : x) * W - width / 2, y: y * H - width * 0.6, r: view.rtl ? -r : r }))
+      // On a short phone the pile starts right under the caption instead of over its last lines, and ends above the hint
+      const card = view.cards[k].querySelector<HTMLElement>('.cue__card')
+      if (portrait && card) {
+        const box = offsetBox(card)
+        const first = box.y + box.h + 10
+        if (targets[0].y < first) {
+          const step = clamp((H - width * 1.3 - 12 - first) / 2, 0, targets[1].y - targets[0].y)
+          targets.forEach((t, i) => (t.y = first + step * i))
+        }
+      }
       if (out) frames.forEach((node, i) => gsap.set(node, { x: targets[i].x, y: targets[i].y, rotation: targets[i].r }))
     }
 
@@ -396,11 +410,11 @@ const MAKERS: Record<string, Maker> = {
     // On the painted screen when it is in view and large enough, and clear of the caption; otherwise a card
     const place = () => {
       const p = view.painting(k)
-      const { W, H } = view.size()
+      const { W } = view.size()
       const cue = view.cards[k]
       const card = cue.querySelector<HTMLElement>('.cue__card')
       let fit = false
-      if (p && card && W / H >= 0.8) {
+      if (p && card && !upright()) {
         const r = paintBox(view, p, SCREEN)
         const inView = Math.min(W, r.x + r.w) - Math.max(0, r.x)
         // The caption's top once the slides have left the column for the screen. From its full height, not from where it
@@ -544,7 +558,7 @@ const MAKERS: Record<string, Maker> = {
         painted = false
         // The panel never covers the character: where it would reach the head, it becomes a column beside it
         panel.style.removeProperty('inline-size')
-        if (W / H < 0.8) return
+        if (upright()) return
         const ch = characterBox(view, k)
         const box = offsetBox(panel)
         if (!near(box, ch, 8)) return

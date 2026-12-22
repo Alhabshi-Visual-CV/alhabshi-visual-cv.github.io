@@ -9,7 +9,29 @@
   },
   "01": {
     "frames": 3,
-    "items": [],
+    "items": [
+      {
+        "file": "cue01_bee.webp",
+        "alt": {
+          "en": "Close-up of a bee on a pale flower",
+          "ar": "صورة مقرّبة لنحلة على زهرة فاتحة اللون"
+        }
+      },
+      {
+        "file": "cue01_niagara.webp",
+        "alt": {
+          "en": "Niagara Falls under a blue sky",
+          "ar": "شلالات نياغارا تحت سماء زرقاء"
+        }
+      },
+      {
+        "file": "cue01_street_lights.webp",
+        "alt": {
+          "en": "Light trails of cars around a stone arch at night",
+          "ar": "مسارات أضواء السيارات حول قوس حجري ليلا"
+        }
+      }
+    ],
     "_what": "Your photography (CUE 01 polaroids)."
   },
   "05": {

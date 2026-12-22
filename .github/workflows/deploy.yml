@@ -44,8 +44,10 @@ jobs:
           python -m venv .venv
           .venv/bin/pip install -r requirements.txt
 
-      - name: Process images
-        run: npm run assets
+      - name: Process images and photos
+        run: |
+          npm run assets
+          npm run photos
 
       - name: Check content (nothing unconfirmed may be visible)
         run: node scripts/check_confirm.mjs
