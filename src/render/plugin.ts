@@ -3,7 +3,7 @@
 import { relative, resolve, sep } from 'node:path'
 import type { Plugin } from 'vite'
 import { loadContent, type Lang, type PageId } from './content.ts'
-import { pageHref, renderCvText, renderFooter, renderHead, renderMain, renderSkipLinks, renderTopbar, siteOrigin, type PageCtx } from './templates.ts'
+import { pageHref, renderCvText, renderFooter, renderHead, renderMain, renderNotFound, renderNotFoundHead, renderSkipLinks, renderTopbar, siteOrigin, type PageCtx } from './templates.ts'
 
 /** The plain text CV, served and built next to The Record. */
 const CV_TXT = 'record/cv.txt'
@@ -16,6 +16,9 @@ export const PAGE_FILES = [
   'ar/brief/index.html',
   'ar/record/index.html',
 ] as const
+
+/** GitHub Pages serves this file for every address that does not exist. */
+export const NOT_FOUND = '404.html'
 
 function pageFromFile(root: string, filename: string): { lang: Lang; page: PageId } {
   const parts = relative(root, filename).split(sep)
@@ -90,6 +93,10 @@ export function contentPages(root: string): Plugin {
       handler(html, ctx) {
         // Only the six site pages are rendered; dev tools such as dev/assets.html pass through.
         const file = relative(root, ctx.filename).split(sep).join('/')
+        if (file === NOT_FOUND) {
+          const pageCtx: PageCtx = { lang: 'en', page: 'route', base, dev, content: loadContent(root) }
+          return html.replace('<!--@head-->', () => renderNotFoundHead(pageCtx)).replace('<!--@main-->', () => renderNotFound(pageCtx))
+        }
         if (!(PAGE_FILES as readonly string[]).includes(file)) return html
         const { lang, page } = pageFromFile(root, ctx.filename)
         const pageCtx: PageCtx = { lang, page, base, dev, content: loadContent(root) }

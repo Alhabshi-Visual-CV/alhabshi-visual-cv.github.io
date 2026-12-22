@@ -117,12 +117,64 @@ export function renderHead(ctx: PageCtx): string {
     <title>${esc(t(`pages.${ctx.page}.title`))}</title>
     <meta name="description" content="${esc(t(`pages.${ctx.page}.description`))}" />
     ${renderAlternates(ctx)}
-    <meta name="theme-color" content="#14213D" />
+    ${headIcons(ctx)}
+    <script>document.documentElement.classList.replace('no-js', 'js')</script>`
+}
+
+function headIcons(ctx: PageCtx): string {
+  return `<meta name="theme-color" content="#14213D" />
     <link rel="icon" href="${ctx.base}favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="${ctx.base}icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="${ctx.base}apple-touch-icon.png" />
-    <link rel="manifest" href="${ctx.base}site.webmanifest" />
-    <script>document.documentElement.classList.replace('no-js', 'js')</script>`
+    <link rel="manifest" href="${ctx.base}site.webmanifest" />`
+}
+
+/* ---------- 404.html: one page for every wrong address, so it speaks both languages ---------- */
+
+export function renderNotFoundHead(ctx: PageCtx): string {
+  return `
+    <title>${esc(translator(ctx.content, 'en')('notFound.pageTitle'))}</title>
+    <meta name="robots" content="noindex" />
+    ${headIcons(ctx)}`
+}
+
+export function renderNotFound(ctx: PageCtx): string {
+  const card = (lang: Lang) => {
+    const c = { ...ctx, lang }
+    const t = translator(ctx.content, lang)
+    const cv = cvLink(c)
+    const heading = lang === 'en' ? 'h1' : 'h2'
+    return `
+        <section class="notfound__card" lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}" data-title="${esc(t('notFound.pageTitle'))}">
+          <${heading}>${esc(t('notFound.title'))}</${heading}>
+          <p>${esc(t('notFound.text'))}</p>
+          <ul role="list">
+            <li><a class="pill pill--primary" href="${pageHref(c, 'route')}">${esc(t('notFound.start'))}</a></li>
+            <li><a class="pill" href="${pageHref(c, 'record')}">${esc(t('nav.record'))}</a></li>
+            <li><a class="pill" href="${pageHref(c, 'brief')}">${esc(t('skip.statement'))}</a></li>
+            <li><a class="pill" href="${cv.href}"${cv.attrs}>${esc(cv.label)}</a></li>
+          </ul>
+        </section>`
+  }
+  // A wrong address under /ar/ puts the Arabic card first (<html lang> stays: the fonts of both cards follow it)
+  return `
+    <main class="notfound" id="main" style="${skyStyle(ctx.content.skyPresets[ctx.content.cues[0].sky])}">
+      <div class="notfound__badge">
+        ${picture(ctx, 'v16_03', '11rem', 'notfound__picture')}
+        <p class="notfound__code">404</p>
+      </div>
+      <div class="notfound__cards">${card('en')}${card('ar')}
+      </div>
+    </main>
+    <script>
+      if (location.pathname.startsWith('${ctx.base}ar/')) {
+        const cards = document.querySelector('.notfound__cards')
+        const arabic = cards.querySelector('[lang="ar"]')
+        cards.prepend(arabic)
+        document.documentElement.dir = 'rtl'
+        document.title = arabic.dataset.title
+      }
+    </script>`
 }
 
 /* ---------- skip links, top bar, footer, site plan ---------- */
@@ -803,7 +855,7 @@ function renderBrief(ctx: PageCtx): string {
         </div>
         <button type="button" class="pill" data-plain aria-pressed="false">${esc(t('brief.plain'))}</button>
         <button type="button" class="pill" data-watch aria-pressed="false" data-label-play="${esc(t('brief.watch'))}" data-label-pause="${esc(t('brief.pause'))}">${esc(t('brief.watch'))}</button>
-        ${pdf ? `<a class="pill" href="${ctx.base}${pdf}" type="application/pdf">${esc(t('brief.pdf'))}</a>` : ''}
+        ${pdf ? `<a class="pill" href="${ctx.base}${pdf}" type="application/pdf"><span class="brief__pdf-label">${esc(t('brief.pdf'))}</span><span class="brief__pdf-short" aria-hidden="true">PDF</span></a>` : ''}
       </nav>
     </div>
     ${printHeader(ctx, `${pick(ctx.lang, profile.name)} · ${t('brief.title')}`, false)}`

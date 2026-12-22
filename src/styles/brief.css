@@ -40,7 +40,7 @@
 }
 
 .brief__lede {
-  font-family: var(--font-display);
+  font-family: var(--font-sentence);
   font-size: var(--step-1);
   font-style: italic;
   line-height: 1.4;
@@ -104,13 +104,14 @@ html[lang='ar'] .brief__heading {
 }
 
 .brief__name {
-  font-family: var(--font-display);
+  font-family: var(--font-sentence);
   font-size: var(--step-1);
   font-style: italic;
 }
 
 html[lang='ar'] .brief__name {
   font-style: normal;
+  font-weight: 500;
 }
 
 .brief__next {
@@ -156,6 +157,55 @@ html[lang='ar'] .brief__name {
 .brief__controls .pill[aria-expanded='true'] {
   background: var(--c-cream);
   color: var(--c-navy);
+}
+
+.brief__pdf-short {
+  display: none;
+}
+
+/* Phones: one slim row, so the controls cover as little of the text as they can ("Download PDF" becomes "PDF") */
+@media (max-width: 40rem) {
+  .brief__controls {
+    flex-wrap: nowrap;
+    inset-block-end: var(--space-2xs);
+    max-inline-size: calc(100% - 2 * var(--space-2xs));
+    padding: 2px;
+  }
+
+  .brief__controls .pill {
+    position: relative;
+    min-block-size: 2.25rem;
+    padding: 0.2em 0.75em;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* The touch area reaches past the slim pill */
+  .brief__controls .pill::after {
+    content: '';
+    position: absolute;
+    inset: -0.35rem 0;
+  }
+
+  .brief__pdf-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .brief__pdf-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 22rem) {
+  .brief__controls .pill {
+    padding-inline: 0.5em;
+    font-size: 0.75rem;
+  }
 }
 
 .brief__index {

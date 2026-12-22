@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
-import { contentPages, fontPreloads, PAGE_FILES } from './src/render/plugin.ts'
+import { contentPages, fontPreloads, NOT_FOUND, PAGE_FILES } from './src/render/plugin.ts'
 import { colorMixFallback } from './src/render/colormix.ts'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
@@ -27,7 +27,7 @@ export default defineConfig({
     assetsInlineLimit: (file) => (file.includes('/assets/processed/') ? false : undefined),
     rolldownOptions: {
       input: Object.fromEntries(
-        PAGE_FILES.map((file) => [file.replace(/\/?index\.html$/, '').replace('/', '-') || 'home', resolve(root, file)]),
+        [...PAGE_FILES, NOT_FOUND].map((file) => [file.replace(/\/?index\.html$/, '').replace('/', '-') || 'home', resolve(root, file)]),
       ),
     },
   },

@@ -1,0 +1,85 @@
+/* 404.html: a blank badge that says 404, then the way back, in both languages on one page. */
+
+.notfound {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-l);
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  padding: var(--space-l) var(--gutter);
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-mid) 55%, var(--sky-horizon));
+}
+
+.notfound__badge {
+  position: relative;
+  inline-size: min(11rem, 44vw, 22vh);
+}
+
+.notfound__badge img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* On the blank card of the painting, which hangs a little to the right and tilts */
+.notfound__code {
+  position: absolute;
+  inset-block-start: 79%;
+  left: 56%;
+  color: var(--c-navy);
+  font-family: var(--font-mono);
+  font-size: min(2.4rem, 9.6vw, 4.8vh);
+  font-weight: 600;
+  line-height: 1;
+  transform: translate(-50%, -50%) rotate(-4deg);
+}
+
+.notfound__cards {
+  display: grid;
+  gap: var(--space-m);
+  inline-size: min(100%, 60rem);
+}
+
+@media (min-width: 56rem) {
+  .notfound__cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.notfound__card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-s);
+  padding: var(--space-m) var(--space-l);
+  border-radius: var(--radius-m);
+  background: var(--c-cream);
+  box-shadow: var(--shadow-card);
+}
+
+.notfound__card:lang(ar) {
+  --font-body: var(--font-ar-body);
+  --font-display: var(--font-ar-display);
+  font-family: var(--font-ar-body);
+}
+
+.notfound__card :is(h1, h2) {
+  font-size: var(--step-2);
+}
+
+.notfound__card:lang(ar) :is(h1, h2) {
+  line-height: 1.35;
+}
+
+.notfound__card ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notfound__card:lang(ar) .pill {
+  font-family: var(--font-ar-body);
+}

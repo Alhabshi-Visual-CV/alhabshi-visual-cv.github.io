@@ -114,6 +114,8 @@ const FORE: [string, number, number][] = [
 
 /** Captions sit at the top of the stage, or at the bottom where the top of the painting matters (the poster screen). */
 const CAPTION_LOW = new Set(['04'])
+/** On wide screens this caption is a low, wide card in the sky, so that the stadium on the horizon stays in view. */
+const CAPTION_WIDE = new Set(['08'])
 
 export function initRoute(route: HTMLElement): void {
   const source = document.getElementById('route-data')
@@ -195,7 +197,10 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
   route.classList.add('is-walk')
   timeline.hidden = false
   hint.hidden = false
-  cards.forEach((card, k) => card.classList.toggle('cue--low', CAPTION_LOW.has(stops[k].id)))
+  cards.forEach((card, k) => {
+    card.classList.toggle('cue--low', CAPTION_LOW.has(stops[k].id))
+    card.classList.toggle('cue--wide', CAPTION_WIDE.has(stops[k].id))
+  })
 
   // ---------- sky: one gradient per time of day, crossfaded; 18:00 sits between the afternoon and the floodlights
   const hours = (time: string) => Number(time.slice(0, 2)) + Number(time.slice(3)) / 60
@@ -996,7 +1001,7 @@ function createWalk(route: HTMLElement, data: RouteData): { destroy(): void } {
       cards.forEach((card, k) => {
         gsap.killTweensOf(card)
         gsap.set(card, { clearProps: 'opacity,transform' })
-        card.classList.remove('is-active', 'cue--low')
+        card.classList.remove('is-active', 'cue--low', 'cue--wide')
         boxes[k].classList.remove('is-cut')
         card.querySelectorAll<HTMLElement>('.cue__log > li').forEach((li, i) => (li.innerHTML = originals[k][i]))
         card.querySelectorAll('*').forEach((node) => gsap.set(node, { clearProps: 'opacity,transform' }))

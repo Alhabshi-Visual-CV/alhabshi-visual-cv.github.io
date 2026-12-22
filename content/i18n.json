@@ -131,6 +131,12 @@
       "email": "Email",
       "linkedin": "LinkedIn"
     },
+    "notFound": {
+      "pageTitle": "Page not found · Salem Alhabshi",
+      "title": "This page is not on the run of show.",
+      "text": "The address may be old or mistyped. Pick up the walk from here:",
+      "start": "Start at the Gate"
+    },
     "footer": {
       "pages": "Pages"
     },
@@ -276,6 +282,12 @@
       "title": "التواصل",
       "email": "البريد الإلكتروني",
       "linkedin": "LinkedIn"
+    },
+    "notFound": {
+      "pageTitle": "الصفحة غير موجودة · سالم الحبشي",
+      "title": "هذه الصفحة ليست في جدول التشغيل.",
+      "text": "ربما تغيّر العنوان أو كُتب بشكل غير صحيح. أكمل الجولة من هنا:",
+      "start": "ابدأ من البوابة"
     },
     "footer": {
       "pages": "الصفحات"

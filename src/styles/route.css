@@ -127,7 +127,7 @@ html[lang='ar'] .cue__log {
 
 .cue__closing {
   margin-block-start: var(--space-m);
-  font-family: var(--font-display);
+  font-family: var(--font-sentence);
   font-size: var(--step-2);
   font-style: italic;
   line-height: 1.3;
@@ -135,6 +135,7 @@ html[lang='ar'] .cue__log {
 
 html[lang='ar'] .cue__closing {
   font-style: normal;
+  font-weight: 500;
 }
 
 .cue__actions {
@@ -708,6 +709,46 @@ html[lang='ar'] .cue__closing {
   @media (min-aspect-ratio: 4 / 5) and (max-height: 39rem) {
     html:not([lang='ar']) .route.is-walk .cue__log {
       line-height: 1.3;
+    }
+  }
+
+  /* CUE 08 on wide screens: two columns in the sky (the words, then the closing line and the links), low enough to
+     leave the stadium on the horizon in view */
+  @media (min-aspect-ratio: 4 / 5) and (min-width: 56rem) {
+    .route.is-walk .cue--wide .cue__card {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+      grid-template-rows: auto auto auto 1fr;
+      column-gap: var(--space-l);
+      inline-size: min(68rem, 100%);
+      max-inline-size: none;
+    }
+
+    .route.is-walk .cue--wide .cue__card > * {
+      grid-column: 1;
+    }
+
+    .route.is-walk .cue--wide .cue__card > .cue__log {
+      grid-row: 3 / span 2;
+    }
+
+    .route.is-walk .cue--wide .cue__card > :is(.cue__closing, .cue__actions, .run-stamps) {
+      grid-column: 2;
+      margin-block-start: 0;
+    }
+
+    .route.is-walk .cue--wide .cue__card > .cue__closing {
+      grid-row: 1 / span 2;
+      margin-block-end: var(--space-2xs);
+    }
+
+    .route.is-walk .cue--wide .cue__card > .cue__actions {
+      grid-row: 3;
+    }
+
+    .route.is-walk .cue--wide .cue__card > .run-stamps {
+      grid-row: 4;
+      margin-block-start: var(--space-xs);
     }
   }
 

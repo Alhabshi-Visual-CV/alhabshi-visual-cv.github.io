@@ -124,7 +124,7 @@ html[lang='ar'] .run-stamps__text {
 }
 
 .run-stamps__unlocked {
-  font-family: var(--font-display);
+  font-family: var(--font-sentence);
   font-size: var(--step-0);
   font-weight: 600;
   /* Deep gold: readable on the cream caption (5.6:1) */
@@ -135,8 +135,22 @@ html[lang='ar'] .run-stamps__text {
   position: relative;
 }
 
-/* On phones the unlocked line says it all: the count would only repeat it */
-@media screen and (max-aspect-ratio: 4 / 5) {
+/* The wide caption of CUE 08 has the count beside its row of stamps */
+@media screen and (min-aspect-ratio: 4 / 5) and (min-width: 56rem) {
+  .route.is-walk .cue--wide .run-stamps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3xs) var(--space-s);
+  }
+
+  .route.is-walk .cue--wide .run-stamps__list {
+    grid-template-columns: repeat(8, 1.6rem);
+  }
+}
+
+/* On phones, and in the wide caption, the unlocked line says it all: the count would only repeat it */
+@media screen and (max-aspect-ratio: 4 / 5), screen and (min-aspect-ratio: 4 / 5) and (min-width: 56rem) {
   .route.is-walk .run-stamps.is-complete .run-stamps__text {
     position: absolute;
     inline-size: 1px;
